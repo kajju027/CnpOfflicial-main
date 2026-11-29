@@ -110,6 +110,20 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
+      "tournament": "ACC MEN'S ASIA CUP 2026",
+      "homeTeam": {
+        "name": "Sri Lanka",
+        "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
+      },
+      "awayTeam": {
+        "name": "Pakistan",
+        "logo": "https://flagpedia.net/data/flags/w1160/pk.webp"
+      },
+      "poster": "https://imgh.in/host/hxkprl",
+      "date": "29 November 2026 - 3:30 PM",
+      "watchUrl": "/home/live/asiacup.html"
+    },
+    {
       "tournament": "INDIA TOUR OF NEW ZEALAND 2026 - 2ND TEST",
       "homeTeam": {
         "name": "India",
@@ -150,20 +164,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "poster": "https://ik.imagekit.io/sayanmete/4250424_53125_ST-W_SS-W_fc-app-v2_1793352676697%20(1).webp",
       "date": "28 November 2026 - 1:45 PM",
       "watchUrl": "/home/live/wbbl.html"
-    },
-    {
-      "tournament": "ACC MEN'S ASIA CUP 2026",
-      "homeTeam": {
-        "name": "Sri Lanka",
-        "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
-      },
-      "awayTeam": {
-        "name": "Pakistan",
-        "logo": "https://flagpedia.net/data/flags/w1160/pk.webp"
-      },
-      "poster": "https://imgh.in/host/hxkprl",
-      "date": "29 November 2026 - 3:30 PM",
-      "watchUrl": "/home/live/asiacup.html"
     }
   ];
 }
