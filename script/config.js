@@ -110,20 +110,6 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
-      "tournament": "ACC MEN'S ASIA CUP 2026",
-      "homeTeam": {
-        "name": "Sri Lanka",
-        "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
-      },
-      "awayTeam": {
-        "name": "Pakistan",
-        "logo": "https://flagpedia.net/data/flags/w1160/pk.webp"
-      },
-      "poster": "https://imgh.in/host/hxkprl",
-      "date": "29 November 2026 - 3:30 PM",
-      "watchUrl": "/home/live/asiacup.html"
-    },
-    {
       "tournament": "INDIA TOUR OF NEW ZEALAND 2026 - 2ND TEST",
       "homeTeam": {
         "name": "India",
