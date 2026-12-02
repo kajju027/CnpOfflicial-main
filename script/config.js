@@ -110,20 +110,6 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
-      "tournament": "INDIA TOUR OF NEW ZEALAND 2026 - 2ND TEST",
-      "homeTeam": {
-        "name": "India",
-        "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
-      },
-      "awayTeam": {
-        "name": "New Zealand",
-        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
-      },
-      "poster": "https://imgh.in/host/x98v9c",
-      "date": "2ND TEST MATCH - 3:30 AM",
-      "watchUrl": "/home/live/ind-vs-nz.html"
-    },
-    {
       "tournament": "International League T20 2026",
       "homeTeam": {
         "name": "ILT20",
@@ -136,6 +122,20 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251058_53162_GG_DC_FC-APP.jpg",
       "date": "28 November 2026 - 8:00 PM",
       "watchUrl": "/home/live/ilt20.html"
+    },
+    {
+      "tournament": "INDIA TOUR OF NEW ZEALAND 2026 - 2ND TEST",
+      "homeTeam": {
+        "name": "India",
+        "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
+      },
+      "awayTeam": {
+        "name": "New Zealand",
+        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
+      },
+      "poster": "https://imgh.in/host/x98v9c",
+      "date": "2ND TEST MATCH - 3:30 AM",
+      "watchUrl": "/home/live/ind-vs-nz.html"
     },
     {
       "tournament": "Woman's Big Bash League 2026",
