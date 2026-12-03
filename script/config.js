@@ -133,8 +133,8 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "name": "ILT20",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251064_53162_DC_MIE_FC-APP.jpg",
-      "date": "2nd December 2026 - 8:00 PM",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251065_53162_GG_ADKR_FC-APP.jpg",
+      "date": "3rd December 2026 - 8:00 PM",
       "watchUrl": "/home/live/ilt20.html"
     },
     {
