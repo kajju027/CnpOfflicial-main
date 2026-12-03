@@ -110,20 +110,6 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
-      "tournament": "Woman's Big Bash League 2026",
-      "homeTeam": {
-        "name": "WBBL",
-        "logo": "https://img.sofascore.com/api/v1/team/274883/image"
-      },
-      "awayTeam": {
-        "name": "WBBL",
-        "logo": "https://img.sofascore.com/api/v1/team/274889/image"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/WBBL_APP_Play.jpg",
-      "date": "3 December 2026 - 1:45 PM",
-      "watchUrl": "/home/live/wbbl.html"
-    },
-    {
       "tournament": "International League T20 2026",
       "homeTeam": {
         "name": "ILT20",
@@ -136,6 +122,20 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251065_53162_GG_ADKR_FC-APP.jpg",
       "date": "3rd December 2026 - 8:00 PM",
       "watchUrl": "/home/live/ilt20.html"
+    },
+    {
+      "tournament": "Woman's Big Bash League 2026",
+      "homeTeam": {
+        "name": "WBBL",
+        "logo": "https://img.sofascore.com/api/v1/team/274883/image"
+      },
+      "awayTeam": {
+        "name": "WBBL",
+        "logo": "https://img.sofascore.com/api/v1/team/274889/image"
+      },
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/WBBL_APP_Play.jpg",
+      "date": "3 December 2026 - 1:45 PM",
+      "watchUrl": "/home/live/wbbl.html"
     }
   ];
 }
