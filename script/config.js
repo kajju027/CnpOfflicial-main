@@ -110,6 +110,20 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
+      "tournament": "Woman's Big Bash League 2026",
+      "homeTeam": {
+        "name": "WBBL",
+        "logo": "https://img.sofascore.com/api/v1/team/274883/image"
+      },
+      "awayTeam": {
+        "name": "WBBL",
+        "logo": "https://img.sofascore.com/api/v1/team/274889/image"
+      },
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/WBBL_APP_Play.jpg",
+      "date": "3 December 2026 - 1:45 PM",
+      "watchUrl": "/home/live/wbbl.html"
+    },
+    {
       "tournament": "International League T20 2026",
       "homeTeam": {
         "name": "ILT20",
@@ -136,20 +150,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "poster": "https://imgh.in/host/x98v9c",
       "date": "2ND TEST MATCH - 3:30 AM",
       "watchUrl": "/home/live/ind-vs-nz.html"
-    },
-    {
-      "tournament": "Woman's Big Bash League 2026",
-      "homeTeam": {
-        "name": "WBBL",
-        "logo": "https://img.sofascore.com/api/v1/team/274883/image"
-      },
-      "awayTeam": {
-        "name": "WBBL",
-        "logo": "https://img.sofascore.com/api/v1/team/274889/image"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/WBBL_APP_Play.jpg",
-      "date": "3 December 2026 - 1:45 PM",
-      "watchUrl": "/home/live/wbbl.html"
     }
   ];
 }
