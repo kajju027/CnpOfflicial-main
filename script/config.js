@@ -147,8 +147,8 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "name": "WBBL",
         "logo": "https://img.sofascore.com/api/v1/team/274889/image"
       },
-      "poster": "https://ik.imagekit.io/sayanmete/4250424_53125_ST-W_SS-W_fc-app-v2_1793352676697%20(1).webp",
-      "date": "28 November 2026 - 1:45 PM",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/WBBL_APP_Play.jpg",
+      "date": "3 December 2026 - 1:45 PM",
       "watchUrl": "/home/live/wbbl.html"
     }
   ];
