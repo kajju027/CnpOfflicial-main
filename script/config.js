@@ -110,7 +110,7 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
-      "tournament": "Woman's Big Bash League 2026",
+      "tournament": "Woman's Big Bash League FINAL",
       "homeTeam": {
         "name": "WBBL",
         "logo": "https://img.sofascore.com/api/v1/team/274883/image"
@@ -119,8 +119,8 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "name": "WBBL",
         "logo": "https://img.sofascore.com/api/v1/team/274889/image"
       },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/WBBL_APP_Play.jpg",
-      "date": "3 December 2026 - 1:45 PM",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/fkf.jpg",
+      "date": "5 December 2026 - 1:45 PM",
       "watchUrl": "/home/live/wbbl.html"
     },
     {
