@@ -234,6 +234,10 @@
     getJSON(API_URL, token)
       .then(function (data) {
         if (seq !== fetchSeq) return;
+        /* Report the feed's own update time to the footer clock. */
+        if (data && typeof data === "object" && window.CnpTVDataTime) {
+          window.CnpTVDataTime.report("sonyliv", data.updatedAt || data.last_updated);
+        }
         var matches = extractMatches(data).slice();
         matches.sort(function (a, b) { return rank(a) - rank(b); });
         renderMatches(matches.slice(0, 20));
