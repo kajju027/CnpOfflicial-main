@@ -629,8 +629,7 @@ html.lock { overflow: hidden; }
   color: var(--accent-ink, #2a1200);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
+  letter-spacing: 0.3px;
   text-decoration: none;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
@@ -829,8 +828,7 @@ html.lock { overflow: hidden; }
   color: rgba(255, 255, 255, 0.85);
   font-size: clamp(0.68rem, 1.1vw, 0.95rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 
@@ -917,8 +915,7 @@ html.lock { overflow: hidden; }
   color: #0c0e12;
   font-size: 0.8rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   text-decoration: none;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
@@ -1327,7 +1324,8 @@ main {
 .md-status {
   position: absolute;
   top: 9px;
-  right: 9px;
+  left: 9px;
+  right: auto;
   z-index: 3;
   display: inline-flex;
   align-items: center;
@@ -1340,8 +1338,7 @@ main {
   font-family: Inter, system-ui, sans-serif;
   font-size: 0.62rem;
   font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   pointer-events: none;
@@ -1406,10 +1403,9 @@ main {
   font-family: Inter, system-ui, sans-serif;
   font-size: 0.61rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.02em;
   line-height: 1.3;
   text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -1503,8 +1499,8 @@ main {
 }
 
 .md-watch-btn {
-  /* Unified white button: white background, black text, no shadow.
-     Per-event colors are no longer applied. */
+  /* Watch Now button: white background, black text, no shadow, normal
+     case ("Watch Now") — per-event colors are no longer applied. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1516,12 +1512,11 @@ main {
   background: var(--white);
   color: #0c0e12;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.61rem;
-  font-weight: 900;
-  letter-spacing: 0.055em;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   line-height: 1;
   text-decoration: none;
-  text-transform: uppercase;
   white-space: nowrap;
   transition: transform 0.18s ease, background 0.18s ease;
   cursor: pointer;
@@ -1660,8 +1655,8 @@ main {
   font-family: Inter, system-ui, sans-serif;
   font-size: 0.56rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-transform: none;
   user-select: none;
   pointer-events: none;
   animation: scroll-hint-bob 2s ease-in-out infinite;
@@ -1738,19 +1733,19 @@ main {
 
 .md-coming-soon,
 .md-soon {
+  /* Coming Soon = the opposite of Watch Now: black button, white text. */
   display: inline-flex;
   align-items: center;
   min-height: 26px;
   padding: 4px 10px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 999px;
-  background: var(--white);
-  color: #0c0e12;
+  background: #0b0d11;
+  color: #ffffff;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.55rem;
+  font-size: 0.56rem;
   font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
@@ -1879,7 +1874,7 @@ section[id] {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(255, 148, 60, 0.22);
 }
 .cnf-wordmark { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #f3f6fa; }
-.cnf-tagline { margin: 18px 0 0; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-soft); }
+.cnf-tagline { margin: 18px 0 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: none; color: var(--accent-soft); }
 .cnf-about { margin: 12px 0 0; max-width: 300px; font-size: 12.5px; line-height: 1.8; color: var(--text-muted); }
 .cnf-telegram {
   display: inline-flex; align-items: center; gap: 10px;
@@ -1897,7 +1892,7 @@ section[id] {
   align-items: center;
   gap: 8px;
   margin: 6px 0 16px;
-  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+  font-size: 10px; font-weight: 700; text-transform: none; letter-spacing: 0.08em;
   color: #cfd7df;
 }
 .cnf-col h3::before {
@@ -1917,7 +1912,7 @@ section[id] {
 }
 .cnf-refresh { display: flex; align-items: center; gap: 9px; font-size: 11px; color: var(--text-muted); }
 .cnf-refresh svg { width: 16px; height: 16px; color: var(--accent); }
-.cnf-refresh-label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #cfd7df; }
+.cnf-refresh-label { font-size: 10px; letter-spacing: 0.03em; text-transform: none; color: #cfd7df; }
 .cnf-refresh time { color: #dfe6ec; }
 .cnf-back-top { display: inline-flex; align-items: center; gap: 9px; min-height: 32px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; font-size: 11px; color: var(--text-muted); transition: color 0.2s, border-color 0.2s, background 0.2s; }
 .cnf-back-top svg { width: 15px; height: 15px; }
@@ -1969,8 +1964,8 @@ section[id] {
 #posterWrapper .team-name { display: block; overflow: visible; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; color: #fff; font-size: clamp(17px, 1.8vw, 24px); font-weight: 750; line-height: 1.22; text-wrap: balance; }
 #posterWrapper .vs-label { position: relative; color: #afbacb; font-size: 10px; font-weight: 500; letter-spacing: .12em; }
 #posterWrapper .action-buttons { display: flex; justify-content: center; margin-top: 23px; gap: 0; }
-#posterWrapper .watch-btn { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 46px; padding: 0 30px; border: 0; border-radius: 8px; background: #ffffff; color: #0c0e12; font-size: 11px; font-weight: 800; letter-spacing: .08em; box-shadow: none; text-shadow: none; transition: background .2s, transform .2s; }
-#posterWrapper .watch-btn:hover { transform: translateY(-2px); background: #e9edf1; }
+#posterWrapper .watch-btn { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 46px; padding: 0 30px; border: 0; border-radius: 8px; background: var(--hero-btn-bg, #ffffff); color: var(--hero-btn-text, #0c0e12); font-size: 11px; font-weight: 800; letter-spacing: .03em; box-shadow: none; text-shadow: none; text-transform: none; transition: background .2s, transform .2s; }
+#posterWrapper .watch-btn:hover { transform: translateY(-2px); background: var(--hero-btn-bg, #ffffff); filter: brightness(0.93); }
 #posterWrapper .watch-btn:focus-visible { outline: 3px solid #fff0d9; outline-offset: 5px; }
 #posterWrapper .watch-btn::after, #posterWrapper .watch-btn .ico::before, #posterWrapper .watch-btn .ico::after { display: none; }
 #posterWrapper .watch-btn .ico { width: 20px; height: 20px; background: none; border: 0; box-shadow: none; }
@@ -2019,9 +2014,9 @@ section[id] {
 #posterWrapper .vs-label::before, #posterWrapper .vs-label::after { content: ''; display: block; flex: 1; max-width: 190px; height: 1px; background: linear-gradient(90deg, transparent, #a8917a); }
 #posterWrapper .vs-label::after { transform: rotate(180deg); }
 #posterWrapper .action-buttons { margin-top: 25px; }
-#posterWrapper .watch-btn { min-height: 54px; padding: 0 28px; gap: 10px; border: 0; border-radius: 5px; background: #ffffff; color: #0c0e12; font-size: 16px; font-weight: 750; letter-spacing: .07em; box-shadow: none; }
-#posterWrapper .watch-btn:hover { filter: none; transform: none; background: #e9edf1; }
-#posterWrapper .watch-btn .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(12, 14, 18, 0.08); }
+#posterWrapper .watch-btn { min-height: 54px; padding: 0 28px; gap: 10px; border: 0; border-radius: 5px; background: var(--hero-btn-bg, #ffffff); color: var(--hero-btn-text, #0c0e12); font-size: 16px; font-weight: 750; letter-spacing: .02em; box-shadow: none; }
+#posterWrapper .watch-btn:hover { transform: none; background: var(--hero-btn-bg, #ffffff); filter: brightness(0.93); }
+#posterWrapper .watch-btn .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hero-btn-ico, rgba(12, 14, 18, 0.08)); }
 #posterWrapper .watch-btn .ico svg { width: 22px; height: 22px; }
 #posterWrapper .gradient-overlay { background: linear-gradient(180deg, transparent 24%, #03081118 38%, #0308119c 62%, #030811ed 100%); }
 #posterWrapper .match-title, #posterWrapper .team, #posterWrapper .vs-label, #posterWrapper .action-buttons { opacity: 0; transform: translate3d(0, 12px, 0); }
@@ -2117,9 +2112,9 @@ section[id] {
 #posterWrapper .team-name { font-size: clamp(24px,2.85vw,38px); font-weight: 700; letter-spacing: -.012em; }
 #posterWrapper .vs-label { height: 32px; font-size: 18px; gap: 14px; }
 #posterWrapper .action-buttons { margin-top: 22px; }
-#posterWrapper .watch-btn { min-height: 52px; padding: 0 24px; gap: 8px; border-radius: 4px; color: #0c0e12; background: #ffffff; font-size: 15px; font-weight: 700; letter-spacing: 1px; box-shadow: none; }
-#posterWrapper .watch-btn:hover { filter: none; box-shadow: none; background: #e9edf1; }
-#posterWrapper .watch-btn .ico { width: 38px; height: 38px; flex: 0 0 38px; background: rgba(12, 14, 18, 0.08); }
+#posterWrapper .watch-btn { min-height: 52px; padding: 0 24px; gap: 8px; border-radius: 4px; color: var(--hero-btn-text, #0c0e12); background: var(--hero-btn-bg, #ffffff); font-size: 15px; font-weight: 700; letter-spacing: .3px; box-shadow: none; }
+#posterWrapper .watch-btn:hover { filter: brightness(0.93); box-shadow: none; background: var(--hero-btn-bg, #ffffff); }
+#posterWrapper .watch-btn .ico { width: 38px; height: 38px; flex: 0 0 38px; background: var(--hero-btn-ico, rgba(12, 14, 18, 0.08)); }
 #posterWrapper .watch-btn .ico svg { width: 21px; height: 21px; color: inherit; }
 #posterWrapper .watch-btn::after { content: ''; display: block; position: absolute; inset: 0 auto 0 0; width: 45%; z-index: 3; pointer-events: none; background: linear-gradient(105deg,transparent,rgba(12,14,18,.10) 50%,transparent); opacity: 0; transform: translate3d(-160%,0,0) skewX(-20deg); animation: none; }
 #posterWrapper .poster-section.active .watch-btn::after { animation: mc-orange-shine 5s cubic-bezier(.45,0,.25,1) 1s infinite; }
