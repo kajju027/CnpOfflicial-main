@@ -40,16 +40,15 @@
 
   function renderArticle(article) {
     var title = escapeHtml(article && article.title || 'Sports update');
-    var source = escapeHtml(article && article.source || 'Sports news');
     var image = safeHttpUrl(article && article.image) || FALLBACK_IMAGE;
     var url = safeHttpUrl(article && article.link) || '/news/';
     var target = url === '/news/' ? '' : ' target="_blank" rel="noopener noreferrer"';
 
+    /* Only poster + text + time: no source/brand watermark on the card. */
     return '' +
       '<a class="news-card-landing" href="' + escapeHtml(url) + '"' + target + '>' +
         '<div class="news-card-media">' +
           '<img class="news-card-img" src="' + escapeHtml(image) + '" alt="" loading="lazy" decoding="async" data-news-image>' +
-          '<span class="news-card-source">' + source + '</span>' +
         '</div>' +
         '<div class="news-card-body">' +
           '<h3 class="news-card-title">' + title + '</h3>' +
@@ -115,6 +114,14 @@
         renderFailure();
         return;
       }
+
+      /* Newest first: sort by publication date so the latest news is
+         always the first card, regardless of feed order. */
+      articles = articles.slice().sort(function (left, right) {
+        var a = new Date(left && left.pubDate || 0).getTime() || 0;
+        var b = new Date(right && right.pubDate || 0).getTime() || 0;
+        return b - a;
+      });
 
       // Home page rule: render exactly the first ten API news items at most.
       track.innerHTML = articles.slice(0, MAX_ITEMS).map(renderArticle).join('') + renderMoreCard();
