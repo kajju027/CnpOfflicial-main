@@ -1,8 +1,8 @@
 var CNPTV_CONF = {
   siteName: "CnpTV Live",
 
-  build: "28",
-  heroSlideDuration: 10000,
+  build: "30",
+  heroSlideDuration: 4000,   /* hero auto-slides every 4 seconds */
   maxHeroMatches: 8,
   heroFeedUrl: "",
   eventRefreshMs: 300000,
@@ -10,9 +10,9 @@ var CNPTV_CONF = {
   apis: {
     football:            "https://sonujson-v5.pages.dev/Data/events/football.json",
     cricket:             "https://sonujson-v5.pages.dev/Data/events/cricket.json",
-    willow:              "https://sonujson-v5.pages.dev/Data/willow.json",
-    willowLive:          "https://sonujson-v5.pages.dev/Data/willow.json",
-    willowSnapshot:      "",
+    willow:              "https://sonujson-v7.pages.dev/Data/willow.json",
+    willowLive:          "https://sonujson-v7.pages.dev/Data/willow.json",
+    willowSnapshot:      "https://sonujson-v5.pages.dev/Data/willow.json",
     fancode:             "https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json",
     fanCode:             "https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json",
     fancodeSnapshot:     "",
@@ -46,6 +46,21 @@ var CNPTV_CONF = {
     comingSoon: "Coming Soon",
     viewAll:    "View All Events"
   },
+
+  /* ---- Button theme --------------------------------------------------
+     Every Watch Now / Coming Soon button on the site is unified: white
+     background, black text, no shadow. The eventColors palette below is
+     kept for backward compatibility only — scripts no longer apply it. */
+  eventColors: {
+    red:    { bg: "#e03131", text: "#ffffff" },
+    blue:   { bg: "#1971c2", text: "#ffffff" },
+    green:  { bg: "#2f9e44", text: "#ffffff" },
+    orange: { bg: "#ff943c", text: "#2a1200" },
+    purple: { bg: "#7048e8", text: "#ffffff" },
+    black:  { bg: "#111318", text: "#ffffff" },
+    white:  { bg: "#ffffff", text: "#111318" }
+  },
+  defaultEventColor: "white",
 
   playerBase: "",
 
@@ -92,6 +107,60 @@ window.CnpTVHelper = (function () {
   return { buildUrl: buildUrl, extractId: extractId, toTitleCase: toTitleCase };
 })();
 
+/* ---- Event color resolver ------------------------------------------
+   Usage (any script):
+     var pair = window.CnpTVColors.resolve(item);   // { bg, text }
+   Accepts item.colors / item.color as a palette name, a hex value or
+   { bg, text }. Falls back to the site default (orange). The text
+   color is derived automatically from background luminance when only
+   a color name/hex is given. */
+window.CnpTVColors = (function () {
+  function hexToRgb(hex) {
+    var clean = String(hex || "").replace("#", "").trim();
+    if (clean.length === 3) clean = clean.replace(/(.)/g, "$1$1");
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16)
+    };
+  }
+
+  function readableText(rgb) {
+    if (!rgb) return "#ffffff";
+    /* WCAG relative luminance — dark backgrounds get white text. */
+    var luminance = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    return luminance > 0.62 ? "#111318" : "#ffffff";
+  }
+
+  function resolve(item) {
+    var cfg = window.CNPTV_CONFIG || window.MATCHDEKHO_CONFIG || {};
+    var palette = cfg.eventColors || {};
+    var fallbackName = cfg.defaultEventColor || "orange";
+    var requested = item && (item.colors || item.color || item.colour);
+
+    if (requested && typeof requested === "object" && !Array.isArray(requested) && (requested.bg || requested.background)) {
+      var customBg = String(requested.bg || requested.background);
+      var rgbCustom = hexToRgb(customBg);
+      return { bg: customBg, text: String(requested.text || requested.fg || readableText(rgbCustom)) };
+    }
+
+    var name = String(requested == null ? fallbackName : requested).trim().toLowerCase();
+    var fromPalette = palette[name];
+    if (fromPalette && fromPalette.bg) {
+      return { bg: String(fromPalette.bg), text: String(fromPalette.text || readableText(hexToRgb(fromPalette.bg))) };
+    }
+
+    var rgbNamed = hexToRgb(name);
+    if (rgbNamed) return { bg: name, text: readableText(rgbNamed) };
+
+    var fallbackPair = palette[fallbackName] || { bg: "#ff943c", text: "#2a1200" };
+    return { bg: String(fallbackPair.bg), text: String(fallbackPair.text || readableText(hexToRgb(fallbackPair.bg))) };
+  }
+
+  return { resolve: resolve, readableText: readableText, hexToRgb: hexToRgb };
+})();
+
 if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
   CNPTV_CONF.heroMatches = [
     {
@@ -108,6 +177,7 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
       "date": "4TH December 2026 - 8:00 PM",
       "status": "live",
       "venue": "Dubai International Stadium",
+      "colors": "blue",
       "watchUrl": "/home/live/ilt20.html"
     },
     {
@@ -124,39 +194,7 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
       "date": "04 December 2026, 05:00 PM",
       "status": "upcoming",
       "venue": "",
-      "watchUrl": "/home/live/sa-vs-ban.html"
-    }
-  ];
-}
-
-if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
-  CNPTV_CONF.heroMatches = [
-    {
-      "tournament": "International League T20 2026",
-      "homeTeam": {
-        "name": "ILT20",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "awayTeam": {
-        "name": "ILT20",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251068_53162_MIE_SW_FC-APP.jpg?hash=eyJrZXkiOiJza2lsbHVwLXVwbG9hZHMvY21zLW1lZGlhLzQyNTEwNjhfNTMxNjJfTUlFX1NXX0ZDLUFQUC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiY292ZXIiLCJ3aWR0aCI6ODAwLCJoZWlnaHQiOjEwMDB9LCJ3ZWJwIjp7InF1YWxpdHkiOjYwLCJsb3NzbGVzcyI6ZmFsc2V9fSwib3V0cHV0Rm9ybWF0Ijoid2VicCJ9",
-      "date": "6TH December 2026 - 3:00 PM",
-      "watchUrl": "/home/live/ilt20.html"
-    },
-    {
-      "tournament": "Bangladesh tour of South Africa 2026",
-      "homeTeam": {
-        "name": "South Africa",
-        "logo": "https://flagpedia.net/data/flags/w1160/za.webp"
-      },
-      "awayTeam": {
-        "name": "Bangladesh",
-        "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/SA_vs_BAN_ODI_2026_FC-App.jpg",
-      "date": "04 December 2026, 05:00 PM",
+      "colors": "green",
       "watchUrl": "/home/live/sa-vs-ban.html"
     }
   ];
