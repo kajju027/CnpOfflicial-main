@@ -144,80 +144,16 @@
 #sports .live-events-track { cursor: grab; }
 #sports .live-events-track.is-dragging { cursor: grabbing; scroll-behavior: auto; user-select: none; }
 
+/* Poster cards inside #sports (FanCode, AddOn Stream, Sony LIV) — the
+   full neon design lives in main.css; only sizes are tuned here. */
 #sports .md-card,
 #sports .md-skeleton {
   width: var(--home-card-width);
   flex-shrink: 0;
-  border: 1px solid var(--home-line);
-  border-radius: 14px;
-  background: var(--home-surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-  overflow: hidden;
+  border-radius: 16px;
 }
 
-#sports .md-card:hover {
-  border-color: rgba(255, 148, 60, 0.4);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
-  transform: translateY(-5px);
-}
-
-#sports .md-card.md-view-all-card:hover {
-  border-color: rgba(255, 148, 60, 0.55);
-}
-
-#sports .md-thumb { background: #0d1820; }
-
-#sports .md-info {
-  padding: 13px 14px 14px;
-  background: linear-gradient(155deg, rgba(16, 27, 38, 0.98), rgba(10, 17, 24, 1));
-}
-
-#sports .md-tournament { color: var(--home-yellow); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#sports .md-vs { border-color: rgba(255, 148, 60, 0.36); color: #ffb26b; background: rgba(255, 148, 60, 0.10); }
-#sports .md-status.md-live { border-color: rgba(255, 255, 255, 0.2); color: #16181d; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
-#sports .md-status.md-live::before { background: var(--home-live); animation: md-pulse 1.4s ease-in-out infinite; }
-#sports .md-status.md-upcoming { border-color: rgba(255, 255, 255, 0.2); color: #16181d; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
-#sports .md-status.md-ended { color: #cfd8df; background: rgba(24, 30, 38, 0.92); }
-
-#sports .md-watch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 30px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  color: #0c0e12;
-  background: #ffffff;
-  font-size: 0.6rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.18s ease, transform 0.18s ease;
-  cursor: pointer;
-}
-#sports .md-watch-btn:hover { background: #e9edf1; transform: translateY(-1px); }
-#sports .md-watch-btn-icon { font-size: 0.65rem; }
-
-#sports .md-coming-soon {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  color: #ffffff;
-  background: #0b0d11;
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  cursor: default;
-}
-
-#sports .md-view-all-card {
+#sports .md-card.md-view-all-card {
   display: flex !important;
   flex-direction: column;
   align-items: center;
@@ -225,32 +161,34 @@
   gap: 12px;
   text-decoration: none;
   border-style: dashed !important;
-  border-color: rgba(255, 148, 60, 0.3) !important;
+  border-color: var(--card-accent-line, rgba(255, 148, 60, 0.3)) !important;
   color: var(--home-aqua);
-  background: radial-gradient(circle at 50% 35%, rgba(255, 148, 60, 0.06), transparent 58%), var(--home-surface) !important;
+  background: var(--home-surface) !important;
 }
 
-#sports .md-view-all-card:hover {
-  background: radial-gradient(circle at 50% 35%, rgba(255, 148, 60, 0.11), transparent 60%), var(--home-surface-2) !important;
+#sports .md-card.md-view-all-card:hover {
+  border-color: var(--card-accent, rgba(255, 148, 60, 0.55)) !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 24px var(--card-accent-soft, rgba(255, 148, 60, 0.18)) !important;
 }
 
 .event-match-card,
 .event-match-skeleton {
   flex: 0 0 var(--home-card-width);
   overflow: hidden;
-  border: 1px solid var(--card-accent-glow, var(--home-line));
-  border-radius: 14px;
-  background: var(--home-surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--card-accent-line, var(--home-line));
+  border-radius: 16px;
+  background: #0b0c0f;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
   scroll-snap-align: start;
 }
 
 .event-match-card {
-  min-height: 248px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
   color: var(--home-text);
   text-decoration: none;
   cursor: pointer;
-  display: block;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -258,136 +196,143 @@
 
 .event-match-card:hover {
   border-color: var(--card-accent, var(--home-accent));
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42), 0 0 20px var(--card-accent-soft, rgba(255, 148, 60, 0.16));
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 26px var(--card-accent-soft, rgba(255, 148, 60, 0.2));
   transform: translateY(-5px);
 }
 
 .event-match-card.event-no-hover { cursor: default; }
 .event-match-card.event-no-hover:hover {
   transform: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  border-color: var(--card-accent-glow, var(--home-line));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  border-color: var(--card-accent-line, var(--home-line));
 }
 
-/* The card's own colour field: a dark base with a soft neon glow in the
-   card's accent colour rising from two corners. */
+/* ---- Poster stage -----------------------------------------------------
+   Cricket / Football / Other Sports feeds carry no poster photos, so
+   the visual is built like one: the card's own neon colour glows like
+   stadium floodlight over a dark pitch, with fine lines and a horizon
+   arc — every card a different colour, black page behind them. */
 .event-match-visual {
   position: relative;
-  min-height: 177px;
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  padding: 14px 12px 7px;
+  padding: 16px 14px 14px;
   background:
-    radial-gradient(circle at 4% 1%, var(--card-accent-soft, rgba(255, 148, 60, 0.14)), transparent 44%),
-    radial-gradient(circle at 96% 100%, var(--card-accent-soft, rgba(56, 148, 255, 0.14)), transparent 50%),
-    linear-gradient(125deg, #10131a 0%, #0b0d12 58%, #0e1118 100%);
+    radial-gradient(120% 92% at 50% -8%, var(--card-accent-mid, rgba(255, 148, 60, 0.3)) 0%, transparent 54%),
+    radial-gradient(95% 62% at 106% 112%, var(--card-accent-soft, rgba(255, 148, 60, 0.14)) 0%, transparent 58%),
+    radial-gradient(85% 56% at -8% 112%, var(--card-accent-soft, rgba(255, 148, 60, 0.14)) 0%, transparent 56%),
+    linear-gradient(170deg, #191c23 0%, #0a0b0e 60%, #0f1016 100%);
 }
 
-.event-match-visual::before,
+/* fine pitch stripes fading out from the glow */
+.event-match-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 26px);
+  -webkit-mask-image: radial-gradient(130% 95% at 50% 8%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(130% 95% at 50% 8%, #000 0%, transparent 74%);
+  pointer-events: none;
+}
+
+/* glowing horizon arc under the teams */
 .event-match-visual::after {
   content: '';
   position: absolute;
-  pointer-events: none;
+  left: -18%;
+  right: -18%;
+  bottom: -52%;
+  height: 96%;
   border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 -24px 0 -22px rgba(255, 255, 255, 0.07), 0 -50px 0 -48px rgba(255, 255, 255, 0.05);
+  background: radial-gradient(closest-side, rgba(4, 5, 8, 0.42), transparent);
+  pointer-events: none;
 }
 
-.event-match-visual::before {
-  width: 150%;
-  height: 83%;
-  bottom: -57%;
-  left: -26%;
-  border: 1px solid rgba(218, 255, 248, 0.11);
-  box-shadow: 0 -26px 0 -25px rgba(218, 255, 248, 0.075), 0 -53px 0 -52px rgba(218, 255, 248, 0.05);
-  transform: rotate(6deg);
-}
-
-.event-match-visual::after {
-  width: 130px;
-  height: 130px;
-  top: -72px;
-  right: -48px;
-  border: 22px solid rgba(195, 255, 243, 0.06);
-}
-
-/* Live chip floats top-LEFT again (its original spot); upcoming cards
-   show no chip at all. */
+/* Status pill ON the poster, bottom-left — exactly like the FanCode
+   reference: white pill, red pulsing dot while live, plain white pill
+   for Coming Soon. */
 .event-match-visual > .event-status-chip {
   position: absolute;
-  top: 9px;
-  left: 9px;
+  bottom: 10px;
+  left: 10px;
+  top: auto;
   right: auto;
-  z-index: 2;
+  z-index: 3;
 }
 
 .event-status-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 22px;
-  padding: 0 9px;
+  min-height: 24px;
+  padding: 3px 11px;
   border-radius: 999px;
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-}
-
-.event-status-chip.live {
-  color: #16181d;
   background: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+  color: #16181d;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
 }
 
 .event-status-chip.live::before {
   content: '';
-  width: 5px;
-  height: 5px;
-  margin-right: 5px;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
   border-radius: 50%;
   background: var(--home-live);
+  box-shadow: 0 0 7px rgba(255, 45, 85, 0.8);
   animation: md-pulse 1.4s ease-in-out infinite;
 }
 
+/* Tournament line under the poster, in the card's own colour. */
 .event-type-line {
-  min-height: 21px;
-  margin: 4px 0 8px;
-  /* wide symmetric padding keeps the centred type clear of the
-     top-left Live chip on live cards */
-  padding: 0 52px;
+  margin: 0;
+  min-height: 18px;
   overflow: hidden;
   color: var(--card-accent, #ffbd7d);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 800;
+  letter-spacing: 0.01em;
   line-height: 1.35;
-  text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.event-teams-row { position: relative; z-index: 1; }
-
 .event-teams-row {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 35px 1fr;
-  align-items: center;
-  gap: 5px;
+  grid-template-columns: 1fr 34px 1fr;
+  align-items: start;
+  gap: 6px;
+  padding-top: 6px;
 }
 
 .event-team {
   min-width: 0;
   display: grid;
   justify-items: center;
-  gap: 5px;
+  gap: 7px;
 }
 
 .event-team-logo {
   position: relative;
-  width: 61px;
+  width: 72px;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--card-accent-glow, rgba(230, 244, 255, 0.19));
+  border: 2px solid var(--card-accent-glow, rgba(230, 244, 255, 0.2));
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #2b3542, #12161d 70%);
-  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.38), 0 5px 15px rgba(0, 0, 0, 0.25);
+  background: radial-gradient(circle at 32% 26%, #2a313c, #10131a 72%);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.5),
+    0 0 20px var(--card-accent-soft, rgba(255, 148, 60, 0.2)),
+    inset 0 0 16px rgba(0, 0, 0, 0.4);
 }
 
 .event-team-logo img {
@@ -404,7 +349,7 @@
   width: 100%;
   height: 100%;
   color: #e7f6f4;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 900;
   letter-spacing: -0.04em;
 }
@@ -416,33 +361,37 @@
   width: 100%;
   overflow: hidden;
   color: #f4f7fa;
-  font-size: 0.68rem;
-  font-weight: 760;
+  font-size: 0.66rem;
+  font-weight: 750;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 .event-versus {
-  width: 35px;
-  height: 35px;
+  width: 34px;
+  height: 34px;
+  /* keeps the chip centred against the 72px team crests */
+  margin-top: 19px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--card-accent-glow, rgba(255, 255, 255, 0.16));
+  border: 1px solid var(--card-accent-glow, rgba(255, 255, 255, 0.18));
   border-radius: 50%;
   color: var(--card-accent, #e0e7ee);
-  background: rgba(10, 13, 18, 0.6);
-  font-size: 0.6rem;
+  background: rgba(8, 10, 14, 0.62);
+  box-shadow: 0 0 14px var(--card-accent-soft, rgba(255, 148, 60, 0.18));
+  font-size: 0.62rem;
   font-weight: 900;
 }
 
 .event-match-info {
-  min-height: 74px;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 10px 12px 12px;
-  background: #0d0f14;
+  gap: 9px;
+  padding: 11px 13px 13px;
+  background: #0b0c0f;
 }
 
 .event-league { display: none; }
@@ -489,7 +438,7 @@
 .event-schedule-time { color: #ced8df !important; }
 
 /* Watch Now = white button (black text); Coming Soon = the exact
-   opposite (black button, white text). No shadows, no caps. */
+   opposite (black button, white text). Compact, Title Case, no caps. */
 .event-watch-label {
   flex: 0 0 auto;
   min-height: 30px;
@@ -497,52 +446,55 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0 14px;
+  padding: 0 13px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   color: #0c0e12;
   background: #ffffff;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  transition: background 0.18s ease;
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 
-.event-watch-label:hover { background: #e9edf1; }
+.event-watch-label:hover { background: #e9edf1; transform: translateY(-1px); }
 
-.event-watch-label span { font-size: 0.72rem; }
+.event-watch-label span { font-size: 0.68rem; }
 
 .event-watch-label.upcoming {
   color: #ffffff;
-  background: #0b0d11;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #08090c;
+  border: 1px solid rgba(255, 255, 255, 0.32);
   cursor: default;
 }
+
+.event-watch-label.upcoming:hover { background: #08090c; transform: none; }
 
 .event-watch-label.ended { color: #aeb7c2; background: rgba(255, 255, 255, 0.55); }
 
 .event-view-all-card {
   flex: 0 0 var(--home-card-width);
-  min-height: 248px;
+  min-height: 250px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 13px;
   border: 1px dashed rgba(255, 148, 60, 0.32);
-  border-radius: 14px;
+  border-radius: 16px;
   color: var(--home-aqua);
-  background: radial-gradient(circle at 50% 35%, rgba(255, 148, 60, 0.06), transparent 58%), var(--home-surface);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 148, 60, 0.06), transparent 58%), #0b0c0f;
   text-decoration: none;
   scroll-snap-align: start;
-  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
   cursor: pointer;
 }
 
 .event-view-all-card:hover {
-  background: radial-gradient(circle at 50% 35%, rgba(255, 148, 60, 0.11), transparent 60%), var(--home-surface-2);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 148, 60, 0.11), transparent 60%), #101216;
   border-color: rgba(255, 148, 60, 0.55);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 148, 60, 0.14);
   transform: translateY(-5px);
 }
 
@@ -571,7 +523,9 @@
 }
 
 .event-match-skeleton {
-  min-height: 248px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
   border-color: var(--home-line);
   background: linear-gradient(100deg, #0a0d12 30%, #141922 45%, #0a0d12 60%);
   background-size: 240% 100%;
@@ -579,9 +533,9 @@
 }
 
 .event-match-skeleton span { display: block; border-radius: 9px; background: rgba(255, 255, 255, 0.075); }
-.event-match-skeleton span:nth-child(1) { height: 177px; border-radius: 0; }
-.event-match-skeleton span:nth-child(2) { width: 62%; height: 12px; margin: 23px 16px; }
-.event-match-skeleton span:nth-child(3) { width: 42%; height: 10px; margin: 0 16px; }
+.event-match-skeleton span:nth-child(1) { aspect-ratio: 16 / 10; border-radius: 0; flex: 0 0 auto; }
+.event-match-skeleton span:nth-child(2) { width: 62%; height: 12px; margin: 22px 16px 0; }
+.event-match-skeleton span:nth-child(3) { width: 42%; height: 10px; margin: 10px 16px; }
 
 @keyframes event-shimmer { to { background-position: -240% 0; } }
 
@@ -685,14 +639,10 @@ header {
 .site-foot-legal { justify-content: flex-end !important; gap: 15px !important; }
 .site-foot-legal a { font-size: .72rem !important; }
 
-#fancodeSection .md-footer { align-items: center; }
-#fancodeSection .md-actions { flex-wrap: nowrap; gap: 4px; max-width: 58%; overflow-x: auto; scrollbar-width: none; }
-#fancodeSection .md-actions::-webkit-scrollbar { display: none; }
-#fancodeSection .md-watch-btn { min-height: 25px; gap: 4px; padding: 4px 6px; border-radius: 5px; font-size: .47rem; letter-spacing: .035em; box-shadow: none; }
-#fancodeSection .md-watch-btn-icon { font-size: .45rem; }
-#fancodeSection .md-watch-language { padding-left: 4px; border-left: 1px solid rgba(7, 35, 31, .2); font-size: .46rem; font-weight: 900; }
-#fancodeSection .md-soon { min-height: 24px; padding: 4px 7px; font-size: .48rem; }
-#fancodeSection .md-coming-soon { min-height: 25px; padding: 3px 8px; font-size: .47rem; letter-spacing: .035em; }
+/* FanCode poster cards: one compact white Watch Now button per card
+   plus small language chips when a match has several commentary
+   languages. No legacy micro-button overrides. */
+#fancodeSection .md-actions { flex-wrap: nowrap; gap: 5px; max-width: 62%; justify-content: flex-end; }
 
 @media (max-width: 1023px) {
   header { min-height: 62px; }
@@ -724,13 +674,12 @@ header {
   #sports .sony-liv-carousel-wrapper .sony-liv-arrow { display: none; }
 
   .event-match-card,
-  .event-match-skeleton { min-height: 252px; }
-  .event-match-visual { min-height: 169px; }
-  .event-match-skeleton span:nth-child(1) { height: 169px; }
-  .event-team-logo { width: 58px; }
-  .event-type-line { font-size: .64rem; }
-  .event-match-info { min-height: 74px; }
-  .event-watch-label { min-height: 29px; font-size: .62rem; }
+  .event-match-skeleton { min-height: 248px; }
+  .event-team-logo { width: 64px; }
+  .event-versus { margin-top: 15px; }
+  .event-type-line { font-size: 0.68rem; }
+  .event-status-chip { min-height: 22px; font-size: 0.56rem; padding: 2px 9px; }
+  .event-watch-label { min-height: 29px; font-size: 0.62rem; }
   .event-view-all-card { min-height: 246px; }
 
   .site-foot { padding-top: 34px !important; }
@@ -745,7 +694,8 @@ header {
   #sports .section-hd { align-items: center !important; }
   #sports .section-hd-title { font-size: 1.28rem !important; }
   #sports .section-hd-status { display: none; }
-  .event-team-logo { width: 54px; }
+  .event-team-logo { width: 58px; }
+  .event-versus { width: 30px; height: 30px; margin-top: 14px; }
   .event-watch-label { padding-inline: 7px; }
   .site-foot-legal { flex-wrap: wrap; }
 }
