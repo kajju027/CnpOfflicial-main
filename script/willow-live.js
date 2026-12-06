@@ -14,12 +14,12 @@
     styleEl.id = 'willow-default-btn-style';
     styleEl.textContent =
       '.md-watch-btn.md-watch-btn-default{' +
-        'background:linear-gradient(135deg,rgba(255,184,0,.22),rgba(255,136,0,.12));' +
-        'border-color:rgba(255,184,0,.6);color:#ffb800;' +
-        'box-shadow:0 0 0 1px rgba(255,184,0,.25),0 4px 14px rgba(255,136,0,.22);' +
+        'background:var(--wc-bg,linear-gradient(135deg,rgba(255,148,60,.24),rgba(245,112,10,.14)));' +
+        'border-color:rgba(255,148,60,.55);color:#ffb26b;' +
+        'box-shadow:0 0 0 1px rgba(255,148,60,.2),0 4px 14px rgba(255,148,60,.2);' +
       '}' +
       '.md-watch-btn.md-watch-btn-default .md-watch-btn-icon,' +
-      '.md-watch-btn.md-watch-btn-default .md-watch-language{color:#ffb800;}';
+      '.md-watch-btn.md-watch-btn-default .md-watch-language{color:#ffb26b;}';
     document.head.appendChild(styleEl);
   }
 
@@ -321,6 +321,10 @@
       })
       .then(function (data) {
         if (seq !== fetchSeq) return;
+        /* Report the feed's own update time to the footer clock. */
+        if (data && typeof data === 'object' && window.CnpTVDataTime) {
+          window.CnpTVDataTime.report('willow', data.last_updated || data.updatedAt);
+        }
         var matches = extractMatches(data).slice(0, 20);
         renderMatches(matches);
       })
