@@ -1,7 +1,7 @@
 var CNPTV_CONF = {
-  siteName: "MatchCentral",
+  siteName: "CnpTV Live",
 
-  build: "24",
+  build: "28",
   heroSlideDuration: 10000,
   maxHeroMatches: 8,
   heroFeedUrl: "",
@@ -17,8 +17,8 @@ var CNPTV_CONF = {
     fanCode:             "https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json",
     fancodeSnapshot:     "",
     fanCodeSnapshot:     "",
-    worldSports:         "https://matchdekho.in/api/world-sports.json",
-    worldSportsSnapshot: "",
+    otherSports:         "https://sonujson-v6.pages.dev/Data/events/allinone.json",
+    otherSportsSnapshot: "",
     sonyLiv:             "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json",
     sony:                "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json"
   },
@@ -26,11 +26,15 @@ var CNPTV_CONF = {
   sections: {
     football:    { link: "/watch/football/",   idMode: "param", idKey: "id", viewAllLink: "/watch/football/"  },
     cricket:     { link: "/watch/cricket/",    idMode: "param", idKey: "id", viewAllLink: "/watch/cricket/"   },
-    willow:      { link: "/watch/willow/",     idMode: "param", idKey: "", viewAllLink: "/watch/willow/"    },
+    willow:      { link: "/watch/willow/",     idMode: "param", idKey: "", viewAllLink: "/watch/willow/"      },
     fancode:     { link: "/watch/fancode/pz/", idMode: "param", idKey: "id", viewAllLink: "/watch/fancode/"   },
-    worldSports: { link: "/watch/wwsports/",   idMode: "param", idKey: "id", viewAllLink: "/watch/wwsports/"  },
+    otherSports: { link: "/watch/others/",     idMode: "param", idKey: "id", viewAllLink: "/watch/others/"    },
     sonyLiv:     { link: "/watch/sliv/",       idMode: "param", idKey: "id", viewAllLink: "/watch/sliv/"      }
   },
+
+  /* Other Sports Events: values of the "cat" field that must be removed.
+     Comparison is done after trimming whitespace and lower-casing. */
+  otherSportsExclude: ["cricket", "football"],
 
   cardLimit: 10,
   upcomingClickable: true,
@@ -91,25 +95,6 @@ window.CnpTVHelper = (function () {
 if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
   CNPTV_CONF.heroMatches = [
     {
-      "tournament": "WEST INDIES TOUR OF INDIA - 3RD T20I",
-      "homeTeam": {
-        "name": "India",
-        "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
-      },
-      "awayTeam": {
-        "name": "West Indies",
-        "logo": "https://upload.wikimedia.org/wikipedia/de/f/f8/West_Indies_Cricket_Board_Logo.svg?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=original"
-      },
-      "poster": "https://img10.hotstar.com/image/upload/f_auto,q_90,w_1920/sources/r1/cms/prod/9280/1791259109280-i",
-      "date": "17 OCT 2026, 07:00 PM",
-      "watchUrl": "/home/live/ind-vs-wi.html"
-    }
-  ];
-}
-
-if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
-  CNPTV_CONF.heroMatches = [
-    {
       "tournament": "International League T20 2026",
       "homeTeam": {
         "name": "ILT20",
@@ -119,8 +104,10 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "name": "ILT20",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251068_53162_MIE_SW_FC-APP.jpg",
-      "date": "6TH December 2026 - 3:00 PM",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251067_53162_ADKR_GG_FC-APP.jpg",
+      "date": "4TH December 2026 - 8:00 PM",
+      "status": "live",
+      "venue": "Dubai International Stadium",
       "watchUrl": "/home/live/ilt20.html"
     },
     {
@@ -135,6 +122,8 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       },
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/SA_vs_BAN_ODI_2026_FC-App.jpg",
       "date": "04 December 2026, 05:00 PM",
+      "status": "upcoming",
+      "venue": "",
       "watchUrl": "/home/live/sa-vs-ban.html"
     }
   ];
