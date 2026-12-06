@@ -9,21 +9,6 @@
   var PLAYER_BASE  = cfg.playerBase || '';
   var EAGER_CARDS  = 5;
 
-  if (!document.getElementById('willow-default-btn-style')) {
-    var styleEl = document.createElement('style');
-    styleEl.id = 'willow-default-btn-style';
-    styleEl.textContent =
-      '.md-watch-btn.md-watch-btn-default{' +
-        'background:#ffffff;' +
-        'border-color:transparent;color:#0c0e12;' +
-        'box-shadow:none;' +
-      '}' +
-      '.md-watch-btn.md-watch-btn-default:hover{background:#e9edf1;}' +
-      '.md-watch-btn.md-watch-btn-default .md-watch-btn-icon,' +
-      '.md-watch-btn.md-watch-btn-default .md-watch-language{color:#0c0e12;}';
-    document.head.appendChild(styleEl);
-  }
-
   var track      = document.getElementById('willowLiveTrack');
   var arrowLeft  = document.getElementById('willowLiveArrowLeft');
   var arrowRight = document.getElementById('willowLiveArrowRight');
@@ -191,10 +176,13 @@
     var cfgObj = window.CNPTV_CONFIG || window.MATCHDEKHO_CONFIG || {};
     var cardLimit = Number(cfgObj.cardLimit) || 10;
     var labels = cfgObj.labels || {};
+    var watchLabel = labels.watchNow || 'Watch Now';
     var comingSoonLabel = labels.comingSoon || 'Coming Soon';
     var viewAllLabel = labels.viewAll || 'View All Events';
     var secCfg = (cfgObj.sections || {}).willow || {};
     var viewAllLink = secCfg.viewAllLink || '/watch/willow/';
+    var upcomingClickable = cfgObj.upcomingClickable !== false;
+    var accents = window.CnpTVAccents && typeof window.CnpTVAccents.vars === 'function' ? window.CnpTVAccents : null;
 
     updateSectionStatus(matches);
 
@@ -218,47 +206,55 @@
       var time       = escapeHtml(pick(m, ['time', 'startTime', 'date', 'matchTime', 'scheduled_time', 'start_time']));
 
       var isUpcoming = status.className === 'upcoming';
-      var watchHtml = '';
+      var href = isUpcoming ? viewAllLink : (id ? buildPlayerUrl(id) : '');
+      var canClick = href && (!isUpcoming || upcomingClickable);
+      var safeHref = escapeHtml(href);
+      var accentStyle = accents ? accents.vars(i) : '';
 
-      if (isUpcoming) {
-        watchHtml = '<div class="md-actions"><a class="md-watch-btn md-coming-soon" href="' +
-          escapeHtml(viewAllLink) + '" target="_blank" rel="noopener">' + escapeHtml(comingSoonLabel) + '</a></div>';
-      } else if (id) {
-        var href = escapeHtml(buildPlayerUrl(id));
-        watchHtml = '<div class="md-actions"><a class="md-watch-btn md-watch-btn-default" href="' + href + '" target="_blank" rel="noopener" ' +
-          'aria-label="Watch ' + imgAlt + ' live">' +
-          '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span>' +
-          '<span>Watch Live</span>' +
-          '</a></div>';
-      }
+      var watchHtml = isUpcoming
+        ? '<span class="md-watch-btn md-coming-soon">' + escapeHtml(comingSoonLabel) + '</span>'
+        : id
+          ? '<span class="md-watch-btn"><span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span>' + escapeHtml(watchLabel) + '</span>'
+          : '<span class="md-soon">Event details soon</span>';
 
       var matchupHtml = '';
       if (matchup) {
         matchupHtml = '<div class="md-matchup">' +
           '<span class="md-team">' + escapeHtml(matchup.home) + '</span>' +
-          '<span class="md-vs">VS</span>' +
+          '<span class="md-vs">vs</span>' +
           '<span class="md-team away">' + escapeHtml(matchup.away) + '</span>' +
           '</div>';
       } else if (rawTitle) {
         matchupHtml = '<div class="md-event-title">' + escapeHtml(rawTitle) + '</div>';
       }
 
-      html += '<article class="md-card md-' + status.className + '" data-match-id="' + escapeHtml(id) + '">' +
+      /* Status pill on the poster, bottom-left; the whole card is one
+         link that opens the event in a new tab. */
+      var statusPill = status.className === 'live'
+        ? '<span class="md-status md-live">' + escapeHtml(status.label) + '</span>'
+        : status.className === 'upcoming'
+          ? '<span class="md-status md-upcoming">' + escapeHtml(comingSoonLabel) + '</span>'
+          : '';
+
+      html += (canClick
+        ? '<a class="md-card md-' + status.className + '" href="' + safeHref + '" target="_blank" rel="noopener"'
+        : '<article class="md-card md-' + status.className + '"') +
+        ' style="' + accentStyle + '" data-match-id="' + escapeHtml(id) + '" aria-label="' + imgAlt + '">' +
         '<div class="md-thumb">' +
           '<img src="' + imgSrc + '" alt="' + imgAlt + '" ' +
                (i < EAGER_CARDS ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async" ' +
                'onerror="this.onerror=null;this.src=\'' + FALLBACK.replace(/'/g, '\\x27') + '\'">' +
-          (status.className === 'live' ? '<span class="md-status md-live">' + escapeHtml(status.label) + '</span>' : '') +
+          statusPill +
         '</div>' +
         '<div class="md-info">' +
           (tournament ? '<div class="md-tournament">' + tournament + '</div>' : '') +
           matchupHtml +
           '<div class="md-footer">' +
             (time ? '<time class="md-time">' + time + '</time>' : '<span class="md-time"></span>') +
-            watchHtml +
+            '<span class="md-actions">' + watchHtml + '</span>' +
           '</div>' +
         '</div>' +
-        '</article>';
+        (canClick ? '</a>' : '</article>');
     }
 
     html += mdViewAllCard(viewAllLink, viewAllLabel);
