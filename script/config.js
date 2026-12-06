@@ -128,3 +128,36 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
     }
   ];
 }
+
+if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
+  CNPTV_CONF.heroMatches = [
+    {
+      "tournament": "International League T20 2026",
+      "homeTeam": {
+        "name": "ILT20",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "awayTeam": {
+        "name": "ILT20",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251068_53162_MIE_SW_FC-APP.jpg?hash=eyJrZXkiOiJza2lsbHVwLXVwbG9hZHMvY21zLW1lZGlhLzQyNTEwNjhfNTMxNjJfTUlFX1NXX0ZDLUFQUC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsiZml0IjoiY292ZXIiLCJ3aWR0aCI6ODAwLCJoZWlnaHQiOjEwMDB9LCJ3ZWJwIjp7InF1YWxpdHkiOjYwLCJsb3NzbGVzcyI6ZmFsc2V9fSwib3V0cHV0Rm9ybWF0Ijoid2VicCJ9",
+      "date": "6TH December 2026 - 3:00 PM",
+      "watchUrl": "/home/live/ilt20.html"
+    },
+    {
+      "tournament": "Bangladesh tour of South Africa 2026",
+      "homeTeam": {
+        "name": "South Africa",
+        "logo": "https://flagpedia.net/data/flags/w1160/za.webp"
+      },
+      "awayTeam": {
+        "name": "Bangladesh",
+        "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
+      },
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/SA_vs_BAN_ODI_2026_FC-App.jpg",
+      "date": "04 December 2026, 05:00 PM",
+      "watchUrl": "/home/live/sa-vs-ban.html"
+    }
+  ];
+}
