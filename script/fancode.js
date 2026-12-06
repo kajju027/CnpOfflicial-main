@@ -55,15 +55,15 @@
   }
 
   var LANG_MAP = {
-    eng: 'ENGLISH', en: 'ENGLISH', english: 'ENGLISH',
-    hin: 'HINDI',   hi: 'HINDI',   hindi: 'HINDI',
-    tam: 'TAMIL',   ta: 'TAMIL',   tamil: 'TAMIL',
-    tel: 'TELUGU',  te: 'TELUGU',  telugu: 'TELUGU',
-    kan: 'KANNADA', kn: 'KANNADA', kannada: 'KANNADA',
-    mal: 'MALAYALAM', ml: 'MALAYALAM', malayalam: 'MALAYALAM',
-    ben: 'BENGALI', bn: 'BENGALI', bengali: 'BENGALI',
-    mar: 'MARATHI', mr: 'MARATHI', marathi: 'MARATHI',
-    guj: 'GUJARATI', gu: 'GUJARATI', gujarati: 'GUJARATI'
+    eng: 'English', en: 'English', english: 'English',
+    hin: 'Hindi',   hi: 'Hindi',   hindi: 'Hindi',
+    tam: 'Tamil',   ta: 'Tamil',   tamil: 'Tamil',
+    tel: 'Telugu',  te: 'Telugu',  telugu: 'Telugu',
+    kan: 'Kannada', kn: 'Kannada', kannada: 'Kannada',
+    mal: 'Malayalam', ml: 'Malayalam', malayalam: 'Malayalam',
+    ben: 'Bengali', bn: 'Bengali', bengali: 'Bengali',
+    mar: 'Marathi', mr: 'Marathi', marathi: 'Marathi',
+    guj: 'Gujarati', gu: 'Gujarati', gujarati: 'Gujarati'
   };
 
   var LANG_SHORT = {
@@ -85,7 +85,9 @@
 
   function langLabel(value) {
     var key = String(value == null ? '' : value).toLowerCase().trim();
-    return LANG_MAP[key] || key.toUpperCase();
+    if (LANG_MAP[key]) return LANG_MAP[key];
+    /* Title Case fallback — never all caps. */
+    return key.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) || 'English';
   }
 
   function langCode(value) {
@@ -254,6 +256,7 @@
     var viewAllLabel = labels.viewAll || 'View All Events';
     var secCfg = (cfgObj.sections || {}).fancode || {};
     var viewAllLink = secCfg.viewAllLink || '/watch/fancode/';
+    var accents = window.CnpTVAccents && typeof window.CnpTVAccents.vars === 'function' ? window.CnpTVAccents : null;
 
     updateSectionStatus(matches);
 
@@ -277,60 +280,90 @@
       var time       = escapeHtml(pick(m, ['startTime', 'time', 'date', 'matchTime', 'scheduled_time', 'start_time']));
 
       var isUpcoming = status.className === 'upcoming';
-      /* Unified white button — per-event colors are no longer applied. */
+      var langs = (!isUpcoming && id) ? getLanguages(m) : [];
+      var defaultUrl = id ? buildPlayerUrl(id, langs.length ? langs[0].code : 'en') : viewAllLink;
+      var accentStyle = accents ? accents.vars(i) : '';
 
-      var watchHtml = '';
+      /* One compact Watch Now button per card; extra commentary
+         languages become small chips that open their own player. */
+      var watchBtn = isUpcoming
+        ? '<span class="md-watch-btn md-coming-soon">' + escapeHtml(comingSoonLabel) + '</span>'
+        : id
+          ? '<span class="md-watch-btn"><span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span>' + escapeHtml(watchLabel) + '</span>'
+          : '<span class="md-soon">Event details soon</span>';
 
-      if (id) {
-        if (isUpcoming) {
-          watchHtml = '<div class="md-actions"><span class="md-watch-btn md-coming-soon">' + escapeHtml(comingSoonLabel) + '</span></div>';
-        } else {
-          var langs = getLanguages(m);
-          var buttons = '';
-          for (var j = 0; j < langs.length; j++) {
-            var lang = langs[j];
-            var href = escapeHtml(buildPlayerUrl(id, lang.code));
-            var lbl  = escapeHtml(lang.label);
-            buttons += '<a class="md-watch-btn" href="' + href + '" target="_blank" rel="noopener" aria-label="Watch ' + lbl + '">' +
-              '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span><span>' + escapeHtml(watchLabel) + '</span><span class="md-watch-language">' + lbl + '</span></a>';
-          }
-          if (buttons) watchHtml = '<div class="md-actions">' + buttons + '</div>';
+      var chipRow = '';
+      if (langs.length > 1) {
+        var chips = '';
+        for (var j = 0; j < langs.length; j++) {
+          chips += '<span class="md-lang-chip" role="button" tabindex="0" data-watch-url="' +
+            escapeHtml(buildPlayerUrl(id, langs[j].code)) + '">' + escapeHtml(langs[j].label) + '</span>';
         }
+        chipRow = '<div class="md-lang-row" aria-label="Commentary languages">' + chips + '</div>';
       }
-      if (!watchHtml && !isUpcoming) watchHtml = '<div class="md-actions"><span class="md-soon">Event details soon</span></div>';
 
       var matchupHtml = '';
       if (matchup) {
         matchupHtml = '<div class="md-matchup">' +
           '<span class="md-team">' + escapeHtml(matchup.home) + '</span>' +
-          '<span class="md-vs">VS</span>' +
+          '<span class="md-vs">vs</span>' +
           '<span class="md-team away">' + escapeHtml(matchup.away) + '</span>' +
           '</div>';
       } else if (rawTitle) {
         matchupHtml = '<div class="md-event-title">' + escapeHtml(rawTitle) + '</div>';
       }
 
-      html += '<article class="md-card md-' + status.className + '" data-match-id="' + escapeHtml(id) + '">' +
+      /* Status pill on the poster, bottom-left: red-dot Live pill or
+         plain white Coming Soon pill — the whole card is one link. */
+      var statusPill = status.className === 'live'
+        ? '<span class="md-status md-live">' + escapeHtml(status.label) + '</span>'
+        : status.className === 'upcoming'
+          ? '<span class="md-status md-upcoming">' + escapeHtml(comingSoonLabel) + '</span>'
+          : '';
+
+      html += (id
+        ? '<a class="md-card md-' + status.className + '" href="' + escapeHtml(defaultUrl) + '" target="_blank" rel="noopener"'
+        : '<article class="md-card md-' + status.className + '"') +
+        ' style="' + accentStyle + '" data-match-id="' + escapeHtml(id) + '" aria-label="' + imgAlt + '">' +
         '<div class="md-thumb">' +
           '<img src="' + imgSrc + '" alt="' + imgAlt + '" ' +
                (i < EAGER_CARDS ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async" ' +
                'onerror="this.onerror=null;this.src=\'' + FALLBACK.replace(/'/g, '\\x27') + '\'">' +
-          (status.className === 'live' ? '<span class="md-status md-live">' + escapeHtml(status.label) + '</span>' : '') +
+          statusPill +
         '</div>' +
         '<div class="md-info">' +
           (tournament ? '<div class="md-tournament">' + tournament + '</div>' : '') +
           matchupHtml +
           '<div class="md-footer">' +
             (time ? '<time class="md-time">' + time + '</time>' : '<span class="md-time"></span>') +
-            (watchHtml || '') +
+            '<span class="md-actions">' + watchBtn + '</span>' +
           '</div>' +
+          chipRow +
         '</div>' +
-        '</article>';
+        (id ? '</a>' : '</article>');
     }
 
     html += mdViewAllCard(viewAllLink, viewAllLabel);
     track.innerHTML = html;
   }
+
+  /* Language chips live inside the card link (spans, never nested <a>),
+     so click / Enter opens that language's player while the card keeps
+     its own open-in-a-new-tab behaviour. */
+  function openLanguage(event) {
+    var chip = event.target && event.target.closest ? event.target.closest('.md-lang-chip') : null;
+    if (!chip) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var url = chip.getAttribute('data-watch-url');
+    if (url) window.open(url, '_blank', 'noopener');
+  }
+
+  track.addEventListener('click', openLanguage);
+  track.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    openLanguage(event);
+  });
 
   var SNAPSHOT_URL = apis.fanCodeSnapshot || apis.fancodeSnapshot || '';
 
