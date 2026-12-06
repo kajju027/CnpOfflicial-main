@@ -78,6 +78,7 @@
     const away = item.awayTeam || item.team2 || {};
     const homeName = teamValue(home, "name") || item.team_1 || splitTeams[0] || "Home Team";
     const awayName = teamValue(away, "name") || item.team_2 || splitTeams[1] || "Away Team";
+    const rawStatus = String(item.status || item.state || "").toLowerCase().trim();
     return {
       tournament: item.tournament || item.league || item.event_name || item.series || item.title || "Live Match",
       homeTeam: {
@@ -91,7 +92,10 @@
       poster: item.poster || item.backgroundImage || item.thumbnail || item.cover_image || item.src || item.tvgLogo || "",
       posterPosition: item.posterPosition || "",
       posterPositionMobile: item.posterPositionMobile || "",
-      watchUrl: item.watchUrl || item.page_url || item.watch_now || "#willow-live"
+      status: rawStatus === "live" || rawStatus === "in play" || rawStatus === "inplay" ? "live" : "upcoming",
+      date: item.date || item.startTime || item.start_time || "",
+      venue: item.venue || "",
+      watchUrl: item.watchUrl || item.page_url || item.watch_now || "#cricketSection"
     };
   }
 
@@ -111,6 +115,14 @@
       ? ` style="--poster-pos:${posDesktop || "center 25%"};--poster-pos-m:${posMobile || posDesktop || "center 40%"};"`
       : "";
 
+    const isLive = normalized.status === "live";
+    const statusChip = isLive
+      ? '<span class="hero-status live"><span class="hero-status-dot" aria-hidden="true"></span>Live Now</span>'
+      : '<span class="hero-status upcoming"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + escapeHtml(normalized.date || "Upcoming") + '</span>';
+    const venueChip = normalized.venue
+      ? '<span class="hero-venue">' + escapeHtml(normalized.venue) + '</span>'
+      : '';
+
     return `
       <section class="poster-section${index === 0 ? " active" : ""}" data-slide="${index}" aria-label="${title}: ${homeName} vs ${awayName}">
         <div class="poster-ambient" aria-hidden="true"><img src="${poster}" alt="" decoding="async" loading="${index === 0 ? "eager" : "lazy"}"></div>
@@ -124,6 +136,7 @@
         </div>
         <div class="match-details">
           <div class="match-title">${title}</div>
+          <div class="hero-status-row">${statusChip}${venueChip}</div>
           <div class="teams-row">
             <div class="team">
               <span class="team-name">${homeName}</span>
@@ -185,8 +198,8 @@
       if (arrowRight) arrowRight.hidden = true;
       progressRoot.hidden = true;
     } else {
-      if (arrowLeft) arrowLeft.hidden = true;
-      if (arrowRight) arrowRight.hidden = true;
+      if (arrowLeft) arrowLeft.hidden = false;
+      if (arrowRight) arrowRight.hidden = false;
       progressRoot.hidden = false;
     }
 
@@ -292,14 +305,15 @@
     const sty = () => ' style="--i:' + (ki++) + '"';
     const NAV = [
       ["Home", "#top", "home", true],
-      ["Football 24\u00d77", "#footballSection", "foot", false],
       ["Cricket 24\u00d77", "#cricketSection", "cric", false],
-      ["Willow Cricbuzz", "#willow-live", "live", false],
-      ["FanCode", "#fancodeSection", "tv", false]
+      ["Football 24\u00d77", "#footballSection", "foot", false],
+      ["AddOn Stream 24\u00d77", "#addonStreamSection", "live", false],
+      ["FanCode 24\u00d77", "#fancodeSection", "tv", false]
     ];
     const MORE = [
-      ["World Sports", "#worldSportsSection"],
-      ["Sony LIV Events", "#sonyLivSection"]
+      ["Sony LIV Events", "#sonyLivSection"],
+      ["Other Sports Events", "#otherSportsSection"],
+      ["Sports News", "#newsSection"]
     ];
     drNav.innerHTML =
       NAV.map(function (item) {
