@@ -24,4 +24,4 @@ Allow: /Kannada/
 Crawl-delay: 1
 
 # Sitemap location
-Sitemap: https://matchcentral.in/sitemap.xml
+Sitemap: https://cnptvlive.com/sitemap.xml
