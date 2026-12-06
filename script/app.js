@@ -49,6 +49,13 @@
     if (backdrop) Array.from(backdrop.children).forEach(function (image, index) {
       image.classList.toggle('active', index === currentIndex);
     });
+    /* Mirror the active poster into the fixed top light so the header
+       picks up the poster's colors. */
+    const topImage = document.getElementById('topAmbientImg');
+    if (topImage) {
+      const poster = (matches[currentIndex] && normalizeMatch(matches[currentIndex]).poster) || '';
+      if (poster && topImage.getAttribute('src') !== poster) topImage.src = poster;
+    }
   }
 
 
@@ -115,20 +122,9 @@
       : "";
 
     const isLive = normalized.status === "live";
-    /* FanCode-style badge: white pill, dark text, red dot only when live. */
-    const statusChip = isLive
-      ? '<span class="hero-status live"><span class="hero-status-dot" aria-hidden="true"></span>Live</span>'
-      : '<span class="hero-status upcoming">Upcoming</span>';
-
-    /* Per-event button color (config eventColors / item.colors);
-       label text on the button auto-contrasts via the resolver. */
-    const colorPair = (window.CnpTVColors && window.CnpTVColors.resolve(normalized)) || null;
-    const colorStyle = colorPair
-      ? ` style="--wc-bg:${escapeHtml(colorPair.bg)};--wc-text:${escapeHtml(colorPair.text)};"`
-      : "";
 
     return `
-      <section class="poster-section${index === 0 ? " active" : ""}" data-slide="${index}" aria-label="${title}: ${homeName} vs ${awayName}">
+      <section class="poster-section${index === 0 ? " active" : ""}" data-slide="${index}" data-watch="${watchUrl}" aria-label="${title}: ${homeName} vs ${awayName}${isLive ? " (live)" : ""}">
         <div class="poster-ambient" aria-hidden="true"><img src="${poster}" alt="" decoding="async" loading="${index === 0 ? "eager" : "lazy"}"></div>
         <div class="hero-card">
         <div class="poster-art">
@@ -140,7 +136,6 @@
         </div>
         <div class="match-details">
           <div class="match-title">${title}</div>
-          <div class="hero-status-row">${statusChip}</div>
           <div class="teams-row">
             <div class="team">
               <span class="team-name">${homeName}</span>
@@ -151,7 +146,7 @@
             </div>
           </div>
           <div class="action-buttons">
-            <a href="${watchUrl}" class="watch-btn"${colorStyle}><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span><span>Watch Now</span></a>
+            <a href="${watchUrl}" class="watch-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span><span>Watch Now</span></a>
           </div>
         </div>
         </div>
@@ -296,35 +291,26 @@
   }
 
   if (drNav) {
-    const OFFER_URL = "https://t.me/Cnp_action_bot"; 
-    let ki = 0;
-    const sty = () => ' style="--i:' + (ki++) + '"';
+    /* Flat, theme-consistent menu: every homepage section, then Telegram.
+       No promo items, no accordion, no extra clutter. */
     const NAV = [
       ["Home", "#top", "home", true],
       ["Cricket 24\u00d77", "#cricketSection", "cric", false],
       ["Football 24\u00d77", "#footballSection", "foot", false],
       ["AddOn Stream 24\u00d77", "#addonStreamSection", "live", false],
-      ["FanCode 24\u00d77", "#fancodeSection", "tv", false]
+      ["FanCode 24\u00d77", "#fancodeSection", "tv", false],
+      ["Sony LIV Events", "#sonyLivSection", "grid", false],
+      ["Other Sports Events", "#otherSportsSection", "tag", false],
+      ["Sports News", "#newsSection", "help", false]
     ];
-    const MORE = [
-      ["Sony LIV Events", "#sonyLivSection"],
-      ["Other Sports Events", "#otherSportsSection"],
-      ["Sports News", "#newsSection"]
-    ];
-    drNav.innerHTML =
-      NAV.map(function (item) {
-        const label = item[0], href = item[1], icon = item[2], current = item[3];
-        return '<a class="dr-item"' + sty() + ' href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" + drIcon(icon) + "<span>" + label + "</span></a>";
-      }).join("") +
-      '<button class="dr-item dr-acc"' + sty() + ' type="button" aria-expanded="false" aria-controls="drSub">' + drIcon("grid") + "<span>All Sports</span><svg class=\"chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>" +
-      '<div class="dr-sub" id="drSub"><div>' +
-      MORE.map(function (item) {
-        return '<a class="dr-sub-item" href="' + item[1] + '">' + item[0] + "</a>";
-      }).join("") +
-      "</div></div>" +
+    let ki = 0;
+    const sty = () => ' style="--i:' + (ki++) + '"';
+    drNav.innerHTML = NAV.map(function (item) {
+      const label = item[0], href = item[1], icon = item[2], current = item[3];
+      return '<a class="dr-item"' + sty() + ' href="' + href + '"' + (current ? ' aria-current="page"' : "") + ">" + drIcon(icon) + "<span>" + label + "</span></a>";
+    }).join("") +
       '<div class="dr-sep"></div>' +
-      '<a class="dr-item"' + sty() + ' href="' + OFFER_URL + '" target="_blank" rel="noopener noreferrer">' + drIcon("tag") + "<span>Offers</span><span class=\"dr-new\">NEW</span></a>" +
-      '<a class="dr-item"' + sty() + ' href="https://t.me/Cnp_action_bot" target="_blank" rel="noopener noreferrer">' + drIcon("help") + "<span>Help &amp; Support</span></a>";
+      '<a class="dr-item"' + sty() + ' href="https://t.me/Cnp_action_bot" target="_blank" rel="noopener noreferrer">' + drIcon("tag") + "<span>Join Telegram</span></a>";
   }
 
   let dOpen = false;
@@ -436,8 +422,15 @@
     posterWrapper.addEventListener('pointerup', function (event) { endGesture(event, false); });
     posterWrapper.addEventListener('pointercancel', function (event) { endGesture(event, true); });
     posterWrapper.addEventListener('click', function (event) {
-      if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); }
-    }, true);
+      /* The whole hero poster opens the event — not only the Watch Now
+         button. Swipes and drags are excluded via suppressClickUntil. */
+      if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); return; }
+      if (event.target.closest('a')) return;
+      const slide = event.target.closest('.poster-section');
+      if (!slide) return;
+      const url = slide.getAttribute('data-watch');
+      if (url && url !== '#') window.location.href = url;
+    }, false);
   }
 
   if (hamburger && drawer && scrim) {
@@ -455,14 +448,6 @@
     });
 
     drawer.addEventListener("click", function (event) {
-      const acc = event.target.closest(".dr-acc");
-      if (acc) {
-        const open = acc.getAttribute("aria-expanded") !== "true";
-        acc.setAttribute("aria-expanded", String(open));
-        const sub = document.getElementById("drSub");
-        if (sub) sub.classList.toggle("open", open);
-        return;
-      }
       if (event.target.closest("a")) closeDrawer();
     });
 
@@ -490,17 +475,10 @@
       drSearch.addEventListener("input", function () {
         const q = drSearch.value.trim().toLowerCase();
         drawer.querySelectorAll(".dr-item").forEach(function (item) {
-          if (item.classList.contains("dr-acc")) return;
           const text = item.textContent.toLowerCase();
           item.style.display = (!q || text.indexOf(q) !== -1) ? "" : "none";
         });
-        drawer.querySelectorAll(".dr-sub-item").forEach(function (item) {
-          const text = item.textContent.toLowerCase();
-          item.style.display = (!q || text.indexOf(q) !== -1) ? "" : "none";
-        });
-        const sub = document.getElementById("drSub");
         const sep = drawer.querySelector(".dr-sep");
-        if (sub) sub.style.display = q ? "none" : "";
         if (sep) sep.style.display = q ? "none" : "";
       });
     }
