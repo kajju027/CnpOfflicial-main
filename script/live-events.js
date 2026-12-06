@@ -42,7 +42,7 @@
   }
 
   function statusText(status) {
-    return status === 'live' ? 'Live' : status === 'ended' ? 'Ended' : 'Upcoming';
+    return status === 'live' ? 'Live' : status === 'ended' ? 'Ended' : 'Coming Soon';
   }
 
   function statusRank(item) {
@@ -210,6 +210,32 @@
     });
   }
 
+  /* ---- Per-card neon accent -------------------------------------------
+     Every match card gets its own colour field (like the glowing Join
+     Telegram button): border, poster glow, type line and hover light
+     all use it. The palette order is configurable in script/config.js. */
+  var DEFAULT_ACCENTS = ['#38dcff', '#ff943c', '#34d399', '#a78bfa', '#f472b6', '#60a5fa', '#fbbf24', '#2dd4bf', '#f87171', '#a3e635'];
+
+  function cardAccents() {
+    var list = config.cardAccents;
+    return Array.isArray(list) && list.length ? list : DEFAULT_ACCENTS;
+  }
+
+  function hexToRgba(hex, alpha) {
+    var clean = String(hex || '').replace('#', '').trim();
+    if (clean.length === 3) clean = clean.replace(/(.)/g, '$1$1');
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '';
+    return 'rgba(' + parseInt(clean.slice(0, 2), 16) + ',' + parseInt(clean.slice(2, 4), 16) + ',' + parseInt(clean.slice(4, 6), 16) + ',' + alpha + ')';
+  }
+
+  function accentVars(index) {
+    var palette = cardAccents();
+    var accent = palette[index % palette.length];
+    return '--card-accent:' + accent + ';' +
+      '--card-accent-soft:' + hexToRgba(accent, 0.14) + ';' +
+      '--card-accent-glow:' + hexToRgba(accent, 0.42) + ';';
+  }
+
   function teamMarkup(name, imageUrl) {
     var safeName = escapeHtml(name);
     var image = imageUrl ? '<img src="' + escapeHtml(imageUrl) + '" alt="' + safeName + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-team-logo>' : '';
@@ -234,7 +260,7 @@
   function timingMarkup(item, status, category) {
     var time = rawStartTime(item);
     if (status === 'live') {
-      return '<div class="event-meta"><span class="event-time-state live">Live for</span><time class="event-live-duration" data-live-start="' + escapeHtml(time) + '">' + escapeHtml(formatElapsed(time)) + '</time></div>';
+      return '<div class="event-meta"><span class="event-time-state live">Live For</span><time class="event-live-duration" data-live-start="' + escapeHtml(time) + '">' + escapeHtml(formatElapsed(time)) + '</time></div>';
     }
     if (status === 'upcoming') {
       return '<div class="event-meta"><span class="event-time-state upcoming">Starts</span><time class="event-schedule-time">' + escapeHtml(formatUpcomingTime(time)) + '</time></div>';
@@ -242,7 +268,7 @@
     return '<div class="event-meta"><span class="event-time-state">' + escapeHtml(category) + '</span><time class="event-schedule-time">Finished</time></div>';
   }
 
-  function renderCard(item, sectionInfo) {
+  function renderCard(item, sectionInfo, cardIndex) {
     var cfg = window.CNPTV_CONFIG || window.MATCHDEKHO_CONFIG || {};
     var upcomingClickable = cfg.upcomingClickable !== false;
     var labels = cfg.labels || {};
@@ -266,28 +292,28 @@
     var canClick = !isUpcoming || upcomingClickable;
     var url = eventUrl(sectionInfo, item);
 
-    /* Unified white button — the feed "colors" field is ignored so every
-       button on the site looks the same. */
+    /* Watch Now = white button, Coming Soon = the exact opposite
+       (black button, white text) so the two can never be confused. */
     var buttonLabel = isUpcoming ? comingSoonLabel : watchLabel;
     var buttonClass = 'event-watch-label' + (isUpcoming ? ' upcoming' : status === 'ended' ? ' ended' : '');
     var watchButton = '<span class="' + buttonClass + '">' +
       (!isUpcoming ? '<span aria-hidden="true">&#9654;</span>' : '') +
       escapeHtml(buttonLabel) + '</span>';
 
-    /* Only LIVE cards carry a chip; upcoming cards show no badge at all
-       — just the Coming Soon button. */
+    /* Only LIVE cards carry the pulsing chip, top-left like before;
+       upcoming cards show no badge at all — just the Coming Soon button. */
     var statusChip = status === 'live'
       ? '<span class="event-status-chip live">Live</span>'
       : '';
 
     var cardClass = 'event-match-card event-status-' + status + (!canClick ? ' event-no-hover' : '');
     var cardOpen = canClick
-      ? '<a class="' + cardClass + '" href="' + escapeHtml(url) + '" aria-label="' + escapeHtml(eventName) + '">'
+      ? '<a class="' + cardClass + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener" aria-label="' + escapeHtml(eventName) + '">'
       : '<div class="' + cardClass + '" aria-label="' + escapeHtml(eventName) + '">';
     var cardClose = canClick ? '</a>' : '</div>';
 
     return cardOpen +
-      '<div class="event-match-visual">' + statusChip +
+      '<div class="event-match-visual" style="' + accentVars(cardIndex || 0) + '">' + statusChip +
       '<p class="event-type-line" title="' + escapeHtml(eventName) + '">' + escapeHtml(typeText) + '</p>' +
       '<div class="event-teams-row">' + teamMarkup(teamA, imageA) + '<span class="event-versus" aria-hidden="true">VS</span>' + teamMarkup(teamB, imageB) + '</div></div>' +
       '<div class="event-match-info"><div class="event-match-footer">' + timingMarkup(item, status, event.category) + watchButton + '</div></div>' +
@@ -363,7 +389,7 @@
     }
 
     var visibleEvents = events.slice(0, cardLimit);
-    track.innerHTML = visibleEvents.map(function (item) { return renderCard(item, sectionInfo); }).join('') + viewAllCardHtml(sectionInfo);
+    track.innerHTML = visibleEvents.map(function (item, index) { return renderCard(item, sectionInfo, index); }).join('') + viewAllCardHtml(sectionInfo);
     setImageFallbacks(track);
     setSectionStatus(statusNode, events);
     updateLiveDurations();
@@ -380,14 +406,26 @@
   }
 
   function addDragScroll(track) {
-    var active = false, startX = 0, initialScroll = 0;
+    var active = false, dragging = false, startX = 0, initialScroll = 0;
+    /* Pointer capture is taken only once a real horizontal drag starts.
+       A plain tap/click never captures, so the card <a> keeps its native
+       "open in new tab" behaviour. */
     track.addEventListener('pointerdown', function (event) {
-      active = true; startX = event.clientX; initialScroll = track.scrollLeft;
-      track.classList.add('is-dragging');
-      if (track.setPointerCapture) track.setPointerCapture(event.pointerId);
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      active = true; dragging = false; startX = event.clientX; initialScroll = track.scrollLeft;
     });
-    track.addEventListener('pointermove', function (event) { if (active) track.scrollLeft = initialScroll - (event.clientX - startX); });
-    function stop() { active = false; track.classList.remove('is-dragging'); }
+    track.addEventListener('pointermove', function (event) {
+      if (!active) return;
+      if (!dragging && Math.abs(event.clientX - startX) > 8) {
+        dragging = true;
+        track.classList.add('is-dragging');
+        if (track.setPointerCapture) {
+          try { track.setPointerCapture(event.pointerId); } catch (error) {}
+        }
+      }
+      if (dragging) track.scrollLeft = initialScroll - (event.clientX - startX);
+    });
+    function stop() { active = false; dragging = false; track.classList.remove('is-dragging'); }
     track.addEventListener('pointerup', stop);
     track.addEventListener('pointercancel', stop);
     track.addEventListener('pointerleave', function (event) { if (active && event.buttons === 0) stop(); });
