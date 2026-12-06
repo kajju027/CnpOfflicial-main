@@ -1267,10 +1267,10 @@ main {
   flex-direction: column;
   width: clamp(260px, 34vw, 460px);
   overflow: hidden;
-  border: 1px solid rgba(148, 190, 205, 0.09);
-  border-radius: clamp(10px, 1vw, 16px);
-  background: #0a0f16;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--card-accent-line, rgba(148, 190, 205, 0.14));
+  border-radius: 16px;
+  background: #0b0c0f;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
   color: #ffffff;
   text-decoration: none;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -1278,25 +1278,25 @@ main {
 }
 
 .md-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-5px);
+  border-color: var(--card-accent, rgba(148, 190, 205, 0.45));
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 24px var(--card-accent-soft, rgba(56, 220, 255, 0.16));
 }
 
 .md-card.md-live {
-  border-color: rgba(0, 232, 123, 0.2);
+  border-color: var(--card-accent-line, rgba(0, 232, 123, 0.2));
 }
 
 .md-card.md-live:hover {
-  border-color: rgba(0, 232, 123, 0.42);
+  border-color: var(--card-accent, rgba(0, 232, 123, 0.42));
 }
 
 .md-card.md-upcoming {
-  opacity: 0.88;
+  opacity: 1;
 }
 
 .md-card.md-upcoming:hover {
-  opacity: 1;
-  border-color: rgba(255, 148, 60, 0.24);
+  border-color: var(--card-accent, rgba(255, 148, 60, 0.24));
 }
 
 .md-thumb {
@@ -1304,7 +1304,7 @@ main {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: linear-gradient(135deg, #0e1a22, #0a1017);
+  background: #0d0f13;
   flex-shrink: 0;
 }
 
@@ -1321,31 +1321,41 @@ main {
   transform: scale(1.04);
 }
 
+/* soft fade so the poster melts into the info strip below */
+.md-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 46% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(6, 7, 10, 0.5));
+  pointer-events: none;
+}
+
 .md-status {
   position: absolute;
-  top: 9px;
-  left: 9px;
+  bottom: 10px;
+  left: 10px;
+  top: auto;
   right: auto;
   z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 6px;
+  min-height: 24px;
+  padding: 3px 11px;
+  border: 0;
   border-radius: 999px;
-  background: rgba(4, 7, 11, 0.86);
-  color: rgba(255, 255, 255, 0.86);
+  background: #ffffff;
+  color: #16181d;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  letter-spacing: 0.01em;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
   pointer-events: none;
 }
 
 .md-status.md-live {
-  border-color: transparent;
+  border: 0;
   background: #ffffff;
   color: #16181d;
 }
@@ -1353,19 +1363,19 @@ main {
 .md-status.md-live::before {
   content: '';
   display: inline-block;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   flex-shrink: 0;
   border-radius: 50%;
   background: #ff2d55;
+  box-shadow: 0 0 7px rgba(255, 45, 85, 0.8);
   animation: md-pulse 1.4s ease-in-out infinite;
 }
 
 .md-status.md-upcoming {
-  border-color: transparent;
+  border: 0;
   background: #ffffff;
   color: #16181d;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.30);
 }
 
 .md-card.md-upcoming .md-time {
@@ -1392,18 +1402,18 @@ main {
   flex: 1;
   flex-direction: column;
   gap: 5px;
-  padding: 10px 12px;
-  background: linear-gradient(180deg, #0d1219 0%, #090d13 100%);
+  padding: 10px 12px 12px;
+  background: #0b0c0f;
   min-height: 88px;
 }
 
 .md-tournament {
   overflow: hidden;
-  color: #ffb26b;
+  color: var(--card-accent, #ffb26b);
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.61rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1423,7 +1433,7 @@ main {
   overflow: hidden;
   color: #ffffff;
   font-family: Inter, system-ui, sans-serif;
-  font-size: clamp(0.82rem, 1.2vw, 0.97rem);
+  font-size: clamp(0.84rem, 1.2vw, 0.98rem);
   font-weight: 800;
   letter-spacing: 0.005em;
   line-height: 1.2;
@@ -1438,15 +1448,15 @@ main {
 
 .md-vs {
   flex: 0 0 auto;
-  padding: 2px 7px;
-  border: 1px solid rgba(255, 148, 60, 0.38);
+  padding: 2px 8px;
+  border: 1px solid var(--card-accent-glow, rgba(255, 148, 60, 0.38));
   border-radius: 999px;
-  background: rgba(255, 148, 60, 0.12);
-  color: #ffb26b;
+  color: var(--card-accent, #ffb26b);
+  background: rgba(255, 255, 255, 0.04);
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.52rem;
+  font-size: 0.54rem;
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   line-height: 1.5;
 }
 
@@ -1499,20 +1509,20 @@ main {
 }
 
 .md-watch-btn {
-  /* Watch Now button: white background, black text, no shadow, normal
-     case ("Watch Now") — per-event colors are no longer applied. */
+  /* Watch Now button: white background, black text, normal case —
+     compact, one per card. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 32px;
-  padding: 6px 13px;
+  min-height: 29px;
+  padding: 5px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 9px;
   background: var(--white);
   color: #0c0e12;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.63rem;
+  font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1;
@@ -1549,7 +1559,7 @@ main {
 .md-skeleton {
   flex: 0 0 auto;
   width: clamp(260px, 34vw, 460px);
-  border-radius: clamp(10px, 1vw, 16px);
+  border-radius: 16px;
   overflow: hidden;
   background: #0c1017;
   border: 1px solid rgba(255, 255, 255, 0.03);
@@ -1737,16 +1747,51 @@ main {
   display: inline-flex;
   align-items: center;
   min-height: 26px;
-  padding: 4px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
-  background: #0b0d11;
+  padding: 4px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 9px;
+  background: #08090c;
   color: #ffffff;
   font-family: Inter, system-ui, sans-serif;
   font-size: 0.56rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+/* Commentary language chips (FanCode cards with several languages):
+   small outline pills in the card's own accent; they are spans inside
+   the card link and open the chosen language via script. */
+.md-lang-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.md-lang-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 10px;
+  border: 1px solid var(--card-accent-line, rgba(255, 255, 255, 0.22));
+  border-radius: 999px;
+  color: var(--card-accent, #9adcff);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.md-lang-chip:hover,
+.md-lang-chip:focus-visible {
+  background: var(--card-accent-soft, rgba(255, 255, 255, 0.09));
+  border-color: var(--card-accent, rgba(255, 255, 255, 0.4));
+  outline: none;
 }
 
 .section-hd-updated {
