@@ -1,11 +1,11 @@
 {
-  "name": "MatchCentral - Live Cricket, Football & Sports Streaming",
-  "short_name": "MatchCentral",
-  "description": "Watch live cricket, football, and sports streaming free on matchcentral.in",
+  "name": "CnpTV Live - Live Cricket, Football & Sports Streaming",
+  "short_name": "CnpTV Live",
+  "description": "Watch live cricket, football, and sports streaming free on cnptvlive.com",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#05070c",
-  "theme_color": "#05070c",
+  "background_color": "#101216",
+  "theme_color": "#101216",
   "orientation": "portrait-primary",
   "icons": [
     {
