@@ -1,23 +1,23 @@
 :root {
-  --home-bg: #05070c;
-  --home-surface: #0a1119;
-  --home-surface-2: #0d1620;
-  --home-line: rgba(148, 190, 205, 0.10);
+  --home-bg: #101216;
+  --home-surface: #171b21;
+  --home-surface-2: #1b2027;
+  --home-line: rgba(255, 255, 255, 0.09);
   --home-line-bright: rgba(0, 232, 123, 0.30);
-  --home-text: #f4f8fb;
-  --home-muted: #8fa3b0;
-  --home-aqua: #57ffc4;
-  --home-aqua-strong: #b9ffe4;
+  --home-text: #f2f5f8;
+  --home-muted: #9aa4af;
+  --home-aqua: #38dcff;
+  --home-aqua-strong: #8becff;
   --home-yellow: #ffd257;
-  --home-live: #ff2d55;
+  --home-live: #00e87b;
   --home-card-width: clamp(270px, 29vw, 374px);
 }
 
 #sports {
   padding: 8px 0 28px;
   background:
-    radial-gradient(780px 260px at 3% 0%, rgba(0, 232, 123, 0.06), transparent 73%),
-    linear-gradient(180deg, #070b10 0%, var(--home-bg) 100%);
+    radial-gradient(780px 260px at 3% 0%, rgba(0, 232, 123, 0.05), transparent 73%),
+    linear-gradient(180deg, #13161b 0%, var(--home-bg) 100%);
 }
 
 #sports > section {
@@ -105,7 +105,6 @@
 
 #sports .willow-live-carousel-wrapper,
 #sports .fancode-carousel-wrapper,
-#sports .world-sports-carousel-wrapper,
 #sports .sony-liv-carousel-wrapper,
 #sports .live-events-carousel-wrapper {
   position: relative;
@@ -113,7 +112,6 @@
 
 #sports .willow-live-track,
 #sports .fancode-track,
-#sports .world-sports-track,
 #sports .sony-liv-track,
 #sports .live-events-track,
 #sports .news-track {
@@ -132,14 +130,12 @@
 
 #sports .willow-live-track::-webkit-scrollbar,
 #sports .fancode-track::-webkit-scrollbar,
-#sports .world-sports-track::-webkit-scrollbar,
 #sports .sony-liv-track::-webkit-scrollbar,
 #sports .live-events-track::-webkit-scrollbar,
 #sports .news-track::-webkit-scrollbar { display: none; }
 
 #sports .willow-live-track > *,
 #sports .fancode-track > *,
-#sports .world-sports-track > *,
 #sports .sony-liv-track > *,
 #sports .live-events-track > *,
 #sports .news-track > * { scroll-snap-align: start; }
@@ -178,8 +174,8 @@
 
 #sports .md-tournament { color: var(--home-yellow); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #sports .md-vs { border-color: rgba(247, 205, 56, 0.36); color: #f8d762; background: rgba(247, 205, 56, 0.09); }
-#sports .md-status.md-live { border-color: rgba(255, 45, 85, 0.5); color: #fff; background: rgba(200, 20, 55, 0.94); box-shadow: 0 0 14px rgba(255, 45, 85, 0.42); }
-#sports .md-status.md-live::before { background: #fff; animation: none; }
+#sports .md-status.md-live { border-color: rgba(0, 232, 123, 0.55); color: #04140b; background: #00e87b; box-shadow: 0 0 14px rgba(0, 232, 123, 0.42); }
+#sports .md-status.md-live::before { background: #04140b; animation: none; }
 #sports .md-status.md-upcoming { border-color: rgba(247, 205, 56, 0.44); color: #f8d654; background: rgba(84, 67, 6, 0.82); }
 #sports .md-status.md-ended { color: #a6b6c2; background: rgba(40, 55, 68, 0.88); }
 
@@ -340,8 +336,8 @@
 }
 
 .event-status-chip { color: #d9e3e9; background: #2c3a48; }
-.event-status-chip.live { color: #fff; background: var(--home-live); box-shadow: 0 0 16px rgba(255, 45, 85, 0.34); }
-.event-status-chip.live::before { content: ''; width: 5px; height: 5px; margin-right: 5px; border-radius: 50%; background: #fff; }
+.event-status-chip.live { color: #04140b; background: var(--home-live); box-shadow: 0 0 16px rgba(0, 232, 123, 0.34); }
+.event-status-chip.live::before { content: ''; width: 5px; height: 5px; margin-right: 5px; border-radius: 50%; background: #04140b; }
 .event-status-chip.upcoming { border: 1px solid rgba(247, 205, 56, 0.34); color: #f9d85c; background: rgba(91, 71, 6, 0.58); }
 .event-status-chip.ended { color: #a6b6c2; background: rgba(55, 67, 79, 0.8); }
 
@@ -639,7 +635,6 @@
 #sports .live-events-arrow,
 #sports .willow-live-carousel-wrapper .carousel-arrow,
 #sports .fancode-carousel-wrapper .fancode-arrow,
-#sports .world-sports-carousel-wrapper .world-sports-arrow,
 #sports .sony-liv-carousel-wrapper .sony-liv-arrow {
   width: 40px;
   height: 40px;
@@ -715,7 +710,6 @@ header {
 
   #sports .willow-live-track,
   #sports .fancode-track,
-  #sports .world-sports-track,
   #sports .sony-liv-track,
   #sports .live-events-track,
   #sports .news-track { gap: 10px; }
@@ -723,7 +717,6 @@ header {
   #sports .live-events-arrow,
   #sports .willow-live-carousel-wrapper .carousel-arrow,
   #sports .fancode-carousel-wrapper .fancode-arrow,
-  #sports .world-sports-carousel-wrapper .world-sports-arrow,
   #sports .sony-liv-carousel-wrapper .sony-liv-arrow { display: none; }
 
   .event-match-card,
@@ -764,3 +757,18 @@ header {
 }
 
 html, body { overflow-y: auto; }
+
+/* --- View All Events card: SVG icon + pressed state ---------------------- */
+.view-all-plus svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+}
+.event-view-all-card:active {
+  transform: translateY(-1px) scale(0.985);
+  border-color: rgba(0, 232, 123, 0.65);
+}
+.event-view-all-card:focus-visible {
+  outline: 2px solid var(--home-aqua);
+  outline-offset: 3px;
+}
