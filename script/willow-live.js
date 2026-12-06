@@ -134,10 +134,10 @@
 
   function statusInfo(raw) {
     var s = String(raw || 'UPCOMING').trim().toUpperCase();
-    if (s === 'LIVE' || s === 'LIVE NOW' || s === 'IN PLAY')         return { label: 'LIVE',     className: 'live'     };
-    if (['ENDED', 'FINISHED', 'COMPLETED', 'RESULT'].indexOf(s) > -1)   return { label: 'ENDED',    className: 'ended'    };
-    if (['CANCELLED', 'CANCELED', 'POSTPONED', 'ABANDONED'].indexOf(s) > -1) return { label: s, className: 'ended' };
-    return { label: 'COMING SOON', className: 'upcoming' };
+    if (s === 'LIVE' || s === 'LIVE NOW' || s === 'IN PLAY')         return { label: 'Live',     className: 'live'     };
+    if (['ENDED', 'FINISHED', 'COMPLETED', 'RESULT'].indexOf(s) > -1)   return { label: 'Ended',    className: 'ended'    };
+    if (['CANCELLED', 'CANCELED', 'POSTPONED', 'ABANDONED'].indexOf(s) > -1) return { label: 'Cancelled', className: 'ended' };
+    return { label: 'Coming Soon', className: 'upcoming' };
   }
 
   function updateSectionStatus(allMatches) {
@@ -222,10 +222,10 @@
 
       if (isUpcoming) {
         watchHtml = '<div class="md-actions"><a class="md-watch-btn md-coming-soon" href="' +
-          escapeHtml(viewAllLink) + '">' + escapeHtml(comingSoonLabel) + '</a></div>';
+          escapeHtml(viewAllLink) + '" target="_blank" rel="noopener">' + escapeHtml(comingSoonLabel) + '</a></div>';
       } else if (id) {
         var href = escapeHtml(buildPlayerUrl(id));
-        watchHtml = '<div class="md-actions"><a class="md-watch-btn md-watch-btn-default" href="' + href + '" ' +
+        watchHtml = '<div class="md-actions"><a class="md-watch-btn md-watch-btn-default" href="' + href + '" target="_blank" rel="noopener" ' +
           'aria-label="Watch ' + imgAlt + ' live">' +
           '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span>' +
           '<span>Watch Live</span>' +
