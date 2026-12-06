@@ -17,9 +17,8 @@
 
 #sports {
   padding: 8px 0 22px;
-  background:
-    radial-gradient(780px 260px at 3% 0%, rgba(255, 148, 60, 0.045), transparent 73%),
-    linear-gradient(180deg, #13161b 0%, var(--home-bg) 100%);
+  /* Simple, plain black background — the neon match cards do the talking. */
+  background: #0a0b0d;
 }
 
 #sports > section {
@@ -36,7 +35,7 @@
   right: clamp(1rem, 5vw, 3rem);
   left: clamp(1rem, 5vw, 3rem);
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--home-line), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
 }
 
 #sports .section-hd {
@@ -59,11 +58,11 @@
   gap: 7px;
   margin: 0 0 6px;
   color: #8fa8b5;
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   line-height: 1;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 #sports .section-hd-title {
@@ -174,7 +173,7 @@
   background: linear-gradient(155deg, rgba(16, 27, 38, 0.98), rgba(10, 17, 24, 1));
 }
 
-#sports .md-tournament { color: var(--home-yellow); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sports .md-tournament { color: var(--home-yellow); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #sports .md-vs { border-color: rgba(255, 148, 60, 0.36); color: #ffb26b; background: rgba(255, 148, 60, 0.10); }
 #sports .md-status.md-live { border-color: rgba(255, 255, 255, 0.2); color: #16181d; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
 #sports .md-status.md-live::before { background: var(--home-live); animation: md-pulse 1.4s ease-in-out infinite; }
@@ -207,13 +206,13 @@
   align-items: center;
   min-height: 30px;
   padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  color: #0c0e12;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #ffffff;
+  background: #0b0d11;
   font-size: 0.6rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: default;
 }
@@ -239,15 +238,15 @@
 .event-match-skeleton {
   flex: 0 0 var(--home-card-width);
   overflow: hidden;
-  border: 1px solid var(--home-line);
+  border: 1px solid var(--card-accent-glow, var(--home-line));
   border-radius: 14px;
   background: var(--home-surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   scroll-snap-align: start;
 }
 
 .event-match-card {
-  min-height: 260px;
+  min-height: 248px;
   color: var(--home-text);
   text-decoration: none;
   cursor: pointer;
@@ -258,27 +257,29 @@
 .event-match-card:focus-visible { outline: 2px solid var(--home-aqua); outline-offset: 3px; }
 
 .event-match-card:hover {
-  border-color: rgba(255, 148, 60, 0.42);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+  border-color: var(--card-accent, var(--home-accent));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42), 0 0 20px var(--card-accent-soft, rgba(255, 148, 60, 0.16));
   transform: translateY(-5px);
 }
 
 .event-match-card.event-no-hover { cursor: default; }
 .event-match-card.event-no-hover:hover {
   transform: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  border-color: var(--home-line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border-color: var(--card-accent-glow, var(--home-line));
 }
 
+/* The card's own colour field: a dark base with a soft neon glow in the
+   card's accent colour rising from two corners. */
 .event-match-visual {
   position: relative;
   min-height: 177px;
   overflow: hidden;
   padding: 14px 12px 7px;
   background:
-    radial-gradient(circle at 4% 1%, rgba(255, 148, 60, 0.16), transparent 38%),
-    radial-gradient(circle at 96% 96%, rgba(56, 148, 255, 0.28), transparent 46%),
-    linear-gradient(125deg, #13202e 0%, #0c1626 58%, #10203a 100%);
+    radial-gradient(circle at 4% 1%, var(--card-accent-soft, rgba(255, 148, 60, 0.14)), transparent 44%),
+    radial-gradient(circle at 96% 100%, var(--card-accent-soft, rgba(56, 148, 255, 0.14)), transparent 50%),
+    linear-gradient(125deg, #10131a 0%, #0b0d12 58%, #0e1118 100%);
 }
 
 .event-match-visual::before,
@@ -307,11 +308,13 @@
   border: 22px solid rgba(195, 255, 243, 0.06);
 }
 
-/* Live chip floats top-right; upcoming cards show no chip at all. */
+/* Live chip floats top-LEFT again (its original spot); upcoming cards
+   show no chip at all. */
 .event-match-visual > .event-status-chip {
   position: absolute;
   top: 9px;
-  right: 9px;
+  left: 9px;
+  right: auto;
   z-index: 2;
 }
 
@@ -321,10 +324,9 @@
   min-height: 22px;
   padding: 0 9px;
   border-radius: 999px;
-  font-size: 0.53rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .event-status-chip.live {
@@ -346,11 +348,13 @@
 .event-type-line {
   min-height: 21px;
   margin: 4px 0 8px;
-  padding: 0 18px;
+  /* wide symmetric padding keeps the centred type clear of the
+     top-left Live chip on live cards */
+  padding: 0 52px;
   overflow: hidden;
-  color: #ffbd7d;
+  color: var(--card-accent, #ffbd7d);
   font-size: 0.7rem;
-  font-weight: 850;
+  font-weight: 800;
   line-height: 1.35;
   text-align: center;
   text-overflow: ellipsis;
@@ -380,9 +384,9 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgba(230, 244, 255, 0.19);
+  border: 1px solid var(--card-accent-glow, rgba(230, 244, 255, 0.19));
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #33505e, #122029 70%);
+  background: radial-gradient(circle at 35% 30%, #2b3542, #12161d 70%);
   box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.38), 0 5px 15px rgba(0, 0, 0, 0.25);
 }
 
@@ -424,30 +428,33 @@
   height: 35px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--card-accent-glow, rgba(255, 255, 255, 0.16));
   border-radius: 50%;
-  color: #e0e7ee;
-  background: rgba(13, 25, 38, 0.58);
+  color: var(--card-accent, #e0e7ee);
+  background: rgba(10, 13, 18, 0.6);
   font-size: 0.6rem;
   font-weight: 900;
 }
 
 .event-match-info {
-  min-height: 103px;
+  min-height: 74px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 10px 12px 11px;
-  background: linear-gradient(155deg, rgba(14, 24, 34, 0.98), rgba(10, 17, 24, 1));
+  padding: 10px 12px 12px;
+  background: #0d0f14;
 }
 
 .event-league { display: none; }
 
+/* Bottom strip of the card: time on the left, small Watch Now button
+   on the right — one compact row. */
 .event-match-footer {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 10px;
   width: 100%;
   margin-top: auto;
 }
@@ -455,73 +462,69 @@
 .event-meta {
   min-width: 0;
   display: grid;
-  justify-items: center;
-  gap: 3px;
-  text-align: center;
+  justify-items: start;
+  gap: 2px;
+  text-align: left;
   color: #9babb8;
-  font-size: 0.53rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 0.6rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
 }
 
 .event-meta time {
   max-width: 100%;
   overflow: hidden;
   color: #b3bec7;
-  font-size: 0.61rem;
+  font-size: 0.63rem;
   font-weight: 600;
   letter-spacing: 0;
   text-overflow: ellipsis;
-  text-transform: none;
   white-space: nowrap;
 }
 
-.event-time-state { color: #9baeba; font-size: 0.53rem; font-weight: 850; letter-spacing: 0.1em; text-transform: uppercase; }
-.event-time-state.upcoming { color: #ffb26b; }
+.event-time-state { color: #9baeba; font-size: 0.6rem; font-weight: 750; letter-spacing: 0.01em; }
+.event-time-state.upcoming { color: var(--card-accent, #ffb26b); }
 .event-time-state.live { color: var(--home-live); }
 .event-live-duration { color: var(--home-live) !important; font-variant-numeric: tabular-nums; }
 .event-schedule-time { color: #ced8df !important; }
 
-/* Watch Now / Coming Soon — one unified button style: white background,
-   black text, no shadow, full-width and centered under the time. */
+/* Watch Now = white button (black text); Coming Soon = the exact
+   opposite (black button, white text). No shadows, no caps. */
 .event-watch-label {
   flex: 0 0 auto;
-  width: 100%;
-  min-height: 34px;
+  min-height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0 12px;
+  padding: 0 14px;
   border: 0;
   border-radius: 8px;
   color: #0c0e12;
   background: #ffffff;
-  font-size: 0.6rem;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   transition: background 0.18s ease;
 }
 
 .event-watch-label:hover { background: #e9edf1; }
 
-.event-watch-label span { font-size: 0.66rem; }
+.event-watch-label span { font-size: 0.72rem; }
 
-.event-watch-label.upcoming,
-.event-watch-label.ended {
-  color: #16181d;
-  background: #ffffff;
+.event-watch-label.upcoming {
+  color: #ffffff;
+  background: #0b0d11;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   cursor: default;
 }
 
-.event-watch-label.ended { color: #6c7885; background: rgba(255, 255, 255, 0.55); }
+.event-watch-label.ended { color: #aeb7c2; background: rgba(255, 255, 255, 0.55); }
 
 .event-view-all-card {
   flex: 0 0 var(--home-card-width);
-  min-height: 260px;
+  min-height: 248px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -568,9 +571,9 @@
 }
 
 .event-match-skeleton {
-  min-height: 260px;
+  min-height: 248px;
   border-color: var(--home-line);
-  background: linear-gradient(100deg, #0a1219 30%, #122230 45%, #0a1219 60%);
+  background: linear-gradient(100deg, #0a0d12 30%, #141922 45%, #0a0d12 60%);
   background-size: 240% 100%;
   animation: event-shimmer 1.35s infinite;
 }
@@ -721,14 +724,14 @@ header {
   #sports .sony-liv-carousel-wrapper .sony-liv-arrow { display: none; }
 
   .event-match-card,
-  .event-match-skeleton { min-height: 268px; }
+  .event-match-skeleton { min-height: 252px; }
   .event-match-visual { min-height: 169px; }
   .event-match-skeleton span:nth-child(1) { height: 169px; }
   .event-team-logo { width: 58px; }
   .event-type-line { font-size: .64rem; }
-  .event-match-info { min-height: 99px; }
-  .event-watch-label { min-height: 32px; font-size: .56rem; }
-  .event-view-all-card { min-height: 250px; }
+  .event-match-info { min-height: 74px; }
+  .event-watch-label { min-height: 29px; font-size: .62rem; }
+  .event-view-all-card { min-height: 246px; }
 
   .site-foot { padding-top: 34px !important; }
   .site-foot-container { grid-template-columns: 1fr !important; gap: 26px !important; }
