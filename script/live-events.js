@@ -251,13 +251,12 @@
 
     var event = item && item.event || {};
     var status = normaliseStatus(item);
-    /* One category text per card: the real event title is the headline;
-       the league/type line is shown only when it adds information. The
-       bare sport name ("Cricket"/"Football") is never repeated here —
-       the section heading already carries it. */
+    /* Card structure (top to bottom): TYPE centred at the top, the two
+       team logos side by side, the two team names under them, then the
+       time and the button. The event title is kept as the tooltip. */
     var eventName = item.title || event.name || sectionInfo.label + ' Event';
-    var league = event.type || '';
-    if (!league || league === eventName) league = '';
+    /* The type/league line sits at the top-centre of the card. */
+    var typeText = event.type || event.category || eventName;
     var teamA = event.teamA || 'Team A';
     var teamB = event.teamB || 'Team B';
     var imageA = safeImageUrl(event.teamAFlag || event.teamALogo || event.teamAImage || '');
@@ -267,24 +266,18 @@
     var canClick = !isUpcoming || upcomingClickable;
     var url = eventUrl(sectionInfo, item);
 
-    /* Per-event button color (config eventColors / item.colors). */
-    var colorPair = (window.CnpTVColors && window.CnpTVColors.resolve(item)) || null;
-    var colorStyle = colorPair ? ' style="--wc-bg:' + escapeHtml(colorPair.bg) + ';--wc-text:' + escapeHtml(colorPair.text) + ';"' : '';
-
+    /* Unified white button — the feed "colors" field is ignored so every
+       button on the site looks the same. */
     var buttonLabel = isUpcoming ? comingSoonLabel : watchLabel;
     var buttonClass = 'event-watch-label' + (isUpcoming ? ' upcoming' : status === 'ended' ? ' ended' : '');
-    var watchButton = '<span class="' + buttonClass + '"' + (isUpcoming ? '' : colorStyle) + '>' +
+    var watchButton = '<span class="' + buttonClass + '">' +
       (!isUpcoming ? '<span aria-hidden="true">&#9654;</span>' : '') +
       escapeHtml(buttonLabel) + '</span>';
 
-    var statusChip = isUpcoming
-      ? '<span class="event-status-chip upcoming">Upcoming</span>'
-      : '<span class="event-status-chip ' + status + '">' + escapeHtml(statusText(status)) + '</span>';
-
-    /* The repeated sport name chip on Cricket/Football cards has been
-       removed; on Other Sports the chip carries the real sport name. */
-    var sportChip = sectionInfo.sportChip && event.category
-      ? '<span class="event-sport-chip">' + escapeHtml(event.category) + '</span>'
+    /* Only LIVE cards carry a chip; upcoming cards show no badge at all
+       — just the Coming Soon button. */
+    var statusChip = status === 'live'
+      ? '<span class="event-status-chip live">Live</span>'
       : '';
 
     var cardClass = 'event-match-card event-status-' + status + (!canClick ? ' event-no-hover' : '');
@@ -294,11 +287,10 @@
     var cardClose = canClick ? '</a>' : '</div>';
 
     return cardOpen +
-      '<div class="event-match-visual"><div class="event-match-topline">' + sportChip + statusChip + '</div>' +
-      '<h3 class="event-match-name" title="' + escapeHtml(eventName) + '">' + escapeHtml(eventName) + '</h3>' +
+      '<div class="event-match-visual">' + statusChip +
+      '<p class="event-type-line" title="' + escapeHtml(eventName) + '">' + escapeHtml(typeText) + '</p>' +
       '<div class="event-teams-row">' + teamMarkup(teamA, imageA) + '<span class="event-versus" aria-hidden="true">VS</span>' + teamMarkup(teamB, imageB) + '</div></div>' +
-      '<div class="event-match-info">' + (league ? '<p class="event-league" title="' + escapeHtml(league) + '">' + escapeHtml(league) + '</p>' : '') +
-      '<div class="event-match-footer">' + timingMarkup(item, status, event.category) + watchButton + '</div></div>' +
+      '<div class="event-match-info"><div class="event-match-footer">' + timingMarkup(item, status, event.category) + watchButton + '</div></div>' +
       cardClose;
   }
 
@@ -342,7 +334,8 @@
     if (live) {
       text = live + (live === 1 ? ' Event Live' : ' Events Live');
     } else if (upcoming) {
-      text = upcoming + (upcoming === 1 ? ' Upcoming Event' : ' Upcoming Events');
+      /* Single term everywhere: "Coming Soon" (never "Upcoming"). */
+      text = upcoming + (upcoming === 1 ? ' Event Coming Soon' : ' Events Coming Soon');
     } else {
       text = 'No Events Live';
     }
@@ -376,6 +369,8 @@
     updateLiveDurations();
     return true;
   }
+
+  /* Live events always sort to the top of the track. */
 
   function scrollByCards(track, direction) {
     var card = track.querySelector('.event-match-card, .event-match-skeleton');
