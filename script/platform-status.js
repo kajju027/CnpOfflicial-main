@@ -42,8 +42,8 @@
     var live = container.querySelectorAll('.md-card.md-live').length;
     var upcoming = container.querySelectorAll('.md-card.md-upcoming').length;
 
-    if (live) return live + (live === 1 ? ' event live' : ' events live');
-    if (upcoming) return upcoming + (upcoming === 1 ? ' upcoming event' : ' upcoming events');
+    if (live) return live + (live === 1 ? ' Event Live' : ' Events Live');
+    if (upcoming) return upcoming + (upcoming === 1 ? ' Event Coming Soon' : ' Events Coming Soon');
     return 'No events live';
   }
 
