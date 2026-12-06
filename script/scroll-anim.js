@@ -70,8 +70,7 @@
     ".willow-live-section",
     ".sony-liv-section",
     ".fancode-section",
-    ".world-sports-section",
-    ".mf-footer",
+    ".cn-footer",
     ".md-card"
   ].join(",");
 
@@ -140,7 +139,7 @@
 
   scan(document.body || root);
 
-  ["willowLiveTrack", "sonyLivTrack", "fancodeTrack", "worldSportsTrack", "footballTrack", "cricketTrack", "landingNewsTrack"].forEach(function (id) {
+  ["willowLiveTrack", "sonyLivTrack", "fancodeTrack", "footballTrack", "cricketTrack", "otherSportsTrack", "landingNewsTrack"].forEach(function (id) {
     var track = document.getElementById(id);
     if (!track || !window.MutationObserver) return;
     new MutationObserver(function (mutations) {
