@@ -195,7 +195,7 @@
     if (s === 'LIVE' || s === 'LIVE NOW' || s === 'IN PLAY')          return { label: 'LIVE',  className: 'live'     };
     if (['ENDED', 'FINISHED', 'COMPLETED', 'RESULT'].indexOf(s) > -1) return { label: 'ENDED', className: 'ended'   };
     if (['CANCELLED', 'CANCELED', 'POSTPONED', 'ABANDONED'].indexOf(s) > -1) return { label: s, className: 'ended' };
-    return { label: 'UPCOMING', className: 'upcoming' };
+    return { label: 'COMING SOON', className: 'upcoming' };
   }
 
   function updateSectionStatus(allMatches) {
@@ -209,7 +209,7 @@
     }
     var text;
     if (live) text = live + (live === 1 ? ' Event Live' : ' Events Live');
-    else if (upcoming) text = upcoming + (upcoming === 1 ? ' Upcoming Event' : ' Upcoming Events');
+    else if (upcoming) text = upcoming + (upcoming === 1 ? ' Event Coming Soon' : ' Events Coming Soon');
     else text = 'No Events Live';
     el.textContent = text;
   }
@@ -277,11 +277,7 @@
       var time       = escapeHtml(pick(m, ['startTime', 'time', 'date', 'matchTime', 'scheduled_time', 'start_time']));
 
       var isUpcoming = status.className === 'upcoming';
-      /* Per-event button color (config eventColors / item.colors). */
-      var colorPair = (window.CnpTVColors && window.CnpTVColors.resolve(m)) || null;
-      var colorStyle = (colorPair && !isUpcoming)
-        ? ' style="--wc-bg:' + escapeHtml(colorPair.bg) + ';--wc-text:' + escapeHtml(colorPair.text) + ';"'
-        : '';
+      /* Unified white button — per-event colors are no longer applied. */
 
       var watchHtml = '';
 
@@ -295,7 +291,7 @@
             var lang = langs[j];
             var href = escapeHtml(buildPlayerUrl(id, lang.code));
             var lbl  = escapeHtml(lang.label);
-            buttons += '<a class="md-watch-btn"' + colorStyle + ' href="' + href + '" aria-label="Watch ' + lbl + '">' +
+            buttons += '<a class="md-watch-btn" href="' + href + '" aria-label="Watch ' + lbl + '">' +
               '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span><span>' + escapeHtml(watchLabel) + '</span><span class="md-watch-language">' + lbl + '</span></a>';
           }
           if (buttons) watchHtml = '<div class="md-actions">' + buttons + '</div>';
@@ -319,7 +315,7 @@
           '<img src="' + imgSrc + '" alt="' + imgAlt + '" ' +
                (i < EAGER_CARDS ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async" ' +
                'onerror="this.onerror=null;this.src=\'' + FALLBACK.replace(/'/g, '\\x27') + '\'">' +
-          '<span class="md-status md-' + status.className + '">' + escapeHtml(status.label) + '</span>' +
+          (status.className === 'live' ? '<span class="md-status md-live">' + escapeHtml(status.label) + '</span>' : '') +
         '</div>' +
         '<div class="md-info">' +
           (tournament ? '<div class="md-tournament">' + tournament + '</div>' : '') +
