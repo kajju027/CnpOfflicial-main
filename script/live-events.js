@@ -212,14 +212,10 @@
 
   /* ---- Per-card neon accent -------------------------------------------
      Every match card gets its own colour field (like the glowing Join
-     Telegram button): border, poster glow, type line and hover light
-     all use it. The palette order is configurable in script/config.js. */
+     Telegram button): border, poster glow, logo rings, type line and
+     hover light all use it. Shared helper lives in script/config.js;
+     the local copy below is only a fallback. */
   var DEFAULT_ACCENTS = ['#38dcff', '#ff943c', '#34d399', '#a78bfa', '#f472b6', '#60a5fa', '#fbbf24', '#2dd4bf', '#f87171', '#a3e635'];
-
-  function cardAccents() {
-    var list = config.cardAccents;
-    return Array.isArray(list) && list.length ? list : DEFAULT_ACCENTS;
-  }
 
   function hexToRgba(hex, alpha) {
     var clean = String(hex || '').replace('#', '').trim();
@@ -229,11 +225,15 @@
   }
 
   function accentVars(index) {
-    var palette = cardAccents();
-    var accent = palette[index % palette.length];
+    var helper = window.CnpTVAccents;
+    if (helper && typeof helper.vars === 'function') return helper.vars(index);
+    var list = Array.isArray(config.cardAccents) && config.cardAccents.length ? config.cardAccents : DEFAULT_ACCENTS;
+    var accent = list[(Number(index) || 0) % list.length];
     return '--card-accent:' + accent + ';' +
-      '--card-accent-soft:' + hexToRgba(accent, 0.14) + ';' +
-      '--card-accent-glow:' + hexToRgba(accent, 0.42) + ';';
+      '--card-accent-soft:' + hexToRgba(accent, 0.13) + ';' +
+      '--card-accent-mid:' + hexToRgba(accent, 0.34) + ';' +
+      '--card-accent-glow:' + hexToRgba(accent, 0.55) + ';' +
+      '--card-accent-line:' + hexToRgba(accent, 0.3) + ';';
   }
 
   function teamMarkup(name, imageUrl) {
@@ -300,11 +300,14 @@
       (!isUpcoming ? '<span aria-hidden="true">&#9654;</span>' : '') +
       escapeHtml(buttonLabel) + '</span>';
 
-    /* Only LIVE cards carry the pulsing chip, top-left like before;
-       upcoming cards show no badge at all — just the Coming Soon button. */
+    /* Status pill sits on the poster, bottom-left, exactly like the
+       FanCode reference: white pill, red pulsing dot for live cards,
+       plain white pill for Coming Soon. Ended cards get no pill. */
     var statusChip = status === 'live'
       ? '<span class="event-status-chip live">Live</span>'
-      : '';
+      : status === 'upcoming'
+        ? '<span class="event-status-chip upcoming">' + escapeHtml(comingSoonLabel) + '</span>'
+        : '';
 
     var cardClass = 'event-match-card event-status-' + status + (!canClick ? ' event-no-hover' : '');
     var cardOpen = canClick
@@ -312,11 +315,17 @@
       : '<div class="' + cardClass + '" aria-label="' + escapeHtml(eventName) + '">';
     var cardClose = canClick ? '</a>' : '</div>';
 
+    /* FanCode-style anatomy: a poster-like visual on top (big team
+       crests over the card's own neon colour field, status pill on its
+       bottom-left), tournament line under it, then one compact row
+       with the countdown on the left and the button on the right. */
     return cardOpen +
       '<div class="event-match-visual" style="' + accentVars(cardIndex || 0) + '">' + statusChip +
+      '<div class="event-teams-row">' + teamMarkup(teamA, imageA) + '<span class="event-versus" aria-hidden="true">vs</span>' + teamMarkup(teamB, imageB) + '</div></div>' +
+      '<div class="event-match-info">' +
       '<p class="event-type-line" title="' + escapeHtml(eventName) + '">' + escapeHtml(typeText) + '</p>' +
-      '<div class="event-teams-row">' + teamMarkup(teamA, imageA) + '<span class="event-versus" aria-hidden="true">VS</span>' + teamMarkup(teamB, imageB) + '</div></div>' +
-      '<div class="event-match-info"><div class="event-match-footer">' + timingMarkup(item, status, event.category) + watchButton + '</div></div>' +
+      '<div class="event-match-footer">' + timingMarkup(item, status, event.category) + watchButton + '</div>' +
+      '</div>' +
       cardClose;
   }
 
