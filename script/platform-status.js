@@ -2,7 +2,7 @@
  * platform-status.js
  * ------------------------------------------------------------------
  * Keeps the small status line above each homepage section
- * (Willow, FanCode, World Sports, Sony LIV) short and accurate,
+ * (Willow/AddOn Stream, FanCode, Sony LIV) short and accurate,
  * e.g. "2 events live", "5 upcoming events", "No events live".
  *
  * BUG FIX:
@@ -25,7 +25,6 @@
   var definitions = [
     { section: 'willow-live',        track: 'willowLiveTrack',  status: 'willowStatus' },
     { section: 'fancodeSection',     track: 'fancodeTrack',     status: 'fancodeStatus' },
-    { section: 'worldSportsSection', track: 'worldSportsTrack', status: 'worldSportsStatus' },
     { section: 'sonyLivSection',     track: 'sonyLivTrack',     status: 'sonyLivStatus' }
   ];
 
