@@ -5,10 +5,14 @@
   var apis = config.apis || {};
   var refreshEvery = Number(config.eventRefreshMs) || 300000;
   var requestTimeout = 12000;
-  var cachePrefix = 'cnptv-home-events-v3:';
+  /* v4: cached entries carry savedAt; stale entries are failure-time
+     fallbacks only and never stand in for fresh data. */
+  var cachePrefix = 'cnptv-home-events-v4:';
+  var cacheTtlMs = Math.min(Math.max(refreshEvery * 2, 300000), 900000); /* 5–15 min */
   var sections = [
-    { key: 'football', api: apis.football || '', trackId: 'footballTrack', statusId: 'footballStatus', previousId: 'footballPrevious', nextId: 'footballNext', label: 'Football' },
-    { key: 'cricket',  api: apis.cricket  || '', trackId: 'cricketTrack',  statusId: 'cricketStatus',  previousId: 'cricketPrevious',  nextId: 'cricketNext',  label: 'Cricket'  }
+    { key: 'cricket',     api: apis.cricket     || '', trackId: 'cricketTrack',     statusId: 'cricketStatus',     previousId: 'cricketPrevious',     nextId: 'cricketNext',     label: 'Cricket',     sportChip: false },
+    { key: 'football',    api: apis.football    || '', trackId: 'footballTrack',    statusId: 'footballStatus',    previousId: 'footballPrevious',    nextId: 'footballNext',    label: 'Football',    sportChip: false },
+    { key: 'otherSports', api: apis.otherSports || '', trackId: 'otherSportsTrack', statusId: 'otherSportsStatus', previousId: 'otherSportsPrevious', nextId: 'otherSportsNext', label: 'Other Sports', sportChip: true, exclude: (config.otherSportsExclude || ['cricket', 'football']) }
   ];
 
   function escapeHtml(value) {
@@ -109,16 +113,23 @@
     return [];
   }
 
+  /* trim() + lowercase comparison — " Cricket " / "CRICKET" / "cricket"
+     are all treated the same when excluding sports. */
+  function normaliseCategory(value) {
+    return String(value == null ? '' : value).trim().toLowerCase();
+  }
+
   function presentationEvent(item) {
     var event = item && item.event || {};
     return {
       id: String(item && (item.id || item.matchId || item.match_id || item.matchID || item.stream_id) || ''),
       slug: String(item && item.slug || ''),
       title: String(item && item.title || event.name || ''),
+      cat: String(item && item.cat || event.category || ''),
       status: normaliseStatus(item),
       event: {
         name: String(event.name || item && item.title || ''),
-        category: String(event.category || ''),
+        category: String(event.category || item && item.cat || ''),
         teamA: String(event.teamA || ''),
         teamB: String(event.teamB || ''),
         teamAFlag: safeImageUrl(event.teamAFlag || event.teamALogo || event.teamAImage || ''),
@@ -130,18 +141,31 @@
 
   function prepareEvents(payload) {
     return extractEvents(payload).filter(function (item) { return item && typeof item === 'object'; })
-      .map(presentationEvent).filter(function (item) { return item.title || item.event.name; })
-      .sort(function (left, right) { return statusRank(left) - statusRank(right) || startTimestamp(left) - startTimestamp(right); });
+      .map(presentationEvent).filter(function (item) { return item.title || item.event.name; });
+  }
+
+  /* Exclusion filter for the Other Sports section: drop Cricket and
+     Football categories (trimmed + case-insensitive), keep the rest. */
+  function applyCategoryFilter(events, excludeList) {
+    var excluded = (excludeList || []).map(normaliseCategory);
+    return events.filter(function (item) {
+      return excluded.indexOf(normaliseCategory(item.cat || item.event.category)) === -1;
+    });
   }
 
   function cacheKey(key) { return cachePrefix + key; }
 
+  /* Returns { events, fresh }. `fresh` is true only while the stored
+     copy is inside the TTL window; stale copies survive only for the
+     offline/failure fallback below. */
   function readCachedEvents(key) {
     try {
       var stored = window.localStorage.getItem(cacheKey(key));
       var parsed = stored ? JSON.parse(stored) : null;
-      return parsed && Array.isArray(parsed.events) ? prepareEvents(parsed.events) : [];
-    } catch (error) { return []; }
+      if (!parsed || !Array.isArray(parsed.events)) return { events: [], fresh: false };
+      var age = Date.now() - Number(parsed.savedAt || 0);
+      return { events: prepareEvents(parsed.events), fresh: age <= cacheTtlMs };
+    } catch (error) { return { events: [], fresh: false }; }
   }
 
   function writeCachedEvents(key, events) {
@@ -150,7 +174,7 @@
     } catch (error) {}
   }
 
-  function fetchJsonWithTimeout(url) {
+  function fetchJsonWithTimeout(url, loadToken) {
     return new Promise(function (resolve, reject) {
       var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
       var options = { cache: 'no-store', headers: { Accept: 'application/json' } };
@@ -167,12 +191,20 @@
         if (controller) controller.abort();
         finish(new Error('Request timed out'));
       }, requestTimeout);
-      fetch(url, options)
+      /* Freshness parameter: every load is a brand-new request, the
+         CDN cannot serve a previous page-load's copy. */
+      var freshUrl = url + (url.indexOf('?') > -1 ? '&' : '?') + '_ts=' + Date.now();
+      fetch(freshUrl, options)
         .then(function (response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.json();
         })
-        .then(function (payload) { finish(null, payload); }, function (error) { finish(error); });
+        .then(function (payload) {
+          /* Race guard: a slow, older request must never overwrite
+             the results of a newer one. */
+          if (loadToken && !loadToken.isCurrent()) finish(new Error('Superseded request'));
+          else finish(null, payload);
+        }, function (error) { finish(error); });
     });
   }
 
@@ -239,6 +271,12 @@
       ? '<span class="event-status-chip upcoming">Upcoming</span>'
       : '<span class="event-status-chip ' + status + '">' + escapeHtml(statusText(status)) + '</span>';
 
+    /* The repeated sport name chip on Cricket/Football cards has been
+       removed; on Other Sports the chip carries the real sport name. */
+    var sportChip = sectionInfo.sportChip && category
+      ? '<span class="event-sport-chip">' + escapeHtml(category) + '</span>'
+      : '';
+
     var cardClass = 'event-match-card event-status-' + status + (!canClick ? ' event-no-hover' : '');
     var cardOpen = canClick
       ? '<a class="' + cardClass + '" href="' + escapeHtml(url) + '" aria-label="' + escapeHtml(eventName) + '">'
@@ -246,7 +284,7 @@
     var cardClose = canClick ? '</a>' : '</div>';
 
     return cardOpen +
-      '<div class="event-match-visual"><div class="event-match-topline"><span class="event-sport-chip">' + escapeHtml(category) + '</span>' + statusChip + '</div>' +
+      '<div class="event-match-visual"><div class="event-match-topline">' + sportChip + statusChip + '</div>' +
       '<h3 class="event-match-name" title="' + escapeHtml(eventName) + '">' + escapeHtml(eventName) + '</h3>' +
       '<div class="event-teams-row">' + teamMarkup(teamA, imageA) + '<span class="event-versus" aria-hidden="true">VS</span>' + teamMarkup(teamB, imageB) + '</div></div>' +
       '<div class="event-match-info"><p class="event-league" title="' + escapeHtml(league) + '">' + escapeHtml(league) + '</p>' +
@@ -260,8 +298,13 @@
     var sectionCfg = (cfg.sections || {})[sectionInfo.key] || {};
     var link = escapeHtml(sectionCfg.viewAllLink || '/events/');
     var label = escapeHtml(labels.viewAll || 'View All Events');
+    var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/>' +
+      '<path d="M3.5 9.5h17M8 3v4M16 3v4"/>' +
+      '<path d="M12 12.5v4M10 14.5h4"/>' +
+      '</svg>';
     return '<a class="event-view-all-card" href="' + link + '" aria-label="' + label + '">' +
-      '<span class="view-all-plus" aria-hidden="true">+</span>' +
+      '<span class="view-all-plus" aria-hidden="true">' + icon + '</span>' +
       '<span class="view-all-label">' + label + '</span>' +
       '</a>';
   }
@@ -351,6 +394,9 @@
     var previous = document.getElementById(sectionInfo.previousId);
     var next = document.getElementById(sectionInfo.nextId);
     var hasCachedSchedule = false;
+    /* One token per section: every new load() bumps it, and responses
+       from superseded loads are dropped instead of being rendered. */
+    var loadSeq = 0;
 
     if (!track) return;
     if (!track.children.length) track.innerHTML = skeletonMarkup(4);
@@ -358,8 +404,13 @@
     if (previous) previous.addEventListener('click', function () { scrollByCards(track, -1); });
     if (next) next.addEventListener('click', function () { scrollByCards(track, 1); });
 
-    var cachedEvents = readCachedEvents(sectionInfo.key);
-    if (cachedEvents.length) hasCachedSchedule = renderEvents(track, statusNode, sectionInfo, cachedEvents);
+    /* Cached feed = failure-time fallback with a limited lifetime only.
+       A fresh cache may pre-fill while the network is pending; a stale
+       cache is never shown as if it were current data. */
+    var cached = readCachedEvents(sectionInfo.key);
+    if (cached.events.length && cached.fresh) {
+      hasCachedSchedule = renderEvents(track, statusNode, sectionInfo, cached.events);
+    }
 
     function load() {
       if (!sectionInfo.api) {
@@ -367,21 +418,31 @@
         if (statusNode && !hasCachedSchedule) statusNode.textContent = 'Schedule Unavailable';
         return;
       }
-      fetchJsonWithTimeout(sectionInfo.api).then(function (payload) {
+      var seq = ++loadSeq;
+      var token = { isCurrent: function () { return seq === loadSeq; } };
+      fetchJsonWithTimeout(sectionInfo.api, token).then(function (payload) {
         var events = prepareEvents(payload);
+        if (sectionInfo.exclude) events = applyCategoryFilter(events, sectionInfo.exclude);
+        events.sort(function (left, right) { return statusRank(left) - statusRank(right) || startTimestamp(left) - startTimestamp(right); });
         hasCachedSchedule = renderEvents(track, statusNode, sectionInfo, events);
         if (events.length) writeCachedEvents(sectionInfo.key, events);
       }).catch(function (error) {
         if (window.console && console.warn) console.warn('[live-events] ' + sectionInfo.key + ' could not load', error);
+        if (seq !== loadSeq) return; /* a newer request is already in charge */
         if (!hasCachedSchedule) {
-          renderError(track, sectionInfo.label, load);
-          if (statusNode) statusNode.textContent = 'Schedule Unavailable';
+          var stale = readCachedEvents(sectionInfo.key);
+          if (stale.events.length && stale.fresh) {
+            hasCachedSchedule = renderEvents(track, statusNode, sectionInfo, stale.events);
+          } else {
+            renderError(track, sectionInfo.label, load);
+            if (statusNode) statusNode.textContent = 'Schedule Unavailable';
+          }
         }
       });
     }
 
     load();
-    window.setInterval(function () { if (!document.hidden) load(); }, refreshEvery);
+    window.setInterval(function () { load(); }, refreshEvery);
   }
 
   sections.forEach(mount);
