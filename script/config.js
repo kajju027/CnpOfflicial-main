@@ -1,7 +1,7 @@
 var CNPTV_CONF = {
   siteName: "CnpTV Live",
 
-  build: "31",
+  build: "32",
   heroSlideDuration: 4000,   /* hero auto-slides every 4 seconds */
   maxHeroMatches: 8,
   heroFeedUrl: "",
@@ -97,6 +97,47 @@ var CNPTV_CONF = {
 window.CNPTV_CONFIG      = CNPTV_CONF;
 window.MATCHDEKHO_CONFIG = CNPTV_CONF;
 
+/* ---- Per-card neon accents (shared by every card script) ------------
+   Every match card on the home page carries its own glowing colour
+   field, in the spirit of the footer "Join Telegram" button: border,
+   poster glow, logo rings, type line and hover light all follow it.
+   Usage (any card script):
+     style="' + window.CnpTVAccents.vars(index) + '"        // inline vars
+   Colour order is configured in CNPTV_CONF.cardAccents above. */
+window.CnpTVAccents = (function () {
+  var DEFAULTS = ['#38dcff', '#ff943c', '#34d399', '#a78bfa', '#f472b6',
+                  '#60a5fa', '#fbbf24', '#2dd4bf', '#f87171', '#a3e635'];
+
+  function hexToRgba(hex, alpha) {
+    var clean = String(hex || '').replace('#', '').trim();
+    if (clean.length === 3) clean = clean.replace(/(.)/g, '$1$1');
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '';
+    return 'rgba(' + parseInt(clean.slice(0, 2), 16) + ',' +
+      parseInt(clean.slice(2, 4), 16) + ',' +
+      parseInt(clean.slice(4, 6), 16) + ',' + alpha + ')';
+  }
+
+  function accentAt(index) {
+    var cfg = window.CNPTV_CONFIG || window.MATCHDEKHO_CONFIG || {};
+    var list = Array.isArray(cfg.cardAccents) && cfg.cardAccents.length ? cfg.cardAccents : DEFAULTS;
+    var value = list[(Number(index) || 0) % list.length];
+    return String(value && /^#?[0-9a-fA-F]{3,6}$/.test(String(value).trim()) ? String(value).trim() : list[0]);
+  }
+
+  /* soft = background washes, mid = poster glow, glow = logo rings /
+     strong accents, line = card borders. */
+  function vars(index) {
+    var accent = accentAt(index);
+    return '--card-accent:' + accent + ';' +
+      '--card-accent-soft:' + hexToRgba(accent, 0.13) + ';' +
+      '--card-accent-mid:' + hexToRgba(accent, 0.34) + ';' +
+      '--card-accent-glow:' + hexToRgba(accent, 0.55) + ';' +
+      '--card-accent-line:' + hexToRgba(accent, 0.30) + ';';
+  }
+
+  return { vars: vars, accentAt: accentAt, hexToRgba: hexToRgba };
+})();
+
 window.CnpTVHelper = (function () {
   function buildUrl(sectionCfg, eventId) {
     var cfg = window.CNPTV_CONFIG || window.MATCHDEKHO_CONFIG || {};
@@ -126,7 +167,8 @@ window.CnpTVHelper = (function () {
   return { buildUrl: buildUrl, extractId: extractId, toTitleCase: toTitleCase };
 })();
 
-/* ---- Event color resolver ------------------------------------------
+/* ---- Legacy event color resolver (unused by match-card buttons, kept
+   for backward compatibility with other pages) -----------------------
    Usage (any script):
      var pair = window.CnpTVColors.resolve(item);   // { bg, text }
    Accepts item.colors / item.color as a palette name, a hex value or
