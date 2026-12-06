@@ -277,6 +277,12 @@
       var time       = escapeHtml(pick(m, ['startTime', 'time', 'date', 'matchTime', 'scheduled_time', 'start_time']));
 
       var isUpcoming = status.className === 'upcoming';
+      /* Per-event button color (config eventColors / item.colors). */
+      var colorPair = (window.CnpTVColors && window.CnpTVColors.resolve(m)) || null;
+      var colorStyle = (colorPair && !isUpcoming)
+        ? ' style="--wc-bg:' + escapeHtml(colorPair.bg) + ';--wc-text:' + escapeHtml(colorPair.text) + ';"'
+        : '';
+
       var watchHtml = '';
 
       if (id) {
@@ -289,7 +295,7 @@
             var lang = langs[j];
             var href = escapeHtml(buildPlayerUrl(id, lang.code));
             var lbl  = escapeHtml(lang.label);
-            buttons += '<a class="md-watch-btn" href="' + href + '" aria-label="Watch ' + lbl + '">' +
+            buttons += '<a class="md-watch-btn"' + colorStyle + ' href="' + href + '" aria-label="Watch ' + lbl + '">' +
               '<span class="md-watch-btn-icon" aria-hidden="true">&#9654;</span><span>' + escapeHtml(watchLabel) + '</span><span class="md-watch-language">' + lbl + '</span></a>';
           }
           if (buttons) watchHtml = '<div class="md-actions">' + buttons + '</div>';
@@ -387,6 +393,10 @@
       })
       .then(function (data) {
         if (seq !== fetchSeq) return;
+        /* Report the feed's own update time to the footer clock. */
+        if (data && typeof data === 'object' && window.CnpTVDataTime) {
+          window.CnpTVDataTime.report('fancode', data.updatedAt || data.last_updated);
+        }
         var all = extractMatches(data);
         var live = all.filter(function (m) { return statusInfo(pick(m, ['status', 'state'])).className === 'live'; });
         var rest = all.filter(function (m) { return statusInfo(pick(m, ['status', 'state'])).className !== 'live'; });
