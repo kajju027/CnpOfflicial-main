@@ -182,37 +182,35 @@
 #sports .md-status.md-ended { color: #cfd8df; background: rgba(24, 30, 38, 0.92); }
 
 #sports .md-watch-btn {
-  --wc-bg: linear-gradient(135deg, #ffb26b, #ff8c2e);
-  --wc-text: #2a1200;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   min-height: 30px;
-  padding: 0 11px;
-  border: 1px solid rgba(255, 178, 107, 0.5);
-  border-radius: 7px;
-  color: var(--wc-text);
-  background: var(--wc-bg);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: #0c0e12;
+  background: #ffffff;
   font-size: 0.6rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.18s ease, box-shadow 0.18s ease;
+  transition: background 0.18s ease, transform 0.18s ease;
   cursor: pointer;
 }
-#sports .md-watch-btn:hover { filter: brightness(1.06); box-shadow: 0 4px 14px rgba(255, 148, 60, 0.3); }
+#sports .md-watch-btn:hover { background: #e9edf1; transform: translateY(-1px); }
 #sports .md-watch-btn-icon { font-size: 0.65rem; }
 
 #sports .md-coming-soon {
   display: inline-flex;
   align-items: center;
   min-height: 30px;
-  padding: 0 11px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 7px;
-  color: #eef2f6;
-  background: rgba(255, 255, 255, 0.07);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: #0c0e12;
+  background: #ffffff;
   font-size: 0.6rem;
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -276,7 +274,7 @@
   position: relative;
   min-height: 177px;
   overflow: hidden;
-  padding: 10px 12px 7px;
+  padding: 14px 12px 7px;
   background:
     radial-gradient(circle at 4% 1%, rgba(255, 148, 60, 0.16), transparent 38%),
     radial-gradient(circle at 96% 96%, rgba(56, 148, 255, 0.28), transparent 46%),
@@ -309,54 +307,57 @@
   border: 22px solid rgba(195, 255, 243, 0.06);
 }
 
-.event-match-topline,
-.event-match-name,
-.event-teams-row { position: relative; z-index: 1; }
-
-.event-match-topline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+/* Live chip floats top-right; upcoming cards show no chip at all. */
+.event-match-visual > .event-status-chip {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 2;
 }
 
-.event-sport-chip,
 .event-status-chip {
   display: inline-flex;
   align-items: center;
   min-height: 22px;
-  padding: 0 8px;
-  border-radius: 7px;
+  padding: 0 9px;
+  border-radius: 999px;
   font-size: 0.53rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.event-sport-chip {
-  border: 1px solid rgba(222, 255, 250, 0.25);
-  color: #d9faf4;
-  background: rgba(222, 255, 250, 0.11);
+.event-status-chip.live {
+  color: #16181d;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
 }
 
-.event-status-chip { color: #d9e3e9; background: #2c3a48; }
-.event-status-chip.live { color: #16181d; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32); }
-.event-status-chip.live::before { content: ''; width: 5px; height: 5px; margin-right: 5px; border-radius: 50%; background: var(--home-live); animation: md-pulse 1.4s ease-in-out infinite; }
-.event-status-chip.upcoming { color: #16181d; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); }
-.event-status-chip.ended { color: #a6b6c2; background: rgba(55, 67, 79, 0.8); }
+.event-status-chip.live::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--home-live);
+  animation: md-pulse 1.4s ease-in-out infinite;
+}
 
-.event-match-name {
+.event-type-line {
   min-height: 21px;
-  margin: 6px 0 3px;
+  margin: 4px 0 8px;
+  padding: 0 18px;
   overflow: hidden;
-  color: #f5faff;
-  font-size: 0.78rem;
-  font-weight: 820;
+  color: #ffbd7d;
+  font-size: 0.7rem;
+  font-weight: 850;
   line-height: 1.35;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.event-teams-row { position: relative; z-index: 1; }
 
 .event-teams-row {
   display: grid;
@@ -435,34 +436,28 @@
   min-height: 103px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   padding: 10px 12px 11px;
   background: linear-gradient(155deg, rgba(14, 24, 34, 0.98), rgba(10, 17, 24, 1));
 }
 
-.event-league {
-  min-height: 16px;
-  margin: 0;
-  overflow: hidden;
-  color: var(--home-yellow);
-  font-size: 0.72rem;
-  font-weight: 850;
-  line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+.event-league { display: none; }
 
 .event-match-footer {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 9px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
   margin-top: auto;
 }
 
 .event-meta {
   min-width: 0;
   display: grid;
+  justify-items: center;
   gap: 3px;
+  text-align: center;
   color: #9babb8;
   font-size: 0.53rem;
   font-weight: 800;
@@ -471,6 +466,7 @@
 }
 
 .event-meta time {
+  max-width: 100%;
   overflow: hidden;
   color: #b3bec7;
   font-size: 0.61rem;
@@ -483,44 +479,45 @@
 
 .event-time-state { color: #9baeba; font-size: 0.53rem; font-weight: 850; letter-spacing: 0.1em; text-transform: uppercase; }
 .event-time-state.upcoming { color: #ffb26b; }
-.event-time-state.live { color: var(--home-aqua); }
-.event-live-duration { color: var(--home-aqua) !important; font-variant-numeric: tabular-nums; }
+.event-time-state.live { color: var(--home-live); }
+.event-live-duration { color: var(--home-live) !important; font-variant-numeric: tabular-nums; }
 .event-schedule-time { color: #ced8df !important; }
 
+/* Watch Now / Coming Soon — one unified button style: white background,
+   black text, no shadow, full-width and centered under the time. */
 .event-watch-label {
-  --wc-bg: linear-gradient(135deg, #ffb26b, #ff8c2e);
-  --wc-text: #2a1200;
   flex: 0 0 auto;
-  min-height: 32px;
+  width: 100%;
+  min-height: 34px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 0 9px;
-  border: 1px solid rgba(255, 178, 107, 0.45);
-  border-radius: 7px;
-  color: var(--wc-text);
-  background: var(--wc-bg);
-  font-size: 0.57rem;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  color: #0c0e12;
+  background: #ffffff;
+  font-size: 0.6rem;
   font-weight: 900;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
   transition: background 0.18s ease;
 }
 
-.event-watch-label span { font-size: 0.62rem; }
+.event-watch-label:hover { background: #e9edf1; }
 
-.event-watch-label.upcoming {
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #eef2f6;
-  background: rgba(255, 255, 255, 0.07);
+.event-watch-label span { font-size: 0.66rem; }
+
+.event-watch-label.upcoming,
+.event-watch-label.ended {
+  color: #16181d;
+  background: #ffffff;
   cursor: default;
 }
 
-.event-watch-label.ended {
-  color: #9caeba;
-  border-color: rgba(156, 174, 186, 0.24);
-  background: rgba(156, 174, 186, 0.08);
-}
+.event-watch-label.ended { color: #6c7885; background: rgba(255, 255, 255, 0.55); }
 
 .event-view-all-card {
   flex: 0 0 var(--home-card-width);
@@ -661,16 +658,18 @@ header {
   min-height: 72px;
   display: flex;
   grid-template-columns: none;
-  gap: 16px;
-  padding: 10px clamp(16px, 4vw, 56px);
+  gap: 14px;
+  padding: 10px clamp(16px, 3vw, 40px);
   border-bottom-color: rgba(255, 255, 255, .1);
-  background: rgba(5, 9, 14, .9);
+  /* more transparent so the poster-colored light behind it shows */
+  background: rgba(6, 9, 14, 0.58);
 }
 .logo { grid-column: auto; justify-self: auto; margin-right: 0; font-size: clamp(1.05rem, 1.5vw, 1.34rem); }
-.header-nav { grid-column: auto; justify-self: auto; gap: 3px; padding: 4px; border: 1px solid rgba(220, 240, 247, .11); border-radius: 12px; background: rgba(255, 255, 255, .028); }
-.header-nav a { padding: 8px 9px; border-radius: 8px; color: #aebdc8; font-size: .71rem; font-weight: 720; white-space: nowrap; }
+.header-nav { grid-column: auto; justify-self: auto; gap: 5px; padding: 4px; border: 1px solid rgba(220, 240, 247, .1); border-radius: 999px; background: rgba(255, 255, 255, .03); }
+/* every section gets its own small pill button on desktop */
+.header-nav a { padding: 5px 10px; border-radius: 999px; color: #aebdc8; font-size: .68rem; font-weight: 720; white-space: nowrap; }
 .header-nav a:hover,
-.header-nav a:focus-visible { color: #effbf8; background: rgba(56, 220, 255, .12); outline: 0; }
+.header-nav a:focus-visible { color: #fff; background: rgba(56, 220, 255, .14); outline: 0; }
 
 .site-foot { margin-top: 0 !important; padding: 44px clamp(1rem, 5vw, 3rem) 20px !important; border-top-color: rgba(0, 232, 123, 0.12) !important; background: #05070c !important; }
 .site-foot-container { max-width: 1180px; grid-template-columns: minmax(230px, 1.15fr) minmax(280px, .85fr) !important; gap: 34px !important; }
@@ -692,7 +691,7 @@ header {
 #fancodeSection .md-soon { min-height: 24px; padding: 4px 7px; font-size: .48rem; }
 #fancodeSection .md-coming-soon { min-height: 25px; padding: 3px 8px; font-size: .47rem; letter-spacing: .035em; }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   header { min-height: 62px; }
   .header-nav { display: none !important; }
   .hamburger { display: flex !important; margin-left: 0; }
@@ -726,8 +725,9 @@ header {
   .event-match-visual { min-height: 169px; }
   .event-match-skeleton span:nth-child(1) { height: 169px; }
   .event-team-logo { width: 58px; }
+  .event-type-line { font-size: .64rem; }
   .event-match-info { min-height: 99px; }
-  .event-watch-label { min-height: 30px; padding-inline: 8px; font-size: .54rem; }
+  .event-watch-label { min-height: 32px; font-size: .56rem; }
   .event-view-all-card { min-height: 250px; }
 
   .site-foot { padding-top: 34px !important; }
