@@ -115,7 +115,7 @@
   <link rel="dns-prefetch" href="https://origin-staticv2.sonyliv.com">
   <link rel="dns-prefetch" href="https://upload.wikimedia.org">
 
-  <meta name="cnptv-build" content="28">
+  <meta name="cnptv-build" content="30">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -168,8 +168,8 @@
       background: linear-gradient(90deg, #ff943c, rgba(255, 148, 60, 0.15)) !important;
     }
 
-    /* Header wordmark: "CnpTV" in clean warm orange, "Live" designed
-       with an italic cyan gradient and a red live dot (Match Central style). */
+    /* Header wordmark: "CnpTV" in warm orange, "Live" in plain white —
+       simple, straight, no italic / skew / gradient — plus a red live dot. */
     .logo-wordmark {
       display: inline-flex;
       align-items: baseline;
@@ -191,13 +191,9 @@
     .lw-live {
       font-size: clamp(1.1rem, 2.1vw, 1.5rem);
       font-weight: 800;
-      font-style: italic;
+      font-style: normal;
       letter-spacing: 0.01em;
-      background: linear-gradient(120deg, #d7f6ff, #38dcff 60%, #1899c9);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      transform: skewX(-4deg);
+      color: #ffffff;
     }
     .lw-dot {
       align-self: center;
@@ -207,6 +203,37 @@
       background: #ff2d55;
       box-shadow: 0 0 9px rgba(255, 45, 85, 0.85);
       animation: mc-pulse 2.4s infinite;
+    }
+    @keyframes mc-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Soft poster-colored light that rises from the hero into the
+       header area (image is mirrored by app.js on every slide change). */
+    .top-ambient {
+      position: fixed;
+      top: -60px;
+      left: -12%;
+      right: -12%;
+      height: 240px;
+      z-index: 26;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .top-ambient img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(64px) saturate(1.5);
+      opacity: 0.30;
+      transform: scale(1.2);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 55%, transparent 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 55%, transparent 100%);
+    }
+    .top-ambient img.error { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .top-ambient img { transition: none; }
     }
     @media (max-width: 760px) {
       .lw-main { font-size: 1.18rem; }
@@ -292,15 +319,19 @@
     }
   </style>
 
-  <link rel="stylesheet" href="css/willow-live.css?v=3.0">
-  <link rel="stylesheet" href="css/sony-liv.css?v=3.0">
-  <link rel="stylesheet" href="css/fancode.css?v=3.0">
-  <link rel="stylesheet" href="css/main.css?v=3.1">
-  <link rel="stylesheet" href="css/live-events.css?v=3.0">
+  <link rel="stylesheet" href="css/willow-live.css?v=3.1">
+  <link rel="stylesheet" href="css/sony-liv.css?v=3.1">
+  <link rel="stylesheet" href="css/fancode.css?v=3.1">
+  <link rel="stylesheet" href="css/main.css?v=3.2">
+  <link rel="stylesheet" href="css/live-events.css?v=3.1">
 </head>
 <body id="top">
 
   <div class="cn-scroll-progress" id="mcScrollProgress" aria-hidden="true"></div>
+
+  <div class="top-ambient" id="topAmbient" aria-hidden="true">
+    <img id="topAmbientImg" alt="" decoding="async">
+  </div>
 
   <header>
     <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
@@ -317,9 +348,11 @@
       <a href="#top">Home</a>
       <a href="#cricketSection">Cricket</a>
       <a href="#footballSection">Football</a>
-      <a href="#addonStreamSection" class="nav-compact">AddOn</a>
-      <a href="#fancodeSection" class="nav-compact">FanCode</a>
-      <a href="#newsSection" class="nav-compact">News</a>
+      <a href="#addonStreamSection">AddOn Stream</a>
+      <a href="#fancodeSection">FanCode</a>
+      <a href="#sonyLivSection">Sony LIV</a>
+      <a href="#otherSportsSection">Other Sports</a>
+      <a href="#newsSection">News</a>
     </nav>
 
     <a class="watch-free-btn" href="#cricketSection" aria-label="Watch free live sports">
@@ -550,18 +583,20 @@
   <!-- Install slide-up: "Open the CnpTV app" — saves the site to the
        home screen as a web app (uses the browser install prompt). -->
   <div class="a2hs-banner" id="a2hsBanner" role="dialog" aria-label="Install CnpTV Live app" hidden>
-    <img class="a2hs-icon" src="assets/android-chrome-192x192.png" alt="" width="44" height="44" decoding="async">
-    <div class="a2hs-copy">
-      <strong>Open the CnpTV app</strong>
-      <span>Install the web app on your home screen — one tap, free.</span>
+    <div class="a2hs-inner">
+      <img class="a2hs-icon" src="assets/android-chrome-192x192.png" alt="" width="44" height="44" decoding="async">
+      <div class="a2hs-copy">
+        <strong>Open the CnpTV app</strong>
+        <span>Install the web app on your home screen — one tap, free.</span>
+      </div>
+      <button class="a2hs-install" id="a2hsInstall" type="button">Install</button>
+      <button class="a2hs-close" id="a2hsClose" type="button" aria-label="Dismiss install banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
-    <button class="a2hs-install" id="a2hsInstall" type="button">Install</button>
-    <button class="a2hs-close" id="a2hsClose" type="button" aria-label="Dismiss install banner">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
   </div>
 
-  <script defer src="script/boot.js?v=3.0"></script>
+  <script defer src="script/boot.js?v=3.1"></script>
 
   <script>
 
@@ -657,9 +692,9 @@
   </script>
 
   <script>
-    /* "Open the CnpTV app" slide-up banner — installs the site as a
-       web app on the user's home screen (Chrome/Edge install prompt;
-       iOS gets the Add-to-Home-Screen hint). */
+    /* "Open the CnpTV app" bottom bar — a full-width strip attached
+       flush to the footer. It appears on EVERY visit / refresh; the
+       cross hides it for 1.5 hours only, then it returns. */
     (function () {
       var banner = document.getElementById('a2hsBanner');
       var installBtn = document.getElementById('a2hsInstall');
@@ -668,19 +703,20 @@
 
       var DISMISS_KEY = 'cnptv-a2hs-dismissed';
       var SHOW_DELAY = 7000;
+      var SNOOZE_MS = 5400000; /* 1.5 hours */
       var deferredPrompt = null;
       var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
         window.navigator.standalone === true;
 
-      function dismissedBefore() {
+      function snoozed() {
         try {
           var value = window.localStorage.getItem(DISMISS_KEY);
-          return value && (Date.now() - Number(value)) < 1209600000; /* 14 days */
+          return value && (Date.now() - Number(value)) < SNOOZE_MS;
         } catch (error) { return false; }
       }
 
       function showBanner() {
-        if (isStandalone || dismissedBefore()) return;
+        if (isStandalone || snoozed()) return;
         banner.hidden = false;
         requestAnimationFrame(function () { banner.classList.add('a2hs-show'); });
       }
@@ -711,7 +747,7 @@
       /* iOS Safari: no install prompt — still show the banner with a hint. */
       var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (isIOS && !isStandalone && !dismissedBefore()) {
+      if (isIOS && !isStandalone && !snoozed()) {
         installBtn.textContent = 'Add';
         window.setTimeout(showBanner, SHOW_DELAY);
       }
