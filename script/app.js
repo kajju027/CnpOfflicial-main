@@ -105,6 +105,30 @@
     };
   }
 
+  /* Hero Watch Now button colors come from script/config.js
+     (heroButton.bg / heroButton.text) so the whole poster look stays
+     under config control. Falls back to white / black. */
+  function heroButtonVars() {
+    const btn = config.heroButton && typeof config.heroButton === "object" ? config.heroButton : {};
+    const bg = String(btn.bg || "#ffffff").trim() || "#ffffff";
+    const text = String(btn.text || "#0c0e12").trim() || "#0c0e12";
+    let icoTint = "rgba(12, 14, 18, 0.08)";
+    const rgb = hexToRgb(text);
+    if (rgb) icoTint = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.12)`;
+    return `--hero-btn-bg:${escapeHtml(bg)};--hero-btn-text:${escapeHtml(text)};--hero-btn-ico:${icoTint};`;
+  }
+
+  function hexToRgb(hex) {
+    const clean = String(hex || "").replace("#", "").trim();
+    const full = clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean;
+    if (!/^[0-9a-fA-F]{6}$/.test(full)) return null;
+    return {
+      r: parseInt(full.slice(0, 2), 16),
+      g: parseInt(full.slice(2, 4), 16),
+      b: parseInt(full.slice(4, 6), 16)
+    };
+  }
+
   function renderMatch(match, index) {
     const normalized = normalizeMatch(match);
     const home = normalized.homeTeam;
@@ -146,7 +170,7 @@
             </div>
           </div>
           <div class="action-buttons">
-            <a href="${watchUrl}" class="watch-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span><span>Watch Now</span></a>
+            <a href="${watchUrl}" target="_blank" rel="noopener" class="watch-btn" style="${heroButtonVars()}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span><span>Watch Now</span></a>
           </div>
         </div>
         </div>
@@ -422,14 +446,15 @@
     posterWrapper.addEventListener('pointerup', function (event) { endGesture(event, false); });
     posterWrapper.addEventListener('pointercancel', function (event) { endGesture(event, true); });
     posterWrapper.addEventListener('click', function (event) {
-      /* The whole hero poster opens the event — not only the Watch Now
-         button. Swipes and drags are excluded via suppressClickUntil. */
+      /* The whole hero poster opens the event in a NEW TAB — not only
+         the Watch Now button. Swipes and drags are excluded via
+         suppressClickUntil. */
       if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); return; }
       if (event.target.closest('a')) return;
       const slide = event.target.closest('.poster-section');
       if (!slide) return;
       const url = slide.getAttribute('data-watch');
-      if (url && url !== '#') window.location.href = url;
+      if (url && url !== '#') window.open(url, '_blank', 'noopener');
     }, false);
   }
 
