@@ -1,11 +1,29 @@
 var CNPTV_CONF = {
   siteName: "CnpTV Live",
 
-  build: "30",
+  build: "31",
   heroSlideDuration: 4000,   /* hero auto-slides every 4 seconds */
   maxHeroMatches: 8,
   heroFeedUrl: "",
   eventRefreshMs: 300000,
+
+  /* ---- Hero Watch Now button (config-controlled) ---------------------
+     Change bg / text here and every hero poster button follows.
+     Values must be valid CSS colors (hex, rgb(), named...). */
+  heroButton: {
+    bg: "#ffffff",
+    text: "#0c0e12"
+  },
+
+  /* ---- Match card neon accents ---------------------------------------
+     Each match card on the home page gets its own colour field from
+     this palette, in order (cyan, orange, green, purple, pink, blue,
+     gold, teal, red, lime). Reorder / recolour freely — the border,
+     poster glow, type line and hover light all follow the card colour. */
+  cardAccents: [
+    "#38dcff", "#ff943c", "#34d399", "#a78bfa", "#f472b6",
+    "#60a5fa", "#fbbf24", "#2dd4bf", "#f87171", "#a3e635"
+  ],
 
   apis: {
     football:            "https://sonujson-v5.pages.dev/Data/events/football.json",
@@ -48,9 +66,10 @@ var CNPTV_CONF = {
   },
 
   /* ---- Button theme --------------------------------------------------
-     Every Watch Now / Coming Soon button on the site is unified: white
-     background, black text, no shadow. The eventColors palette below is
-     kept for backward compatibility only — scripts no longer apply it. */
+     Watch Now = white background, black text. Coming Soon = the exact
+     opposite (black button, white text). The eventColors palette below
+     is kept for backward compatibility only — scripts no longer apply
+     it to match-card buttons. */
   eventColors: {
     red:    { bg: "#e03131", text: "#ffffff" },
     blue:   { bg: "#1971c2", text: "#ffffff" },
