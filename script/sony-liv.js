@@ -32,11 +32,10 @@
 
   function statusInfo(raw) {
     var label = String(raw == null ? "UPCOMING" : raw).trim();
-    if (isLive(label)) return { label: "LIVE", className: "live" };
+    if (isLive(label)) return { label: "Live", className: "live" };
     var upper = label.toUpperCase();
-    if (upper === "ENDED" || upper === "FINISHED" || upper === "COMPLETED") return { label: "ENDED", className: "ended" };
-    if (!label) return { label: "COMING SOON", className: "upcoming" };
-    return { label: upper, className: "upcoming" };
+    if (upper === "ENDED" || upper === "FINISHED" || upper === "COMPLETED") return { label: "Ended", className: "ended" };
+    return { label: "Coming Soon", className: "upcoming" };
   }
 
   function rank(match) {
@@ -163,7 +162,7 @@
           "<span class=\"md-watch-btn-icon\">&#9654;</span>" + escapeHtml(watchLabel) + "</span>";
       }
 
-      html += (canClick ? "<a class=\"md-card md-" + status.className + "\" href=\"" + safeHref + "\"" : "<article class=\"md-card md-" + status.className + "\"") +
+      html += (canClick ? "<a class=\"md-card md-" + status.className + "\" href=\"" + safeHref + "\" target=\"_blank\" rel=\"noopener\"" : "<article class=\"md-card md-" + status.className + "\"") +
         " aria-label=\"" + safeTitle + "\">" +
         "<div class=\"md-thumb\">" +
         "<img src=\"" + safePoster + "\" alt=\"" + safeTitle + "\" " +
