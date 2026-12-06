@@ -9,7 +9,6 @@
     "live-events.js",
     "willow-live.js",
     "fancode.js",
-    "world-sports.js",
     "sony-liv.js",
     "platform-status.js",
     "scroll-anim.js",
@@ -19,7 +18,7 @@
   var STARTED = false;
 
   var FALLBACK = {
-    siteName: "MatchCentral",
+    siteName: "CnpTV Live",
     heroSlideDuration: 10000,
     maxHeroMatches: 8,
     heroFeedUrl: "",
@@ -33,8 +32,8 @@
       fanCode:             "https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json",
       fancodeSnapshot:     "",
       fanCodeSnapshot:     "",
-      worldSports:         "https://matchdekho.in/api/world-sports.json",
-      worldSportsSnapshot: "",
+      otherSports:         "https://sonujson-v6.pages.dev/Data/events/allinone.json",
+      otherSportsSnapshot: "",
       sonyLiv:             "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json",
       sony:                "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json"
     },
@@ -43,9 +42,10 @@
       cricket:     { link: "/watch/cricket/",    idMode: "param", idKey: "id", viewAllLink: "/watch/cricket/"   },
       willow:      { link: "/watch/willow/",     idMode: "param", idKey: "id", viewAllLink: "/watch/willow/"    },
       fancode:     { link: "/watch/fancode/pz/", idMode: "param", idKey: "id", viewAllLink: "/watch/fancode/"   },
-      worldSports: { link: "/watch/wwsports/",   idMode: "param", idKey: "id", viewAllLink: "/watch/wwsports/"  },
+      otherSports: { link: "/watch/others/",     idMode: "param", idKey: "id", viewAllLink: "/watch/others/"    },
       sonyLiv:     { link: "/watch/sliv/",       idMode: "param", idKey: "id", viewAllLink: "/watch/sliv/"      }
     },
+    otherSportsExclude: ["cricket", "football"],
     cardLimit: 10,
     upcomingClickable: true,
     siteBase: "",
