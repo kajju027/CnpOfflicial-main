@@ -35,7 +35,7 @@
     if (isLive(label)) return { label: "LIVE", className: "live" };
     var upper = label.toUpperCase();
     if (upper === "ENDED" || upper === "FINISHED" || upper === "COMPLETED") return { label: "ENDED", className: "ended" };
-    if (!label) return { label: "UPCOMING", className: "upcoming" };
+    if (!label) return { label: "COMING SOON", className: "upcoming" };
     return { label: upper, className: "upcoming" };
   }
 
@@ -80,7 +80,7 @@
     }
     var text;
     if (live) text = live + (live === 1 ? " Event Live" : " Events Live");
-    else if (upcoming) text = upcoming + (upcoming === 1 ? " Upcoming Event" : " Upcoming Events");
+    else if (upcoming) text = upcoming + (upcoming === 1 ? " Event Coming Soon" : " Events Coming Soon");
     else text = "No Events Live";
     el.textContent = text;
   }
@@ -169,7 +169,7 @@
         "<img src=\"" + safePoster + "\" alt=\"" + safeTitle + "\" " +
         (index < 4 ? "loading=\"eager\"" : "loading=\"lazy\"") + " decoding=\"async\" " +
         "onerror=\"this.onerror=null;this.src='" + FALLBACK + "'\">" +
-        "<span class=\"md-status md-" + status.className + "\">" + escapeHtml(status.label) + "</span>" +
+        (status.className === "live" ? "<span class=\"md-status md-live\">" + escapeHtml(status.label) + "</span>" : "") +
         "</div>" +
         "<div class=\"md-info\">" +
         "<div class=\"md-tournament\">" + escapeHtml(tournament) + "</div>" +
