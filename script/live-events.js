@@ -126,10 +126,12 @@
       slug: String(item && item.slug || ''),
       title: String(item && item.title || event.name || ''),
       cat: String(item && item.cat || event.category || ''),
+      colors: item && (item.colors || item.color || item.colour) || '',
       status: normaliseStatus(item),
       event: {
         name: String(event.name || item && item.title || ''),
         category: String(event.category || item && item.cat || ''),
+        type: String(event.type || event.league || event.tournament || ''),
         teamA: String(event.teamA || ''),
         teamB: String(event.teamB || ''),
         teamAFlag: safeImageUrl(event.teamAFlag || event.teamALogo || event.teamAImage || ''),
@@ -249,9 +251,13 @@
 
     var event = item && item.event || {};
     var status = normaliseStatus(item);
-    var eventName = event.name || item.title || sectionInfo.label + ' Event';
-    var category = event.category || sectionInfo.label;
-    var league = item.title || eventName;
+    /* One category text per card: the real event title is the headline;
+       the league/type line is shown only when it adds information. The
+       bare sport name ("Cricket"/"Football") is never repeated here —
+       the section heading already carries it. */
+    var eventName = item.title || event.name || sectionInfo.label + ' Event';
+    var league = event.type || '';
+    if (!league || league === eventName) league = '';
     var teamA = event.teamA || 'Team A';
     var teamB = event.teamB || 'Team B';
     var imageA = safeImageUrl(event.teamAFlag || event.teamALogo || event.teamAImage || '');
@@ -261,9 +267,13 @@
     var canClick = !isUpcoming || upcomingClickable;
     var url = eventUrl(sectionInfo, item);
 
+    /* Per-event button color (config eventColors / item.colors). */
+    var colorPair = (window.CnpTVColors && window.CnpTVColors.resolve(item)) || null;
+    var colorStyle = colorPair ? ' style="--wc-bg:' + escapeHtml(colorPair.bg) + ';--wc-text:' + escapeHtml(colorPair.text) + ';"' : '';
+
     var buttonLabel = isUpcoming ? comingSoonLabel : watchLabel;
     var buttonClass = 'event-watch-label' + (isUpcoming ? ' upcoming' : status === 'ended' ? ' ended' : '');
-    var watchButton = '<span class="' + buttonClass + '">' +
+    var watchButton = '<span class="' + buttonClass + '"' + (isUpcoming ? '' : colorStyle) + '>' +
       (!isUpcoming ? '<span aria-hidden="true">&#9654;</span>' : '') +
       escapeHtml(buttonLabel) + '</span>';
 
@@ -273,8 +283,8 @@
 
     /* The repeated sport name chip on Cricket/Football cards has been
        removed; on Other Sports the chip carries the real sport name. */
-    var sportChip = sectionInfo.sportChip && category
-      ? '<span class="event-sport-chip">' + escapeHtml(category) + '</span>'
+    var sportChip = sectionInfo.sportChip && event.category
+      ? '<span class="event-sport-chip">' + escapeHtml(event.category) + '</span>'
       : '';
 
     var cardClass = 'event-match-card event-status-' + status + (!canClick ? ' event-no-hover' : '');
@@ -287,8 +297,8 @@
       '<div class="event-match-visual"><div class="event-match-topline">' + sportChip + statusChip + '</div>' +
       '<h3 class="event-match-name" title="' + escapeHtml(eventName) + '">' + escapeHtml(eventName) + '</h3>' +
       '<div class="event-teams-row">' + teamMarkup(teamA, imageA) + '<span class="event-versus" aria-hidden="true">VS</span>' + teamMarkup(teamB, imageB) + '</div></div>' +
-      '<div class="event-match-info"><p class="event-league" title="' + escapeHtml(league) + '">' + escapeHtml(league) + '</p>' +
-      '<div class="event-match-footer">' + timingMarkup(item, status, category) + watchButton + '</div></div>' +
+      '<div class="event-match-info">' + (league ? '<p class="event-league" title="' + escapeHtml(league) + '">' + escapeHtml(league) + '</p>' : '') +
+      '<div class="event-match-footer">' + timingMarkup(item, status, event.category) + watchButton + '</div></div>' +
       cardClose;
   }
 
@@ -421,6 +431,10 @@
       var seq = ++loadSeq;
       var token = { isCurrent: function () { return seq === loadSeq; } };
       fetchJsonWithTimeout(sectionInfo.api, token).then(function (payload) {
+        /* Report the feed's own update time to the footer clock. */
+        if (payload && typeof payload === 'object' && window.CnpTVDataTime) {
+          window.CnpTVDataTime.report(sectionInfo.key, payload.last_updated || payload.updatedAt);
+        }
         var events = prepareEvents(payload);
         if (sectionInfo.exclude) events = applyCategoryFilter(events, sectionInfo.exclude);
         events.sort(function (left, right) { return statusRank(left) - statusRank(right) || startTimestamp(left) - startTimestamp(right); });
