@@ -2,7 +2,7 @@
   padding: clamp(1.5rem, 3.5vw, 3.5rem) 0 clamp(1rem, 2.5vw, 2.5rem);
   background:
     radial-gradient(640px 180px at 8% 0%, rgba(56, 148, 255, 0.08), transparent 70%),
-    linear-gradient(180deg, #05070c 0%, #070c12 100%);
+    linear-gradient(180deg, #101216 0%, #12161c 100%);
 }
 
 .sony-liv-carousel-wrapper {
