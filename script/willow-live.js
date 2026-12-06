@@ -14,12 +14,13 @@
     styleEl.id = 'willow-default-btn-style';
     styleEl.textContent =
       '.md-watch-btn.md-watch-btn-default{' +
-        'background:var(--wc-bg,linear-gradient(135deg,rgba(255,148,60,.24),rgba(245,112,10,.14)));' +
-        'border-color:rgba(255,148,60,.55);color:#ffb26b;' +
-        'box-shadow:0 0 0 1px rgba(255,148,60,.2),0 4px 14px rgba(255,148,60,.2);' +
+        'background:#ffffff;' +
+        'border-color:transparent;color:#0c0e12;' +
+        'box-shadow:none;' +
       '}' +
+      '.md-watch-btn.md-watch-btn-default:hover{background:#e9edf1;}' +
       '.md-watch-btn.md-watch-btn-default .md-watch-btn-icon,' +
-      '.md-watch-btn.md-watch-btn-default .md-watch-language{color:#ffb26b;}';
+      '.md-watch-btn.md-watch-btn-default .md-watch-language{color:#0c0e12;}';
     document.head.appendChild(styleEl);
   }
 
@@ -136,7 +137,7 @@
     if (s === 'LIVE' || s === 'LIVE NOW' || s === 'IN PLAY')         return { label: 'LIVE',     className: 'live'     };
     if (['ENDED', 'FINISHED', 'COMPLETED', 'RESULT'].indexOf(s) > -1)   return { label: 'ENDED',    className: 'ended'    };
     if (['CANCELLED', 'CANCELED', 'POSTPONED', 'ABANDONED'].indexOf(s) > -1) return { label: s, className: 'ended' };
-    return { label: 'UPCOMING', className: 'upcoming' };
+    return { label: 'COMING SOON', className: 'upcoming' };
   }
 
   function updateSectionStatus(allMatches) {
@@ -150,7 +151,7 @@
     }
     var text;
     if (live) text = live + (live === 1 ? ' Event Live' : ' Events Live');
-    else if (upcoming) text = upcoming + (upcoming === 1 ? ' Upcoming Event' : ' Upcoming Events');
+    else if (upcoming) text = upcoming + (upcoming === 1 ? ' Event Coming Soon' : ' Events Coming Soon');
     else text = 'No Events Live';
     el.textContent = text;
   }
@@ -247,7 +248,7 @@
           '<img src="' + imgSrc + '" alt="' + imgAlt + '" ' +
                (i < EAGER_CARDS ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async" ' +
                'onerror="this.onerror=null;this.src=\'' + FALLBACK.replace(/'/g, '\\x27') + '\'">' +
-          '<span class="md-status md-' + status.className + '">' + escapeHtml(status.label) + '</span>' +
+          (status.className === 'live' ? '<span class="md-status md-live">' + escapeHtml(status.label) + '</span>' : '') +
         '</div>' +
         '<div class="md-info">' +
           (tournament ? '<div class="md-tournament">' + tournament + '</div>' : '') +
