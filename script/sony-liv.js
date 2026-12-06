@@ -26,6 +26,13 @@
       .replace(/\s+/g, " ").trim();
   }
 
+  /* Display text must never be all caps — "ENGLISH" shows as "English". */
+  function titleCase(value) {
+    return String(value == null ? "" : value)
+      .toLowerCase()
+      .replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+
   function isLive(status) {
     return String(status == null ? "" : status).trim().toUpperCase() === "LIVE";
   }
@@ -143,11 +150,14 @@
       var title = matchName || eventName || "Sony Liv";
       var tournament = matchName ? eventName : (match.category || "Sony Liv");
       var channel = String(match.digital_broadcast || "").trim();
-      var language = String(match.language || "").trim();
+      var language = titleCase(String(match.language || "").trim());
       var meta = [channel, language].filter(Boolean).join("  ·  ");
       var poster = match.poster || match.thumbnail || FALLBACK;
       var safeTitle = escapeHtml(title);
       var safePoster = escapeHtml(poster);
+      var accentStyle = window.CnpTVAccents && typeof window.CnpTVAccents.vars === "function"
+        ? " style=\"" + escapeHtml(window.CnpTVAccents.vars(index)) + "\""
+        : "";
 
       var isUpcoming = status.className === "upcoming";
       var href = id ? playerUrl(id) : "";
@@ -162,20 +172,29 @@
           "<span class=\"md-watch-btn-icon\">&#9654;</span>" + escapeHtml(watchLabel) + "</span>";
       }
 
+      /* Status pill on the poster, bottom-left — Live gets the red
+         pulsing dot, Coming Soon is a plain white pill. */
+      var pill = status.className === "live"
+        ? "<span class=\"md-status md-live\">" + escapeHtml(status.label) + "</span>"
+        : status.className === "upcoming"
+          ? "<span class=\"md-status md-upcoming\">" + escapeHtml(comingSoonLabel) + "</span>"
+          : "";
+
       html += (canClick ? "<a class=\"md-card md-" + status.className + "\" href=\"" + safeHref + "\" target=\"_blank\" rel=\"noopener\"" : "<article class=\"md-card md-" + status.className + "\"") +
+        accentStyle +
         " aria-label=\"" + safeTitle + "\">" +
         "<div class=\"md-thumb\">" +
         "<img src=\"" + safePoster + "\" alt=\"" + safeTitle + "\" " +
         (index < 4 ? "loading=\"eager\"" : "loading=\"lazy\"") + " decoding=\"async\" " +
         "onerror=\"this.onerror=null;this.src='" + FALLBACK + "'\">" +
-        (status.className === "live" ? "<span class=\"md-status md-live\">" + escapeHtml(status.label) + "</span>" : "") +
+        pill +
         "</div>" +
         "<div class=\"md-info\">" +
         "<div class=\"md-tournament\">" + escapeHtml(tournament) + "</div>" +
         "<div class=\"md-event-title\">" + safeTitle + "</div>" +
         "<div class=\"md-footer\">" +
         (meta ? "<span class=\"md-time\">" + escapeHtml(meta) + "</span>" : "<span class=\"md-time\"></span>") +
-        (watch ? "<div class=\"md-actions\">" + watch + "</div>" : "") +
+        (watch ? "<span class=\"md-actions\">" + watch + "</span>" : "") +
         "</div></div>" + (canClick ? "</a>" : "</article>");
     }
 
