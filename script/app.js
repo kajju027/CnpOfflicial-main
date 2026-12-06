@@ -4,15 +4,13 @@
   const slidesRoot = document.getElementById("heroSlides");
   const progressRoot = document.getElementById("sliderProgress");
   const posterWrapper = document.getElementById("posterWrapper");
-  const arrowLeft = document.getElementById("arrowLeft");
-  const arrowRight = document.getElementById("arrowRight");
   const hamburger = document.getElementById("hamburger");
   const drawer = document.getElementById("drawer");
   const scrim = document.getElementById("scrim");
   const dcloseBtn = document.getElementById("dclose");
   const drNav = document.getElementById("drNav");
   const drSearch = document.getElementById("drSearch");
-  const slideDuration = 5000;
+  const slideDuration = 4000; /* auto-slide every 4 seconds (manual swipe still works) */
   let currentIndex = 0;
   let autoplayTimer = null;
   let physicalIndex = 0;
@@ -92,6 +90,7 @@
       poster: item.poster || item.backgroundImage || item.thumbnail || item.cover_image || item.src || item.tvgLogo || "",
       posterPosition: item.posterPosition || "",
       posterPositionMobile: item.posterPositionMobile || "",
+      colors: item.colors || item.color || item.colour || "",
       status: rawStatus === "live" || rawStatus === "in play" || rawStatus === "inplay" ? "live" : "upcoming",
       date: item.date || item.startTime || item.start_time || "",
       venue: item.venue || "",
@@ -116,12 +115,17 @@
       : "";
 
     const isLive = normalized.status === "live";
+    /* FanCode-style badge: white pill, dark text, red dot only when live. */
     const statusChip = isLive
-      ? '<span class="hero-status live"><span class="hero-status-dot" aria-hidden="true"></span>Live Now</span>'
-      : '<span class="hero-status upcoming"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + escapeHtml(normalized.date || "Upcoming") + '</span>';
-    const venueChip = normalized.venue
-      ? '<span class="hero-venue">' + escapeHtml(normalized.venue) + '</span>'
-      : '';
+      ? '<span class="hero-status live"><span class="hero-status-dot" aria-hidden="true"></span>Live</span>'
+      : '<span class="hero-status upcoming">Upcoming</span>';
+
+    /* Per-event button color (config eventColors / item.colors);
+       label text on the button auto-contrasts via the resolver. */
+    const colorPair = (window.CnpTVColors && window.CnpTVColors.resolve(normalized)) || null;
+    const colorStyle = colorPair
+      ? ` style="--wc-bg:${escapeHtml(colorPair.bg)};--wc-text:${escapeHtml(colorPair.text)};"`
+      : "";
 
     return `
       <section class="poster-section${index === 0 ? " active" : ""}" data-slide="${index}" aria-label="${title}: ${homeName} vs ${awayName}">
@@ -136,7 +140,7 @@
         </div>
         <div class="match-details">
           <div class="match-title">${title}</div>
-          <div class="hero-status-row">${statusChip}${venueChip}</div>
+          <div class="hero-status-row">${statusChip}</div>
           <div class="teams-row">
             <div class="team">
               <span class="team-name">${homeName}</span>
@@ -147,7 +151,7 @@
             </div>
           </div>
           <div class="action-buttons">
-            <a href="${watchUrl}" class="watch-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span><span>Watch Now</span></a>
+            <a href="${watchUrl}" class="watch-btn"${colorStyle}><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span><span>Watch Now</span></a>
           </div>
         </div>
         </div>
@@ -193,15 +197,7 @@
       });
     });
 
-    if (matches.length < 2) {
-      if (arrowLeft) arrowLeft.hidden = true;
-      if (arrowRight) arrowRight.hidden = true;
-      progressRoot.hidden = true;
-    } else {
-      if (arrowLeft) arrowLeft.hidden = false;
-      if (arrowRight) arrowRight.hidden = false;
-      progressRoot.hidden = false;
-    }
+    progressRoot.hidden = matches.length < 2;
 
     slidesRoot.querySelectorAll('.poster-section').forEach(function (slide, index) {
       slide.inert = index !== 0;
@@ -364,16 +360,6 @@
 
   renderHero();
   loadRemoteHeroFeed();
-
-  if (arrowRight) arrowRight.addEventListener("click", function (event) {
-    event.stopPropagation();
-    goToSlide(currentIndex + 1);
-  });
-
-  if (arrowLeft) arrowLeft.addEventListener("click", function (event) {
-    event.stopPropagation();
-    goToSlide(currentIndex - 1);
-  });
 
   
   document.addEventListener("keydown", function (event) {
