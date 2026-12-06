@@ -264,14 +264,15 @@
     track.innerHTML = html;
   }
 
-  var STAMP = String(Date.now());
   var SNAPSHOT_URL = apis.willowSnapshot || '';
 
+  /* Freshness parameter is per request: every refresh cycle asks the
+     CDN for a brand-new copy instead of reusing the page-load stamp. */
   function stamp(url) {
-    return url + (url.indexOf('?') > -1 ? '&' : '?') + 't=' + STAMP;
+    return url + (url.indexOf('?') > -1 ? '&' : '?') + '_ts=' + Date.now();
   }
 
-  function getJSON(url) {
+  function getJSON(url, token) {
     return new Promise(function (resolve, reject) {
       var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
       var options = { cache: 'no-store' };
@@ -293,9 +294,16 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then(function (payload) { finish(null, payload); }, function (error) { finish(error); });
+        .then(function (payload) {
+          /* Race guard: a slow, older response must never replace a
+             newer one that already rendered. */
+          if (token && !token.isCurrent()) throw new Error('Superseded request');
+          finish(null, payload);
+        }, function (error) { finish(error); });
     });
   }
+
+  var fetchSeq = 0;
 
   function fetchMatches() {
     if (!API_URL) {
@@ -303,19 +311,25 @@
       track.innerHTML = '<div class="md-error"><strong>Willow feed is not configured</strong>Check script/config.js</div>';
       return;
     }
+    var seq = ++fetchSeq;
+    var token = { isCurrent: function () { return seq === fetchSeq; } };
     if (!track.querySelector('.md-card')) renderSkeletons(6);
-    getJSON(API_URL)
+    getJSON(API_URL, token)
       .catch(function () {
         if (!SNAPSHOT_URL) throw new Error('no snapshot');
-        return getJSON(SNAPSHOT_URL);
+        return getJSON(SNAPSHOT_URL, token);
       })
       .then(function (data) {
+        if (seq !== fetchSeq) return;
         var matches = extractMatches(data).slice(0, 20);
         renderMatches(matches);
       })
       .catch(function (err) {
+        if (seq !== fetchSeq) return;
         console.error('[Willow] fetch error:', err);
-        track.innerHTML = '<div class="md-error"><strong>Could not load matches</strong>Please refresh in a moment.</div>';
+        if (!track.querySelector('.md-card')) {
+          track.innerHTML = '<div class="md-error"><strong>Could not load matches</strong>Please refresh in a moment.</div>';
+        }
       });
   }
 
