@@ -1,315 +1,620 @@
 <!doctype html>
-<!-- MatchCentral | Final Cricket page. API: cricket.json. Player theme: green/red/black. -->
+<!-- MatchCentral | Live Cricket Streaming page. API: https://sonujson-v7.pages.dev/Data/events/cricket.json. Theme: ILT20 charcoal — dark surfaces, warm orange + cyan neon accents. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05070c"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
-<title>Live Cricket Streaming &amp; Schedule | MatchCentral</title>
-<meta name="description" content="Watch live cricket streams and upcoming fixtures on MatchCentral with multiple HD sources. All times are shown in IST.">
-<meta name="robots" content="index, follow, max-image-preview:large" id="robots">
+
+<title>Live Cricket Streaming — Watch Cricket Matches Live Free in HD | MatchCentral</title>
+<meta name="description" content="Watch live cricket streaming free in HD on MatchCentral — IPL, T20, ODI and international matches with multiple HD stream channels, full schedule and live updates. Every match, one home.">
+<meta name="keywords" content="live cricket streaming, watch cricket live free, cricket live, live cricket match today, cricket live stream free, IPL live, T20 live streaming, ODI live, international cricket live, cricket HD stream, today match live, MatchCentral, MatchCentral live, sports live streaming, live sports free">
+<meta name="author" content="MatchCentral">
+<meta name="publisher" content="MatchCentral — Cricket News Point">
+<meta name="news_keywords" content="live cricket, cricket streaming, IPL, T20, ODI, MatchCentral">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" id="robots">
+<meta name="googlebot" content="index, follow, max-image-preview:large">
+<meta name="bingbot" content="index, follow">
 <link rel="canonical" href="https://matchcentral.in/watch/cricket/">
-<link rel="preload" as="image" href="https://matchcentral.in/assets/logo.png?v=3">
+<link rel="alternate" hreflang="en" href="https://matchcentral.in/watch/cricket/">
+<link rel="alternate" hreflang="en-IN" href="https://matchcentral.in/watch/cricket/">
+<link rel="alternate" hreflang="x-default" href="https://matchcentral.in/watch/cricket/">
+<meta name="theme-color" content="#101216">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-title" content="MatchCentral">
+<meta name="application-name" content="MatchCentral">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matchcentral.in/watch/cricket/">
+<meta property="og:title" content="Live Cricket Streaming — Watch Cricket Matches Live Free in HD | MatchCentral">
+<meta property="og:description" content="Watch live cricket streaming free in HD on MatchCentral — IPL, T20, ODI and international matches with multiple HD stream channels, full schedule and live updates. Every match, one home.">
+<meta property="og:image" content="https://matchcentral.in/assets/og-image.jpg">
+<meta property="og:image:alt" content="Live cricket streaming on MatchCentral">
+<meta property="og:site_name" content="MatchCentral">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://matchcentral.in/watch/cricket/">
+<meta name="twitter:title" content="Live Cricket Streaming — Watch Cricket Matches Live Free in HD | MatchCentral">
+<meta name="twitter:description" content="Watch live cricket streaming free in HD on MatchCentral — IPL, T20, ODI and international matches with multiple HD stream channels, full schedule and live updates. Every match, one home.">
+<meta name="twitter:image" content="https://matchcentral.in/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Live cricket streaming on MatchCentral">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://matchcentral.in/#organization","name":"MatchCentral","alternateName":"Cricket News Point","url":"https://matchcentral.in/","logo":{"@type":"ImageObject","url":"https://matchcentral.in/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://t.me/CnpCare_Bot","https://whatsapp.com/channel/0029VaeylYYBPzjVNomWuZ0T"]},{"@type":"WebSite","@id":"https://matchcentral.in/#website","name":"MatchCentral","alternateName":"Cricket News Point","url":"https://matchcentral.in/","publisher":{"@id":"https://matchcentral.in/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://matchcentral.in/watch/cricket/#webpage","url":"https://matchcentral.in/watch/cricket/","name":"Live Cricket Streaming \u2014 Watch Cricket Matches Live Free in HD | MatchCentral","description":"Watch live cricket streaming free in HD on MatchCentral \u2014 IPL, T20, ODI and international matches with multiple HD stream channels, full schedule and live updates. Every match, one home.","isPartOf":{"@id":"https://matchcentral.in/#website"},"breadcrumb":{"@id":"https://matchcentral.in/watch/cricket/#breadcrumb"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://matchcentral.in/watch/cricket/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://matchcentral.in/"},{"@type":"ListItem","position":2,"name":"Cricket Live Streaming","item":"https://matchcentral.in/watch/cricket/"}]}]}</script>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="sonujson-v7.pages.dev" crossorigin>
 <link rel="preconnect" href="https://aarems.org/">
+<link rel="preload" as="image" href="/assets/logo.png?v=3">
 <link rel="preload" as="script" href="https://capitalhospitals.org/1/90047726b3380c7d92acb8b8d78d864e" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Acme&amp;family=Amaranth:wght@400;700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.3.5/dist/controls.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BSW772KQX6"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-BSW772KQX6');
-  </script>
-<style>
-:root{color-scheme:dark;--bg:#05070c;--s:#0f141c;--line:rgba(255,255,255,.08);--m:#8fa3b0;--aq:#57ffc4;--g:#00e87b;--y:#ffd257;--live:#ff2d55;--pad:clamp(14px,5vw,48px);--gold:#d4af37;}
-*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;background:radial-gradient(920px 420px at 8% -8%,rgba(0,232,123,.05),transparent 62%),radial-gradient(760px 460px at 100% 0,rgba(56,148,255,.05),transparent 58%),var(--bg);color:#fff;font:400 14px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top)}
-a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BSW772KQX6', {anonymize_ip:true});
+</script>
 
-/* Header & Navigation */
-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(10px,2vw,20px);min-height:60px;padding:10px var(--pad);background:rgba(5,8,13,.82);border-bottom:1px solid rgba(255,255,255,.05);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-header .logo{display:inline-flex;align-items:center;min-width:0}
-header .logo-img{height:clamp(18px,1.8vw,24px);width:auto;display:block}
+<style>
+/* MatchCentral — Cricket live page.
+   Same charcoal theme as the ILT20 event page: dark surfaces, warm orange
+   primary accent, cyan for selection/hover, red for the live dot.
+   Match cards and channel tiles glow in their own neon colour, the way
+   the footer "Join Telegram" button does. */
+
+:root{color-scheme:dark;--bg:#101216;--bg-deep:#0a0b0d;--bg-card:#0b0c0f;--surface:#171b21;--accent:#ff943c;--accent-strong:#ff7a1a;--accent-soft:#ffb26b;--cyan:#38dcff;--cyan-soft:#8becff;--live:#ff2d55;--gold:#ffd257;--text:#f2f5f8;--text-2:#9aa4af;--text-3:rgba(255,255,255,.34);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.05);--radius:16px;--ease:cubic-bezier(.22,1,.36,1);--hh:64px;--pad:clamp(14px,3vw,24px);--font:'Inter',system-ui,sans-serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(880px 420px at 6% -6%,rgba(255,148,60,.06) 0%,transparent 62%),radial-gradient(760px 430px at 100% 4%,rgba(56,220,255,.05) 0%,transparent 58%),var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;overflow-x:hidden;min-height:100dvh}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+::selection{background:rgba(56,220,255,.28)}
+.material-icons-round{font-size:18px;line-height:1;vertical-align:middle}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---- Scroll progress ------------------------------------------------- */
+.cn-scroll-progress{position:fixed;top:0;left:0;z-index:120;width:0;height:3px;background:linear-gradient(90deg,#ff943c,#38dcff);box-shadow:0 0 12px rgba(255,148,60,.45);transition:width .08s linear;pointer-events:none}
+
+/* ---- Header ----------------------------------------------------------- */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--hh);display:flex;align-items:center;gap:10px;padding:0 var(--pad);background:rgba(16,18,22,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.site-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 4%,rgba(255,148,60,.5) 34%,rgba(56,220,255,.45) 66%,transparent 96%);pointer-events:none}
 .hamburger{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;width:36px;height:36px;padding:0;border:0;background:none;color:#fff;cursor:pointer;flex:0 0 auto}
-.hamburger i{display:block;height:3px;width:26px;border-radius:3px;background:currentColor;transform-origin:left center;transition:width .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.hamburger i{display:block;height:3px;width:26px;border-radius:3px;background:currentColor;transform-origin:left center;transition:width .3s var(--ease),transform .3s var(--ease),opacity .2s ease}
 .hamburger i:nth-child(2){width:16px}
 .hamburger:hover i:nth-child(2),.hamburger:focus-visible i:nth-child(2){width:26px}
 .hamburger.active i:nth-child(1){transform:translateY(9px) rotate(45deg)}
 .hamburger.active i:nth-child(2){opacity:0;transform:scaleX(.2)}
 .hamburger.active i:nth-child(3){transform:translateY(-9px) rotate(-45deg);width:26px}
-.hamburger:focus-visible{outline:2px solid var(--g);outline-offset:4px;border-radius:6px}
+.hamburger:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:6px}
+.header-home{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:999px;color:var(--text-2);font-size:.78rem;font-weight:700;transition:color .2s var(--ease),background .2s var(--ease);flex-shrink:0}
+.header-home:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.header-home:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.header-home .material-icons-round{font-size:16px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.06)}
+/* Headline slot: sport name on the list, "Team A VS Team B" in the player.
+   Text only — no league or team logos in the header. */
+.head-title{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px}
+.ht-name,.ht-team{font-size:clamp(.8rem,2.1vw,1rem);font-weight:800;letter-spacing:.01em;line-height:1.2;background:linear-gradient(180deg,#ffffff 28%,#c2cdd8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht-name{max-width:clamp(120px,40vw,340px)}
+.ht-team{max-width:clamp(64px,20vw,190px)}
+.vs-word{font-size:.58rem;font-weight:900;color:#f2f6f9;letter-spacing:.09em;line-height:1;flex-shrink:0;padding:4px 8px;border-radius:7px;background:linear-gradient(120deg,rgba(255,148,60,.22),rgba(56,220,255,.22));border:1px solid rgba(255,255,255,.16)}
+.header-brand{display:inline-flex;align-items:center;flex-shrink:0}
+.header-brand img{height:clamp(19px,2.3vw,25px);width:auto;display:block;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
 
-/* Home Button */
-.profile-btn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;border:1px solid rgba(212,175,55,.58);background:linear-gradient(145deg,rgba(212,175,55,.15),rgba(212,175,55,.05));color:#f4ce57;transition:transform .2s,background .2s,box-shadow .2s}
-.profile-btn:hover{transform:translateY(-1px);background:rgba(212,175,55,.2);box-shadow:0 7px 20px rgba(212,175,55,.16)}
-.profile-btn:focus-visible{outline:2px solid #f4ce57;outline-offset:3px}
-
-/* Slide Menu (drawer) — same design as the MatchCentral landing page */
+/* ---- Slide menu (drawer) ---------------------------------------------- */
 html.lock{overflow:hidden}
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.62);opacity:0;visibility:hidden;transition:opacity .38s ease,visibility 0s linear .38s}
 .scrim.open{opacity:1;visibility:visible;transition:opacity .38s ease}
-.drawer{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(86vw,340px);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#13151c,#0b0d12 45%);border-right:1px solid rgba(255,255,255,.07);box-shadow:24px 0 60px -20px rgba(0,0,0,.8);transform:translate3d(-104%,0,0);visibility:hidden;transition:transform .32s cubic-bezier(.4,0,1,1),visibility 0s linear .32s;will-change:transform;touch-action:pan-y;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(86vw,340px);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#15181e,#0b0d11 45%);border-right:1px solid rgba(255,255,255,.07);box-shadow:24px 0 60px -20px rgba(0,0,0,.8);transform:translate3d(-104%,0,0);visibility:hidden;transition:transform .32s cubic-bezier(.4,0,1,1),visibility 0s linear .32s;will-change:transform;touch-action:pan-y;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .drawer.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.32,.72,0,1)}
-.drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;background:radial-gradient(80% 100% at 0 0,rgba(245,85,5,.15),transparent),radial-gradient(60% 70% at 100% 100%,rgba(245,85,5,.07),transparent);pointer-events:none}
-.drawer::after{content:"";position:absolute;top:0;bottom:0;right:0;width:2px;background:linear-gradient(180deg,transparent,rgba(245,85,5,.55) 18%,rgba(245,85,5,.55) 82%,transparent);pointer-events:none}
+.drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;background:radial-gradient(80% 100% at 0 0,rgba(255,148,60,.14),transparent),radial-gradient(60% 70% at 100% 100%,rgba(56,220,255,.07),transparent);pointer-events:none}
+.drawer::after{content:"";position:absolute;top:0;bottom:0;right:0;width:2px;background:linear-gradient(180deg,transparent,rgba(255,148,60,.5) 18%,rgba(56,220,255,.35) 82%,transparent);pointer-events:none}
 .dr-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px 20px}
 .dr-logo{display:inline-flex;align-items:center;max-width:min(230px,60vw)}
 .dr-logo img{display:block;width:100%;height:auto}
-.dclose{position:relative;width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background-color .2s ease,transform .3s cubic-bezier(.22,1,.36,1)}
-.dclose:hover{background:rgba(245,85,5,.16)}
+.dclose{position:relative;width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background-color .2s ease,transform .3s var(--ease)}
+.dclose:hover{background:rgba(255,148,60,.16)}
 .dclose:active{transform:rotate(90deg) scale(.92)}
-.dclose:focus-visible{outline:2px solid #f55505;outline-offset:3px}
-.dclose b{position:absolute;left:50%;top:50%;width:18px;height:2.5px;margin:-1.25px 0 0 -9px;border-radius:3px;background:currentColor;transform:rotate(0) scaleX(.2);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.dclose:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.dclose b{position:absolute;left:50%;top:50%;width:18px;height:2.5px;margin:-1.25px 0 0 -9px;border-radius:3px;background:currentColor;transform:rotate(0) scaleX(.2);transition:transform .5s var(--ease)}
 .drawer.open .dclose b:nth-child(1){transform:rotate(45deg) scaleX(1);transition-delay:.2s}
 .drawer.open .dclose b:nth-child(2){transform:rotate(-45deg) scaleX(1);transition-delay:.26s}
-.dr-search{position:relative;display:flex;align-items:center;gap:10px;margin:6px 16px 10px;padding:0 14px;height:44px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:border-color .25s ease,background-color .25s ease}
-.dr-search:focus-within{border-color:rgba(245,85,5,.6);background:rgba(245,85,5,.06);box-shadow:0 0 0 3px rgba(245,85,5,.12)}
+.dr-search{position:relative;display:flex;align-items:center;gap:10px;margin:6px 16px 10px;padding:0 14px;height:44px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:border-color .25s ease,background-color .25s ease,box-shadow .25s ease}
+.dr-search:focus-within{border-color:rgba(255,148,60,.6);background:rgba(255,148,60,.06);box-shadow:0 0 0 3px rgba(255,148,60,.12)}
 .dr-search svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#8b90a0;stroke-width:1.8;stroke-linecap:round}
 .dr-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font-family:inherit;font-size:16px}
 .dr-search input::placeholder{color:#7d8190}
 .dr-scroll{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 10px 12px;scrollbar-width:none;-ms-overflow-style:none}
 .dr-scroll::-webkit-scrollbar{display:none}
 .dr-item,.dr-foot{opacity:0;translate:-16px 0;transition:opacity .2s ease,translate .2s ease,transform .15s ease,background-color .2s,color .2s}
-.drawer.open .dr-item,.drawer.open .dr-foot{opacity:1;translate:0 0;transition:opacity .45s ease calc(var(--i,0)*40ms + 140ms),translate .55s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*40ms + 140ms),transform .15s ease,background-color .2s,color .2s}
-.dr-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 14px;margin:2px 0;border:0;border-radius:10px;background:none;color:#dfe1e7;font-family:inherit;font-size:15px;font-weight:500;text-decoration:none;text-align:left;cursor:pointer}
+.drawer.open .dr-item,.drawer.open .dr-foot{opacity:1;translate:0 0;transition:opacity .45s ease calc(var(--i,0)*40ms + 140ms),translate .55s var(--ease) calc(var(--i,0)*40ms + 140ms),transform .15s ease,background-color .2s,color .2s}
+.dr-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 14px;margin:2px 0;border:0;border-radius:10px;background:none;color:#dfe1e7;font-family:inherit;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
 .dr-item .i{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.dr-item:hover{background:rgba(245,85,5,.09)}
-.dr-item:hover .i{stroke:#ff7a3d;opacity:1}
+.dr-item:hover{background:rgba(255,148,60,.09)}
+.dr-item:hover .i{stroke:var(--accent-soft);opacity:1}
 .dr-item:active{transform:scale(.98);background:rgba(255,255,255,.07)}
-.dr-item:focus-visible{outline:2px solid #f55505;outline-offset:-2px}
-.dr-item[aria-current="page"]{color:#fff;background:linear-gradient(90deg,rgba(245,85,5,.16),transparent)}
-.dr-item[aria-current="page"]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:#f55505}
-.dr-item[aria-current="page"] .i{stroke:#f55505;opacity:1}
-.dr-new{margin-left:auto;background:#2563ff;color:#fff;font-size:10px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:99px}
-.chev{margin-left:auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.dr-item:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.dr-item[aria-current="page"]{color:#fff;background:linear-gradient(90deg,rgba(255,148,60,.16),transparent)}
+.dr-item[aria-current="page"]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--accent)}
+.dr-item[aria-current="page"] .i{stroke:var(--accent);opacity:1}
+.dr-new{margin-left:auto;background:rgba(255,148,60,.16);border:1px solid rgba(255,148,60,.35);color:var(--accent-soft);font-size:10px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:99px}
+.chev{margin-left:auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .35s var(--ease)}
 .dr-acc[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .dr-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.4,0,.15,1)}
 .dr-sub.open{grid-template-rows:1fr}
 .dr-sub>div{min-height:0;overflow:hidden;margin-left:25px;padding-left:12px;border-left:1px solid rgba(255,255,255,.08)}
-.dr-sub-item{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:8px;color:#b4b8c5;font-size:14px;text-decoration:none;transition:background-color .2s ease,color .2s ease}
-.dr-sub-item::before{content:"";width:5px;height:5px;border-radius:50%;background:#f55505;opacity:.7}
+.dr-sub-item{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:8px;color:#b4b8c5;font-size:14px;transition:background-color .2s ease,color .2s ease}
+.dr-sub-item::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
 .dr-sub-item:hover,.dr-sub-item:active{background:rgba(255,255,255,.05);color:#fff}
+.dr-sub-item[aria-current="page"]{color:#fff;background:rgba(255,148,60,.1)}
 .dr-sep{height:1px;margin:10px 14px;background:rgba(255,255,255,.07)}
-.dr-foot{position:relative;padding:12px 16px 16px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d12}
-.dr-login{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:8px;background:linear-gradient(180deg,#ff7a30,#f55505 58%,#e04e04);color:#fff;font-size:13px;font-weight:600;letter-spacing:.2px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px -8px rgba(245,85,5,.55);transition:background-color .2s ease,transform .15s ease,box-shadow .2s ease}
-.dr-login::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.32) 50%,transparent);opacity:0;transform:translate3d(-160%,0,0) skewX(-20deg)}
-.dr-login:hover::after{opacity:1;animation:mc-shimmer 1.1s ease forwards}
-.dr-login:hover{background:linear-gradient(180deg,#ff8a45,#ff6a22 58%,#f55505);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 24px -8px rgba(245,85,5,.7)}
-.dr-login:active{background:#c24405;transform:scale(.98)}
-.dr-login:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.dr-foot{position:relative;padding:12px 16px 16px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d11}
+.dr-login{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;border-radius:10px;background:rgba(56,220,255,.10);border:1px solid rgba(56,220,255,.30);color:var(--cyan-soft);font-size:13.5px;font-weight:800;letter-spacing:.03em;transition:background-color .2s ease,border-color .2s ease,transform .2s var(--ease)}
+.dr-login:hover{background:rgba(56,220,255,.17);border-color:var(--cyan);transform:translateY(-2px)}
+.dr-login:active{transform:scale(.98)}
+.dr-login:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.dr-login svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
 .dr-legal{display:flex;justify-content:center;gap:16px;margin:12px 0 0;font-size:11px;color:#7d8190}
-.dr-legal a{color:inherit;text-decoration:none}
+.dr-legal a{color:inherit}
 .dr-legal a:hover{color:#fff}
-@keyframes mc-shimmer{to{transform:translate3d(340%,0,0) skewX(-20deg)}}
 
-/* WhatsApp Join Popup — same design as Sayan landing page */
+/* ---- Hero + filters ---------------------------------------------------- */
+.page-main{padding-top:calc(var(--hh) + env(safe-area-inset-top));min-height:100dvh;display:flex;flex-direction:column}
+.inner-wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 var(--pad)}
+#list{padding-bottom:44px}
+.hero{padding:26px 0 6px}
+.hero h1{font-size:clamp(1.65rem,3.2vw,2.35rem);font-weight:900;letter-spacing:-.03em;line-height:1.08;background:linear-gradient(180deg,#ffffff 30%,#c2cdd8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--accent-soft) 10%,var(--accent) 55%,var(--cyan) 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:9px;color:var(--text-2);font-size:.85rem;line-height:1.6;max-width:640px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 2px}
+.pill{min-height:32px;padding:0 14px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;font-size:.7rem;font-weight:700;color:var(--text-2);cursor:pointer;transition:all .2s var(--ease)}
+.pill:hover{color:var(--text);border-color:rgba(255,255,255,.18)}
+.pill:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.pill.on{border-color:rgba(255,148,60,.5);background:rgba(255,148,60,.12);color:var(--accent-soft)}
+.pill b{opacity:.7;margin-left:5px;font-weight:700}
+.upd{margin-left:auto;font-size:.64rem;color:var(--text-3);font-variant-numeric:tabular-nums}
+.note{margin:14px 0 0;padding:13px 15px;border:1px solid rgba(255,210,87,.26);background:linear-gradient(135deg,rgba(255,196,43,.10),rgba(255,196,43,.03));border-radius:14px;color:var(--gold);font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:12px}
+.note .clock{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:rgba(255,210,87,.12);color:var(--gold)}
+.note .clock .material-icons-round{font-size:19px}
+.note .txt{display:block;color:#f5f7f8;font-size:.78rem}
+.note strong{display:block;margin-top:2px;color:var(--gold);font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---- Section dividers --------------------------------------------------- */
+.sec{margin-top:28px}
+.section-divider{display:flex;align-items:center;gap:12px}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent)}
+.section-label{display:flex;align-items:center;gap:9px;padding:0 4px;white-space:nowrap}
+.section-label .material-icons-round{font-size:15px;width:27px;height:27px;display:grid;place-items:center;border-radius:8px;color:var(--cyan);background:rgba(56,220,255,.10);border:1px solid rgba(56,220,255,.22)}
+.section-label-text{font-size:.84rem;font-weight:800;letter-spacing:.01em;color:#e6ecf2}
+.section-label-count{font-size:.66rem;font-weight:800;padding:2px 9px;border-radius:999px;color:var(--cyan);background:rgba(56,220,255,.10);border:1px solid rgba(56,220,255,.25)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite;flex-shrink:0}
+
+/* ---- Match cards (neon event cards, per-card accent) -------------------- */
+.grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));padding-top:16px}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid var(--card-accent-line,var(--line));background:linear-gradient(160deg,var(--card-accent-mid),rgba(255,255,255,.05) 42%,var(--bg-card) 78%);box-shadow:0 10px 32px rgba(0,0,0,.3);transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
+.card::after{content:'';position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,var(--card-accent),transparent);opacity:.85;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:var(--card-accent);box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 22px var(--card-accent-soft)}
+.card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.card-art{position:relative;overflow:hidden;padding:12px 14px 16px;background:radial-gradient(130% 105% at 50% -22%,var(--card-accent-mid) 0%,transparent 55%),radial-gradient(95% 95% at 108% 118%,var(--card-accent-soft) 0%,transparent 58%),radial-gradient(85% 85% at -10% 118%,var(--card-accent-soft) 0%,transparent 55%),linear-gradient(168deg,#15181e 0%,var(--bg-card) 72%)}
+.card-art::before,.card-art::after{content:'';position:absolute;pointer-events:none;border-radius:50%}
+.card-art::before{width:150%;height:83%;bottom:-57%;left:-26%;border:1px solid var(--card-accent-line);transform:rotate(6deg);opacity:.6}
+.card-art::after{width:120px;height:120px;top:-70px;right:-44px;border:20px solid var(--card-accent-soft);opacity:.55}
+.top,.ca-teams{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:7px;font-size:.56rem;font-weight:700;letter-spacing:.02em;border:1px solid var(--card-accent-line);color:#eef2f6;background:rgba(255,255,255,.07);white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.chip img{width:13px;height:13px;object-fit:contain;vertical-align:-2px;margin-right:6px;flex:0 0 13px}
+.chip.st{border:0;flex-shrink:0}
+.chip.st.live{color:#fff;background:var(--live);box-shadow:0 0 16px rgba(255,45,85,.34)}
+.chip.st.live::before{content:'';width:5px;height:5px;margin-right:5px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.chip.st.up{border:1px solid rgba(255,210,87,.35);color:var(--gold);background:rgba(91,71,6,.5)}
+.chip.st.ended{color:#a6b6c2;background:rgba(55,67,79,.8)}
+.ca-teams{margin-top:16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:5px}
+.tm{display:grid;justify-items:center;gap:7px;min-width:0}
+.tm .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;font-weight:700;color:#f4f7fa}
+.orb{position:relative;width:var(--o,64px);height:var(--o,64px);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 32% 26%,#2a313c,#10131a 72%);border:1.5px solid var(--card-accent-line);box-shadow:0 8px 20px rgba(0,0,0,.35),0 0 14px var(--card-accent-soft)}
+.orb b{font-size:.82rem;font-weight:900;color:#ffe9d6}
+.orb img{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;object-fit:cover;padding:0}
+.vs-b{align-self:center;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(120% 120% at 28% 22%,rgba(255,148,60,.22) 0%,transparent 52%),radial-gradient(120% 120% at 74% 80%,rgba(56,220,255,.2) 0%,transparent 52%),#0a0c10;border:1px solid rgba(255,255,255,.16);font-size:.58rem;font-weight:900;flex-shrink:0;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.vs-b span{background:linear-gradient(120deg,#ffb26b 20%,#38dcff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card-info{display:flex;flex-direction:column;gap:10px;padding:12px 14px 13px;flex:1;background:linear-gradient(155deg,rgba(23,27,33,.92),var(--bg-card))}
+.lg{margin:0;color:var(--accent-soft);font-size:.74rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:9px;margin-top:auto}
+.meta{min-width:0;display:grid;gap:3px;color:var(--text-2);font-size:.56rem;font-weight:600;letter-spacing:.035em}
+.meta time{overflow:hidden;color:#ced8df;font-size:.66rem;font-weight:700;letter-spacing:0;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.meta time.dur{color:var(--accent-soft)}
+.ts{color:var(--text-2);display:inline-flex;align-items:center;gap:5px}
+.ts.up{color:var(--gold)}
+.ts.up b{color:var(--gold);font-weight:800}
+.ts.live{color:var(--accent-soft)}
+.ts.live .dot{width:6px;height:6px}
+.go{flex:none;min-height:33px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:9px;background:#ffffff;color:#0c0e12;font-size:.72rem;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.go .material-icons-round{font-size:15px}
+.go.soon{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text-2);box-shadow:none}
+
+/* ---- Skeletons + empty --------------------------------------------------- */
+.sk{height:250px;border-radius:16px;background:linear-gradient(90deg,#15181e,#1c2027,#15181e);background-size:200%;animation:sk 1.4s linear infinite}
+@keyframes sk{to{background-position:-200%}}
+.empty{padding:40px 20px;text-align:center;color:var(--text-2);border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);margin-top:20px;line-height:1.7}
+.mini{min-height:34px;padding:0 18px;margin-top:12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:.72rem;font-weight:700;color:var(--text-2);cursor:pointer;transition:color .2s,background .2s}
+.mini:hover{color:var(--text);background:rgba(255,255,255,.09)}
+
+/* ---- Player --------------------------------------------------------------- */
+.player-shell{width:100%;margin:0;background:#000;position:relative;overflow:hidden;border-bottom:1px solid var(--line);box-shadow:0 16px 64px rgba(0,0,0,.95);aspect-ratio:3/2;max-height:72vh;max-height:72dvh}
+@media (min-width:860px){.player-shell{aspect-ratio:auto;max-height:none;height:min(62vw,88vh);min-height:500px}}
+.player-shell video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.player-shell video.mode-fill{object-fit:fill}
+.player-shell video.mode-cover{object-fit:cover}
+.player-glowline{position:absolute;top:0;left:0;right:0;height:2px;z-index:5;background:linear-gradient(90deg,rgba(255,148,60,.9) 0%,rgba(255,148,60,.35) 32%,rgba(56,220,255,.5) 64%,rgba(56,220,255,.1) 100%);box-shadow:0 1px 14px rgba(255,148,60,.35);pointer-events:none}
+.ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:18px;background:#0a0b0d;pointer-events:none}
+.ov .spin{width:40px;height:40px;border-radius:50%;border:3px solid rgba(56,220,255,.18);border-top-color:var(--cyan);animation:spin .8s linear infinite;box-shadow:0 0 22px rgba(56,220,255,.16)}
+.ov p{margin:0;color:var(--text-2);font-size:.72rem;font-weight:600;letter-spacing:.03em}
+.ov.error .spin{display:none}
+.ov.error p{color:#ff9aaa;max-width:420px;line-height:1.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shaka-spinner-container{display:none!important}
+/* Shaka controls — charcoal theme, orange progress, cyan hover */
+.shaka-video-container{--shaka-thumb-color:#ff943c;--shaka-track-color:#101216;--shaka-font-family:'Inter',system-ui,sans-serif;background-color:#000!important}
+.shaka-controls-container button{color:#fff!important}
+.shaka-controls-button-panel button:hover{color:var(--accent)!important}
+.shaka-big-buttons-container button:hover{color:var(--accent)}
+.shaka-range-element{accent-color:#ff943c}
+.shaka-current-time{color:#ff943c}
+.sp-btn{background:transparent!important;border:none!important;cursor:pointer!important;padding:0 8px!important;opacity:.78;display:flex;align-items:center;justify-content:center;height:100%;min-width:36px;color:#fff!important;transition:opacity .15s,color .15s}
+.sp-btn:hover{opacity:1}
+.sp-btn:active{transform:scale(.9)}
+.sp-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.sp-fit-btn{padding:0 7px!important;min-width:auto!important}
+.fit-pill{font-size:10px;font-weight:700;letter-spacing:.2px;padding:3px 7px;border-radius:4px;line-height:1;border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.84);pointer-events:none;white-space:nowrap}
+.sp-fit-btn.mode-fill .fit-pill{border-color:var(--accent);color:var(--accent-soft)}
+.sp-fit-btn.mode-cover .fit-pill{border-color:var(--live);color:#ff8aa0}
+@media(max-width:380px){.fit-pill{font-size:9px;padding:2px 5px}.sp-btn{padding:0 5px!important}}
+
+/* ---- Now playing strip ------------------------------------------------------ */
+.now-playing{background:#0d0f13;border-bottom:1px solid var(--line-2)}
+.np-inner{max-width:1040px;margin:0 auto;padding:10px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.np-left{display:flex;align-items:center;gap:9px;min-width:0}
+.np-dot{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 7px rgba(255,45,85,.8);animation:pulse 1.4s ease-in-out infinite;flex-shrink:0}
+.np-label{font-size:.66rem;font-weight:800;color:var(--text-3);letter-spacing:.02em;white-space:nowrap}
+.np-channel{font-size:.88rem;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.np-comp{font-size:.7rem;font-weight:600;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:620px){.np-comp{display:none}}
+
+/* ---- Channel tiles (compact neon, name + config chip) ------------------------ */
+.channels-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:16px 0 6px}
+@media (min-width:560px){.channels-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.channels-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+.ch-card{position:relative;border-radius:var(--radius);padding:2px;background:rgba(255,255,255,.05);border:1px solid var(--card-accent-line,var(--line));cursor:pointer;overflow:hidden;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease);font-family:inherit}
+.ch-card::before{content:'';position:absolute;top:-55%;left:-55%;width:210%;height:210%;background:conic-gradient(from 0deg,transparent 0%,var(--card-accent,#38dcff) 26%,#ffffff 50%,var(--card-accent,#38dcff) 74%,transparent 100%);opacity:0;will-change:transform;backface-visibility:hidden;transform:translateZ(0);z-index:1}
+.ch-card.is-active::before{opacity:1;animation:spin 3s linear infinite}
+.ch-card:hover{transform:translateY(-4px);border-color:var(--card-accent,rgba(255,255,255,.4));box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 20px var(--card-accent-soft,rgba(56,220,255,.16))}
+.ch-card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.ch-card.bad{border-color:var(--live)}
+.ch-inner{position:relative;z-index:2;border-radius:calc(var(--radius) - 2px);background:radial-gradient(120% 92% at 50% -18%,var(--card-accent-mid,rgba(255,148,60,.3)) 0%,transparent 54%),linear-gradient(168deg,#15181e 0%,var(--bg-card) 62%);min-height:104px;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+@media (min-width:560px){.ch-inner{min-height:118px;padding:15px 12px 13px}}
+.ch-name{font-size:.92rem;font-weight:800;letter-spacing:.01em;color:#eef2f6;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:560px){.ch-name{font-size:1rem}}
+.ch-card.is-active .ch-name{color:#ffffff;text-shadow:0 0 12px var(--card-accent-soft,rgba(56,220,255,.5))}
+.ch-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.6rem;font-weight:800;letter-spacing:.01em;line-height:1.4;white-space:nowrap}
+.ch-chip-default{color:var(--card-accent,var(--cyan));background:var(--card-accent-soft,rgba(56,220,255,.12));border:1px solid var(--card-accent-line,rgba(56,220,255,.3))}
+.ch-chip-live{display:none;color:#16181d;background:#ffffff;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+.ch-card.is-active .ch-chip-default{display:none}
+.ch-card.is-active .ch-chip-live{display:inline-flex}
+.ch-chip-live .np-dot{width:6px;height:6px}
+
+/* ---- Match info card (typographic matchup) ----------------------------------- */
+.match-info-section{padding:6px 0 12px}
+.match-card{position:relative;border-radius:18px;overflow:hidden;background:var(--bg-card);border:1px solid rgba(255,148,60,.3);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 34px rgba(255,148,60,.08);margin:16px 0 8px}
+.match-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;z-index:2;background:linear-gradient(90deg,rgba(255,148,60,.9) 0%,rgba(255,148,60,.3) 36%,rgba(56,220,255,.45) 70%,rgba(56,220,255,.1) 100%);box-shadow:0 1px 12px rgba(255,148,60,.3);pointer-events:none}
+.mc-body{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:18px}
+.mc-headrow{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.mc-competition{display:inline-flex;align-items:center;gap:9px;color:var(--accent-soft);font-size:.8rem;font-weight:800;letter-spacing:.01em;line-height:1.3}
+.mc-league-logo{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.22);background:radial-gradient(circle at 32% 26%,#2a313c,#10131a 72%);flex-shrink:0}
+img.mc-league-logo[hidden]{display:none}
+.mc-status-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;background:#ffffff;color:#16181d;font-size:.62rem;font-weight:800;letter-spacing:.01em;box-shadow:0 3px 14px rgba(0,0,0,.45);flex-shrink:0}
+.mc-status-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 7px rgba(255,45,85,.8);animation:pulse 1.4s ease-in-out infinite}
+.mc-status-chip.st-up{background:rgba(255,210,87,.16);color:var(--gold);border:1px solid rgba(255,210,87,.4);box-shadow:none}
+.mc-status-chip.st-up .dot{background:var(--gold);box-shadow:0 0 7px rgba(255,210,87,.6);animation:none}
+.mc-status-chip.st-ended{background:rgba(55,67,79,.7);color:#a6b6c2;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.mc-status-chip.st-ended .dot{background:#a6b6c2;box-shadow:none;animation:none}
+/* Typographic matchup stage: big team names facing each other across a
+   glowing VS badge — warm orange on the home side, cyan on the away side. */
+.mc-teams{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,2.5vw,20px);padding:clamp(24px,4.5vw,38px) clamp(10px,2.5vw,18px);border-radius:16px;background:radial-gradient(55% 130% at 16% 8%,rgba(255,148,60,.12) 0%,transparent 58%),radial-gradient(55% 130% at 84% 92%,rgba(56,220,255,.11) 0%,transparent 58%),rgba(255,255,255,.03);border:1px solid var(--line-2);overflow:hidden}
+.mc-teams::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+.mc-team{min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.mc-team-name{font-size:clamp(1.12rem,4.6vw,1.55rem);font-weight:900;letter-spacing:-.01em;line-height:1.18;text-align:center;max-width:100%;overflow-wrap:break-word;background:linear-gradient(180deg,#ffffff 30%,#c3cdd8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mc-team::after{content:'';width:clamp(34px,7vw,52px);height:3px;border-radius:999px}
+.mc-team-home::after{background:linear-gradient(90deg,rgba(255,148,60,.1),var(--accent),rgba(255,148,60,.1));box-shadow:0 0 12px rgba(255,148,60,.55)}
+.mc-team-away::after{background:linear-gradient(90deg,rgba(56,220,255,.1),var(--cyan),rgba(56,220,255,.1));box-shadow:0 0 12px rgba(56,220,255,.5)}
+.mc-vs{width:clamp(44px,9vw,56px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex-shrink:0;position:relative;z-index:1;background:radial-gradient(120% 120% at 28% 22%,rgba(255,148,60,.22) 0%,transparent 52%),radial-gradient(120% 120% at 74% 80%,rgba(56,220,255,.2) 0%,transparent 52%),#0a0c10;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 20px rgba(255,148,60,.14),0 0 24px rgba(56,220,255,.12),inset 0 0 14px rgba(0,0,0,.5)}
+.mc-vs span{font-size:clamp(.72rem,2vw,.85rem);font-weight:900;letter-spacing:.08em;background:linear-gradient(120deg,#ffb26b 20%,#38dcff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mc-meta{display:flex;flex-wrap:wrap;gap:8px}
+.mc-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:#b9c4cf;font-size:.7rem;font-weight:650;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.mc-pill .material-icons-round{font-size:14px;color:var(--cyan)}
+.mc-desc{position:relative;color:#aeb9c4;font-size:.9rem;line-height:1.85;font-weight:400;max-width:680px;padding:2px 0 2px 18px}
+.mc-desc::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:2.5px;border-radius:999px;background:linear-gradient(180deg,var(--accent),rgba(56,220,255,.55));box-shadow:0 0 10px rgba(255,148,60,.25)}
+.mc-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:18px}
+.mc-tag{font-size:.78rem;font-weight:600;color:var(--text-2)}
+.mc-tag span{color:var(--accent-soft);font-weight:800}
+.mc-share{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 22px;border:0;border-radius:11px;background:#ffffff;color:#0c0e12;font-size:.85rem;font-weight:800;letter-spacing:.01em;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .2s var(--ease),background .2s var(--ease)}
+.mc-share:hover{background:#e9edf1;transform:translateY(-2px)}
+.mc-share:active{transform:translateY(0)}
+.mc-share:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.mc-share .material-icons-round{font-size:17px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:22px 0 8px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-size:.76rem;font-weight:700;color:var(--text-2);transition:color .2s,border-color .2s,background .2s}
+.back:hover{color:var(--text);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.back .material-icons-round{font-size:15px}
+
+/* ---- Footer -------------------------------------------------------------- */
+.site-footer{margin-top:auto;background:rgba(0,0,0,.28);border-top:1px solid var(--line-2)}
+.footer-body{max-width:1040px;margin:0 auto;padding:clamp(30px,4.5vw,44px) var(--pad) clamp(20px,3vw,30px);display:grid;grid-template-columns:1fr;gap:28px}
+@media (min-width:680px){.footer-body{grid-template-columns:1.4fr 1fr 1fr;gap:34px}}
+.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.footer-logo{display:inline-flex}
+.footer-logo img{height:30px;width:auto;display:block}
+.footer-tagline{font-size:.8rem;font-weight:700;color:#cfd7df}
+.footer-about{font-size:.78rem;color:var(--text-2);line-height:1.6;max-width:340px}
+.tg-btn{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:12px 18px;min-height:44px;border-radius:10px;background:rgba(56,220,255,.10);border:1px solid rgba(56,220,255,.30);color:var(--cyan-soft);font-size:.76rem;font-weight:700;letter-spacing:.04em;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.tg-btn:hover{background:rgba(56,220,255,.17);border-color:var(--cyan);transform:translateY(-2px)}
+.tg-btn svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
+.footer-col h3{display:flex;align-items:center;gap:8px;margin:6px 0 16px;font-size:.72rem;font-weight:800;letter-spacing:.02em;color:#cfd7df}
+.footer-col h3::before{content:'';width:14px;height:2px;border-radius:999px;background:linear-gradient(90deg,var(--accent),rgba(255,148,60,.15))}
+.footer-col ul{list-style:none;display:grid;gap:8px}
+.footer-col a{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--text-2);transition:color .2s,transform .2s}
+.footer-col a:hover{color:var(--text);transform:translateX(3px)}
+.footer-col a .material-icons-round{font-size:14px;color:var(--text-3);transition:color .2s}
+.footer-col a:hover .material-icons-round{color:var(--cyan)}
+.footer-note{max-width:880px;margin:0 auto;padding:0 var(--pad) 22px;color:var(--text-3);font-size:.72rem;line-height:1.75;text-align:center}
+.footer-bottom{background:rgba(0,0,0,.3);border-top:1px solid var(--line-2)}
+.footer-bottom-inner{max-width:1040px;margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-copy{font-size:.74rem;color:var(--text-3);font-weight:500}
+.footer-legal{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-legal a{font-size:.74rem;color:var(--text-3);font-weight:500;transition:color .2s}
+.footer-legal a:hover{color:var(--text-2)}
+.footer-backtop{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--text-2);transition:color .2s}
+.footer-backtop:hover{color:var(--accent-soft)}
+.footer-backtop .material-icons-round{font-size:14px}
+
+/* ---- WhatsApp popup (shown on every load) ---------------------------------- */
 .popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;padding:12px;z-index:99999;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}
 .popup-overlay.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s ease}
-.popup-box{width:100%;max-width:340px;margin:auto;background:#1C1D22;border:2px solid #00BFFF;border-radius:24px;padding:29px 20px 20px;text-align:center;position:relative;box-shadow:0 0 12px rgba(0,191,255,.34),0 0 32px rgba(0,191,255,.14),inset 0 0 10px rgba(0,191,255,.10),inset 0 0 0 1px rgba(120,215,255,.10),0 24px 60px rgba(0,0,0,.6);animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) both}
+.popup-box{width:100%;max-width:340px;margin:auto;background:linear-gradient(160deg,#14161e,#0b0d11);border:2px solid rgba(56,220,255,.5);border-radius:24px;padding:29px 20px 20px;text-align:center;position:relative;box-shadow:0 0 12px rgba(56,220,255,.3),0 0 32px rgba(56,220,255,.12),inset 0 0 10px rgba(56,220,255,.08),0 24px 60px rgba(0,0,0,.6);animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) both}
+.popup-box::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,220,255,.6),transparent)}
 @keyframes popIn{0%{opacity:0;transform:scale(.8) translateY(30px)}60%{opacity:1;transform:scale(1.03) translateY(-4px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 .popup-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:1px solid rgba(255,204,0,.52);border-radius:50%;background:rgba(255,204,0,.10);color:#ffcc00;cursor:pointer;display:grid;place-items:center;transition:background .2s,box-shadow .2s,transform .2s}
 .popup-close b{position:absolute;left:50%;top:50%;width:15px;height:2px;margin:-1px 0 0 -7.5px;border-radius:4px;background:currentColor;box-shadow:0 0 8px rgba(255,204,0,.28)}
-.popup-close b:first-child{transform:rotate(45deg)}.popup-close b:last-child{transform:rotate(-45deg)}
+.popup-close b:first-child{transform:rotate(45deg)}
+.popup-close b:last-child{transform:rotate(-45deg)}
 .popup-close:hover{background:rgba(255,204,0,.2);box-shadow:0 0 16px rgba(255,204,0,.24);transform:scale(1.06)}
 .popup-close:focus-visible{outline:2px solid #ffcc00;outline-offset:3px}
 .popup-title{color:#ffcc00;font-family:'Acme',sans-serif;font-size:clamp(21px,6.4vw,27px);margin-bottom:9px}
-.popup-text{color:#a0a0a8;font-size:clamp(12.5px,3.8vw,14px);line-height:1.58;margin-bottom:20px}
+.popup-text{color:var(--text-2);font-size:clamp(12.5px,3.8vw,14px);line-height:1.58;margin-bottom:20px}
 .popup-text b{color:#fff;font-family:'Amaranth',sans-serif;font-size:clamp(15px,4.6vw,17px);display:block;margin-top:6px}
-.btn-popup{width:100%;padding:13px;border:none;border-radius:12px;font-family:'Amaranth',sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;transition:transform .18s}
+.btn-popup{width:100%;padding:13px;border:none;border-radius:12px;font-family:'Amaranth',sans-serif;font-size:clamp(16px,4.8vw,18px);font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;transition:transform .18s}
 .btn-popup:active{transform:scale(.95)}
-.btn-join-main{font-size:clamp(16px,4.8vw,18px);font-weight:700;display:block}
 @media (max-width:480px){.popup-box{padding:24px 16px 16px}}
 
-main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:0 var(--pad) 48px}
-.hero{padding:30px 0 8px}
-.hero h1{margin:0;font-size:clamp(1.65rem,3.2vw,2.35rem);font-weight:700;letter-spacing:-.035em;line-height:1.08}.hero em{color:var(--aq);font-style:normal;font-weight:600}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 2px}
-.pill{min-height:32px;padding:0 14px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:99px;font-size:.7rem;font-weight:600;color:#a8b9c6;cursor:pointer;transition:all .2s}.pill:hover{color:#fff}.pill.on{border-color:rgba(0,232,123,.45);background:rgba(0,232,123,.12);color:var(--aq)}.pill b{opacity:.65;margin-left:5px;font-weight:600}
-.upd{margin-left:auto;font-size:.66rem;color:var(--m)}
-.note{margin:14px 0 0;padding:13px 15px;border:1px solid rgba(247,205,56,.28);background:rgba(91,71,6,.3);border-radius:14px;color:#f9d85c;font-size:.78rem;font-weight:500}
-.next-event{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(255,196,43,.12),rgba(255,196,43,.035));border-color:rgba(255,210,87,.3);box-shadow:0 8px 28px rgba(0,0,0,.16)}
-.next-event .clock{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:rgba(255,210,87,.12);color:#ffd257}
-.next-event .clock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.next-event span{display:block;color:#f5f7f8;font-size:.78rem}.next-event strong{display:block;margin-top:2px;color:#ffd257;font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums}
-.sec{margin-top:28px}.sec h2{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:clamp(1.22rem,2.2vw,1.65rem);font-weight:700;letter-spacing:-.03em;line-height:1}.sec h2 small{color:#8fa8b5;font-size:.62rem;font-weight:500;letter-spacing:.03em}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pu 1.6s infinite}@keyframes pu{0%{box-shadow:0 0 0 0 rgba(255,45,85,.6)}70%,100%{box-shadow:0 0 0 9px transparent}}
-.grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:#0d131b;box-shadow:0 10px 32px rgba(0,0,0,.25);transition:transform .22s,border-color .22s,box-shadow .22s}
-.card:after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(87,255,196,.38),transparent);pointer-events:none}
-a.card:hover{transform:translateY(-4px);border-color:rgba(0,232,123,.35);box-shadow:0 18px 42px rgba(0,0,0,.38)}
-.vis{position:relative;overflow:hidden;padding:11px 13px 16px;background:radial-gradient(circle at 4% 1%,rgba(0,232,123,.18),transparent 38%),radial-gradient(circle at 96% 96%,rgba(56,148,255,.24),transparent 46%),linear-gradient(125deg,#0c2a21 0%,#0b1624 58%,#10203a 100%)}
-.vis:before,.vis:after{content:"";position:absolute;pointer-events:none;border-radius:50%}
-.vis:before{width:150%;height:83%;bottom:-57%;left:-26%;border:1px solid rgba(218,255,248,.11);transform:rotate(6deg)}
-.vis:after{width:130px;height:130px;top:-72px;right:-48px;border:22px solid rgba(195,255,243,.06)}
-.top,.teams{position:relative;z-index:1}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chip{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:7px;font-size:.55rem;font-weight:600;letter-spacing:.025em;border:1px solid rgba(222,255,250,.25);color:#d9faf4;background:rgba(222,255,250,.11);white-space:nowrap}
-.chip.lgc{min-width:0;max-width:64%;overflow:hidden;text-overflow:ellipsis;display:block;line-height:20px}.chip img{width:13px;height:13px;object-fit:contain;vertical-align:-2px;margin-right:6px}
-.chip.s{border:0;color:#d9e3e9;background:#2c3a48}
-.chip.live{color:#fff;background:var(--live);box-shadow:0 0 16px rgba(255,45,85,.34)}.chip.live:before{content:"";width:5px;height:5px;margin-right:5px;border-radius:50%;background:#fff}
-.chip.upcoming{border:1px solid rgba(247,205,56,.34);color:#f9d85c;background:rgba(91,71,6,.58)}.chip.ended{color:#a6b6c2;background:rgba(55,67,79,.8)}
-.teams{margin-top:16px;display:grid;grid-template-columns:1fr 35px 1fr;align-items:start;gap:5px}
-.tm{display:grid;justify-items:center;gap:7px;min-width:0}.tm span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.7rem;font-weight:600;color:#f4f7fa}
-.vs{align-self:center;width:35px;height:35px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(13,25,38,.58);font-size:.6rem;font-weight:600;color:#e0e7ee}
-/* Team flags are static and matte; their space is reserved before images load. */
-.orb{position:relative;width:var(--o,66px);height:var(--o,66px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#16272b;border:1px solid rgba(230,244,255,.2)}
-.orb b{font-size:.85rem;font-weight:900;color:#e7f6f4}
-.orb img{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;object-fit:cover;padding:0}
-.big .orb{--o:92px}.big .tm span{font-size:.88rem}
-.info{display:flex;flex-direction:column;gap:10px;padding:12px 13px 13px;flex:1;background:linear-gradient(155deg,rgba(14,24,34,.98),#0a1118)}
-.lg{margin:0;color:var(--y);font-size:.75rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pt{margin:0;font-size:clamp(1rem,2.4vw,1.25rem);font-weight:650;letter-spacing:-.018em;line-height:1.3}
-.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:9px;margin-top:auto}
-.meta{min-width:0;display:grid;gap:3px;color:#9babb8;font-size:.56rem;font-weight:500;letter-spacing:.035em}
-.meta time{overflow:hidden;color:#ced8df;font-size:.66rem;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.ts{color:#9baeba}.ts.up{color:#f5d45b}.ts.live{color:var(--aq)}.meta time.dur{color:var(--aq)}
-.go{flex:none;min-height:35px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border:1px solid rgba(125,255,196,.45);border-radius:9px;color:#04120b;background:linear-gradient(135deg,#c8ffe3,#55f0a0);font-size:.72rem;font-weight:650;white-space:nowrap;box-shadow:0 0 16px rgba(0,232,123,.18)}
-.back{display:inline-flex;margin:20px 0 12px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:.76rem;font-weight:600;color:#a8b9c6}.back:hover{color:#fff}
-.shell{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 68px rgba(0,0,0,.6);touch-action:manipulation}
-.shell video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.shell video.mode-fill{object-fit:fill}.shell video.mode-cover{object-fit:cover}
-.ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:18px;background:#0a0a0a;pointer-events:none}
-.ov .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,153,51,.22);border-top-color:#FF9933;animation:playerSpin .8s linear infinite}.ov p{margin:0;color:#74747c;font-size:.7rem;font-weight:500;letter-spacing:.04em}.ov.error .spin{display:none}.ov.error p{color:#ff9aaa;max-width:420px;line-height:1.6}
-@keyframes playerSpin{to{transform:rotate(360deg)}}
-.shaka-spinner-container{display:none!important}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
-.src{min-width:118px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--s);cursor:pointer;text-align:left;font-weight:800;font-size:.78rem;transition:all .2s}.src:hover{border-color:rgba(0,232,123,.35)}.src small{display:block;margin-top:2px;color:var(--m);font-size:.58rem;letter-spacing:.06em}
-.src.on{border-color:rgba(0,232,123,.55);background:rgba(0,232,123,.1);color:var(--aq)}.src.bad{border-color:var(--live);color:#ff8aa0}
-.mini{min-height:32px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:.7rem;font-weight:750;color:#a8b9c6;cursor:pointer}.mini:hover{color:#fff}
-.sk{height:260px;border-radius:14px;background:linear-gradient(90deg,var(--s),#101b27,var(--s));background-size:200%;animation:sk 1.4s linear infinite}@keyframes sk{to{background-position:-200%}}
-.empty{padding:40px 20px;text-align:center;color:var(--m);border:1px solid var(--line);border-radius:14px;background:var(--s)}
-
-.mi{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(155deg,rgba(14,24,34,.98),#0a1118)}
-.mi .orb{--o:46px;flex:none}.mx{flex:1;min-width:0}.mx .pt{font-size:clamp(.9rem,2.4vw,1.1rem)}
-.sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:7px;font-size:.68rem;color:#9babb8;font-variant-numeric:tabular-nums}.sub time,.sub b{color:var(--aq);font-weight:700}
-
-/* Live Channels Grid */
-.lh{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}.lh h2{margin:0;font-size:1.25rem;font-weight:650;letter-spacing:-.025em}.lh span{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:500;color:#9babb8}
-.chs{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
-@media(min-width:500px){.chs{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
-.ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:92px;padding:10px 8px;border:1px solid #232936;border-radius:12px;background:linear-gradient(160deg,#111621,var(--s));cursor:pointer;color:#fff;font-weight:600;font-size:.7rem;text-align:center;transition:all .2s}
-.ch .bg{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:650;color:#fff;background:#1e222f;border:1.5px solid #374151}
-.ch small{display:block;margin-top:3px;color:var(--m);font-size:.53rem;letter-spacing:.025em;font-weight:500}
-.ch:hover{border-color:rgba(10,173,43,.48)}.ch.on{border-color:#0AAD2B;box-shadow:inset 0 0 0 1px #0AAD2B,0 0 18px rgba(10,173,43,.14)}.ch.on .bg{border-color:#0AAD2B;color:#0AAD2B}.ch.bad{border-color:var(--live)}.ch.bad .bg{border-color:var(--live)}
-
-/* Shaka Player — final green/red/black theme */
-.shaka-video-container{--shaka-thumb-color:#0AAD2B;--shaka-track-color:#000;--shaka-font-family:Inter,system-ui,sans-serif;background-color:#000!important}
-.shaka-controls-container button{color:#fff!important}.shaka-controls-button-panel button:hover{color:#0AAD2B!important}.shaka-big-buttons-container button:hover{color:#0AAD2B}.shaka-range-element{accent-color:#0AAD2B}.shaka-current-time{color:#0AAD2B}
-.sp-btn{background:transparent!important;border:none!important;cursor:pointer!important;padding:0 8px!important;opacity:.78;display:flex;align-items:center;justify-content:center;height:100%;min-width:36px;color:#fff!important;transition:opacity .15s,color .15s}
-.sp-btn:hover{opacity:1}.sp-btn:active{transform:scale(.9)}.sp-btn:focus-visible{outline:2px solid #0AAD2B;outline-offset:2px;border-radius:6px}.sp-fit-btn{padding:0 7px!important;min-width:auto!important}
-.fit-pill{font-size:10px;font-weight:600;letter-spacing:.2px;padding:3px 7px;border-radius:4px;line-height:1;border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.84);pointer-events:none;white-space:nowrap}.sp-fit-btn.mode-fill .fit-pill{border-color:#0AAD2B;color:#0AAD2B}.sp-fit-btn.mode-cover .fit-pill{border-color:#F52545;color:#F52545}
-@media(max-width:380px){.fit-pill{font-size:9px;padding:2px 5px}.sp-btn{padding:0 5px!important}}
-
-/* Footer */
-footer{border-top:1px solid rgba(255,255,255,.05);padding:40px var(--pad) calc(24px + env(safe-area-inset-bottom));text-align:center;background:#030509}
-.fd{max-width:720px;margin:0 auto;color:#7d90a0;font-size:.75rem;line-height:1.7}
-.fl{margin-top:24px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}.fl a{font-size:.78rem;font-weight:500;color:#a8b9c6;transition:color .2s}.fl a:hover{color:var(--aq)}.fc{margin-top:20px;color:#5d6e7c;font-size:.7rem;letter-spacing:.02em}
-@media(max-width:720px){.upd{display:none}.shell{margin:0 calc(var(--pad)*-1);border-radius:0;border-left:0;border-right:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- Motion ---------------------------------------------------------------- */
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .55s var(--ease) both}
+@media(max-width:620px){.hh-text{display:none}.upd{display:none}.hero{padding-top:20px}}
+@media(max-width:420px){.header-home{padding:5px}.header-home .material-icons-round{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.ch-card.is-active::before{animation:none}}
 </style>
 </head>
-<body>
+<body id="top">
 
-<!-- WhatsApp Join Popup — shown on EVERY load/refresh; X closes it; no "Already Joined" -->
-<div class="popup-overlay" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle">
-    <div class="popup-box">
-        <button class="popup-close" id="waClose" type="button" aria-label="Close Popup"><b></b><b></b></button>
-        <div class="popup-title" id="waTitle">Follow Us</div>
-        <div class="popup-text">
-            Join our WhatsApp channel
-            <b>CRICKET NEWS POINT</b>
-        </div>
-        <button class="btn-popup btn-join-main" id="waJoin" type="button">Join Now</button>
-    </div>
-</div>
+<div class="cn-scroll-progress" id="cnScrollProgress" aria-hidden="true"></div>
 
-<header>
-    <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
-        <i></i><i></i><i></i>
-    </button>
-    <a href="/" class="logo" aria-label="MatchCentral home"><img class="logo-img" src="https://matchcentral.in/assets/logo.png?v=3" alt="MatchCentral"></a>
-
-    <a class="profile-btn" href="/" aria-label="Go To Home Page" title="Home">
-        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg>
-    </a>
+<header class="site-header">
+  <button class="hamburger" id="hamburger" type="button" aria-label="Open Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+  <a class="header-home" href="/" aria-label="MatchCentral Home"><span class="material-icons-round" aria-hidden="true">home</span><span class="hh-text">Home</span></a>
+  <div class="head-title">
+    <span class="ht-name" id="htName">Live Cricket</span>
+    <span class="ht-score" id="htScore" hidden><span class="ht-team" id="htHome">Home Team</span><span class="vs-word" aria-hidden="true">VS</span><span class="ht-team" id="htAway">Away Team</span></span>
+  </div>
+  <a class="header-brand" href="/" aria-label="MatchCentral Home"><img src="/assets/logo.png?v=3" alt="MatchCentral"></a>
 </header>
 
-<!-- Slide Menu (drawer) — same as the MatchCentral landing page -->
+<!-- Slide menu (drawer) -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Main menu" inert>
-    <div class="dr-head">
-        <a class="dr-logo" href="/" aria-label="MatchCentral home">
-            <img src="https://matchcentral.in/assets/logo.png?v=3" alt="MatchCentral">
-        </a>
-        <button class="dclose" id="dclose" type="button" aria-label="Close menu"><b></b><b></b></button>
-    </div>
-    <label class="dr-search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input type="search" id="drSearch" placeholder="Search matches &amp; sports" autocomplete="off" enterkeyhint="search" aria-label="Search">
-    </label>
-    <div class="dr-scroll">
-        <nav class="dr-nav" id="drNav" aria-label="Sections">
-            <a class="dr-item" style="--i:0" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-            <a class="dr-item" style="--i:1" href="/watch/football/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.5 2.5-1.3 4.1H9.8L8.5 10.5z"/><path d="M12 3v5M15.5 10.5 20 9M14.2 14.6l2.6 3.7M9.8 14.6l-2.6 3.7M8.5 10.5 4 9"/></svg><span>Football 24×7</span></a>
-            <a class="dr-item" style="--i:2" href="/watch/cricket/" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9.5 9.5a2 2 0 0 1-2.8 0l-3.2-3.2a2 2 0 0 1 0-2.8z"/><path d="m5 19-2 2"/></svg><span>Cricket 24×7</span></a>
-            <a class="dr-item" style="--i:3" href="/watch/willow/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.7 7.7a6 6 0 0 0 0 8.6M16.3 7.7a6 6 0 0 1 0 8.6M4.8 4.8a10 10 0 0 0 0 14.4M19.2 4.8a10 10 0 0 1 0 14.4"/></svg><span>Willow Cricbuzz</span></a>
-            <a class="dr-item" style="--i:4" href="/watch/fancode/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12.5" rx="2"/><path d="m8 3 4 3.5L16 3"/></svg><span>FanCode</span></a>
-            <button class="dr-item dr-acc" style="--i:5" type="button" aria-expanded="false" aria-controls="drSub"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>All Sports</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-            <div class="dr-sub" id="drSub"><div>
-                <a class="dr-sub-item" href="/watch/wwsports/">World Sports</a>
-                <a class="dr-sub-item" href="/watch/sliv/">Sony LIV Events</a>
-            </div></div>
-            <div class="dr-sep"></div>
-            <a class="dr-item" style="--i:6" href="https://t.me/+tVzn02WqQG80OWQ1" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span>Offers</span><span class="dr-new">NEW</span></a>
-            <a class="dr-item" style="--i:7" href="https://t.me/+tVzn02WqQG80OWQ1" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>Help &amp; Support</span></a>
-        </nav>
-    </div>
-    <div class="dr-foot" style="--i:9">
-        <a class="dr-login" href="https://t.me/CnpCare_Bot" target="_blank" rel="noopener noreferrer">Join Telegram</a>
-        <p class="dr-legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a></p>
-    </div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Main Menu" inert>
+  <div class="dr-head">
+    <a class="dr-logo" href="/" aria-label="MatchCentral Home"><img src="/assets/logo.png?v=3" alt="MatchCentral"></a>
+    <button class="dclose" id="dclose" type="button" aria-label="Close Menu"><b></b><b></b></button>
+  </div>
+  <label class="dr-search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input type="search" id="drSearch" placeholder="Search Matches &amp; Sports" autocomplete="off" enterkeyhint="search" aria-label="Search">
+  </label>
+  <div class="dr-scroll">
+    <nav class="dr-nav" id="drNav" aria-label="Sections">
+      <a class="dr-item" style="--i:0" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+      <a class="dr-item" style="--i:1" href="/watch/football/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.5 2.5-1.3 4.1H9.8L8.5 10.5z"/><path d="M12 3v5M15.5 10.5 20 9M14.2 14.6l2.6 3.7M9.8 14.6l-2.6 3.7M8.5 10.5 4 9"/></svg><span>Football 24×7</span></a>
+      <a class="dr-item" style="--i:2" href="/watch/cricket/" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9.5 9.5a2 2 0 0 1-2.8 0l-3.2-3.2a2 2 0 0 1 0-2.8z"/><path d="m5 19-2 2"/></svg><span>Cricket 24×7</span></a>
+      <a class="dr-item" style="--i:3" href="/watch/willow/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.7 7.7a6 6 0 0 0 0 8.6M16.3 7.7a6 6 0 0 1 0 8.6M4.8 4.8a10 10 0 0 0 0 14.4M19.2 4.8a10 10 0 0 1 0 14.4"/></svg><span>Willow Cricbuzz</span></a>
+      <a class="dr-item" style="--i:4" href="/watch/fancode/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12.5" rx="2"/><path d="m8 3 4 3.5L16 3"/></svg><span>FanCode</span></a>
+      <button class="dr-item dr-acc" style="--i:5" type="button" aria-expanded="false" aria-controls="drSub"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>All Sports</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="dr-sub" id="drSub"><div>
+        <a class="dr-sub-item" href="/watch/others/">Other Sports</a>
+        <a class="dr-sub-item" href="/watch/wwsports/">World Sports</a>
+        <a class="dr-sub-item" href="/watch/sliv/">Sony LIV Events</a>
+      </div></div>
+      <div class="dr-sep"></div>
+      <a class="dr-item" style="--i:6" href="https://t.me/+tVzn02WqQG80OWQ1" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span>Offers</span><span class="dr-new">New</span></a>
+      <a class="dr-item" style="--i:7" href="https://t.me/+tVzn02WqQG80OWQ1" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>Help &amp; Support</span></a>
+    </nav>
+  </div>
+  <div class="dr-foot" style="--i:9">
+    <a class="dr-login" href="https://t.me/CnpCare_Bot" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.4 18.2 20c-.2 1.2-.9 1.5-1.9.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L17.6 6c.4-.4-.1-.6-.6-.3L5.5 13 .6 11.5c-1.1-.4-1.2-1.1.3-1.7L20 2.5c.9-.3 1.7.2 1.5.9Z"/></svg><span>Join Telegram</span></a>
+    <p class="dr-legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a></p>
+  </div>
 </aside>
 
-<main>
-<section id="list">
+<main class="page-main">
+
+  <!-- Matches list -->
+  <section id="list" class="inner-wrap">
     <div class="hero">
-        <h1>Live <em>Cricket</em></h1>
+      <h1>Live <em>Cricket</em></h1>
+      <p class="hero-sub">IPL, T20s, ODIs and international fixtures — every big match, live in HD and always free.</p>
     </div>
     <div class="bar" id="bar"></div>
     <div class="note" id="note" hidden></div>
     <div id="out"><div class="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
-</section>
+  </section>
 
-<section id="play" hidden>
-    <div class="shell" id="shell">
-        <video id="v" playsinline webkit-playsinline preload="none" autoplay muted x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
-        <div class="ov" id="ov">
-            <span class="spin" aria-hidden="true"></span>
-            <p id="ovText">Loading Stream</p>
+  <!-- Player -->
+  <section id="play" hidden>
+    <div class="player-shell" id="shell">
+      <div class="player-glowline" aria-hidden="true"></div>
+      <video id="v" playsinline webkit-playsinline preload="none" autoplay muted x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
+      <div class="ov" id="ov">
+        <span class="spin" aria-hidden="true"></span>
+        <p id="ovText">Loading Stream</p>
+      </div>
+    </div>
+
+    <div class="now-playing">
+      <div class="np-inner">
+        <div class="np-left">
+          <span class="np-dot" aria-hidden="true"></span>
+          <span class="np-label">Now Playing</span>
+          <span class="np-channel" id="npChannel" aria-live="polite">Select a channel</span>
         </div>
-    </div>
-    <div class="mi" id="panel"></div>
-    
-    <div id="p1">
-        <div class="lh"><h2>Live Channels</h2><span><i class="dot"></i><em id="cn2" style="font-style:normal">0 channels</em></span></div>
-        <div class="chs" id="srcs"></div>
+        <span class="np-comp" id="npComp">Cricket</span>
+      </div>
     </div>
 
-    <a class="back" id="bk" href="./">← All matches</a>
-</section>
+    <div class="inner-wrap">
+
+      <div class="section-divider" style="margin-top:26px" role="separator">
+        <div class="section-label">
+          <span class="material-icons-round" aria-hidden="true">sensors</span>
+          <span class="section-label-text">Stream Channels</span>
+          <span class="section-label-count" id="cn2"></span>
+        </div>
+      </div>
+      <div class="channels-grid" id="srcs" role="list"></div>
+
+      <div class="section-divider" role="separator">
+        <div class="section-label">
+          <span class="material-icons-round" aria-hidden="true">info</span>
+          <span class="section-label-text">Match Information</span>
+        </div>
+      </div>
+
+      <div class="match-info-section">
+        <section class="match-card rise" aria-label="Match Information">
+          <div class="mc-body">
+
+            <div class="mc-headrow">
+              <p class="mc-competition"><img class="mc-league-logo" id="mcLeagueLogo" alt="" hidden referrerpolicy="no-referrer"><span id="mcComp">Cricket</span></p>
+              <span class="mc-status-chip" id="mcStatus"><span class="dot" aria-hidden="true"></span><span id="mcStatusText">Live Now</span></span>
+            </div>
+
+            <div class="mc-teams" role="group" aria-label="Teams Playing">
+              <div class="mc-team mc-team-home"><span class="mc-team-name" id="mcHomeName">Home Team</span></div>
+              <div class="mc-vs" aria-hidden="true"><span>VS</span></div>
+              <div class="mc-team mc-team-away"><span class="mc-team-name" id="mcAwayName">Away Team</span></div>
+            </div>
+
+            <div class="mc-meta">
+              <span class="mc-pill"><span class="material-icons-round" aria-hidden="true">event</span><span id="mcDate">Time TBC</span></span>
+            </div>
+
+            <p class="mc-desc" id="mcDesc"></p>
+
+            <div class="mc-footer">
+              <p class="mc-tag">Every match. <span>One home.</span></p>
+              <button class="mc-share" id="miShareNow" type="button" aria-label="Share This Match — Copies The Link And Opens The Share Menu">
+                <span class="material-icons-round" aria-hidden="true">share</span>
+                <span class="ms-label">Share Now</span>
+              </button>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <a class="back" id="bk" href="./"><span class="material-icons-round" aria-hidden="true">arrow_back</span>All Matches</a>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-body">
+
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="MatchCentral Home"><img src="/assets/logo.png?v=3" alt="MatchCentral"></a>
+        <p class="footer-tagline">Every match. One home.</p>
+        <p class="footer-about">Live cricket, football and every other sport — free 24×7 HD streams, full schedules and live updates, all in one place.</p>
+        <a class="tg-btn" href="https://t.me/CnpCare_Bot" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.4 18.2 20c-.2 1.2-.9 1.5-1.9.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L17.6 6c.4-.4-.1-.6-.6-.3L5.5 13 .6 11.5c-1.1-.4-1.2-1.1.3-1.7L20 2.5c.9-.3 1.7.2 1.5.9Z"/></svg>
+          <span>Join Telegram</span>
+        </a>
+      </div>
+
+      <nav class="footer-col" aria-label="Watch Sections">
+        <h3>Watch</h3>
+        <ul>
+          <li><a href="/"><span class="material-icons-round" aria-hidden="true">home</span>Home</a></li>
+          <li><a href="/watch/cricket/"><span class="material-icons-round" aria-hidden="true">sports_cricket</span>Cricket 24×7</a></li>
+          <li><a href="/watch/football/"><span class="material-icons-round" aria-hidden="true">sports_soccer</span>Football 24×7</a></li>
+          <li><a href="/watch/others/"><span class="material-icons-round" aria-hidden="true">sports_handball</span>Other Sports</a></li>
+          <li><a href="/watch/willow/"><span class="material-icons-round" aria-hidden="true">live_tv</span>Willow Cricbuzz</a></li>
+          <li><a href="/watch/fancode/"><span class="material-icons-round" aria-hidden="true">tv</span>FanCode</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Site Information">
+        <h3>Information</h3>
+        <ul>
+          <li><a href="/privacy.html"><span class="material-icons-round" aria-hidden="true">shield</span>Privacy Policy</a></li>
+          <li><a href="/terms.html"><span class="material-icons-round" aria-hidden="true">description</span>Terms of Use</a></li>
+          <li><a href="/disclaimer.html"><span class="material-icons-round" aria-hidden="true">info</span>Disclaimer</a></li>
+          <li><a href="/contact.html"><span class="material-icons-round" aria-hidden="true">mail</span>Contact Us</a></li>
+          <li><a href="#top" class="footer-backtop"><span class="material-icons-round" aria-hidden="true">arrow_upward</span>Back to Top</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <p class="footer-note">MatchCentral does not host, store or upload any video or content on its own servers. We only point people to links that are already publicly available on the internet, so they can be found in one place. Everything belongs to its respective owners, and we mean no harm to anyone&rsquo;s work. If you are an owner and would like something removed, please tell us and we will take it down quickly.</p>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p class="footer-copy">&copy; <span id="yr"></span> MatchCentral &middot; Every match. One home.</p>
+        <div class="footer-legal">
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="/disclaimer.html">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
 </main>
 
-<footer>
-    <p class="fd">We are truly sorry if anything here worries you. MatchCentral does not host, store or upload any video or content on its own servers. We only point people to links that are already publicly available on the internet, so they can be found in one place. Everything belongs to its respective owners, and we mean no harm to anyone's work. If you are an owner and would like something removed, please tell us and we will take it down quickly.</p>
-    <div class="fl">
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Use</a>
-        <a href="/disclaimer.html">Disclaimer</a>
-        <a href="/contact.html">Contact Us</a>
+<!-- WhatsApp popup — shown on every load/refresh; X closes it -->
+<div class="popup-overlay" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+  <div class="popup-box">
+    <button class="popup-close" id="waClose" type="button" aria-label="Close Popup"><b></b><b></b></button>
+    <div class="popup-title" id="waTitle">Follow Us</div>
+    <div class="popup-text">
+      Join our WhatsApp channel
+      <b>CRICKET NEWS POINT</b>
     </div>
-    <p class="fc">© <span id="yr"></span> MatchCentral · Every match. One home.</p>
-</footer>
+    <button class="btn-popup btn-join-main" id="waJoin" type="button">Join Now</button>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/mux.js@7/dist/mux.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/shaka-player@5.3.5/dist/shaka-player.ui.min.js"></script>
@@ -319,17 +624,23 @@ footer{border-top:1px solid rgba(255,255,255,.05);padding:40px var(--pad) calc(2
 const SPORT='cricket',API='https://sonujson-v7.pages.dev/Data/events/cricket.json',
 PROXY='https://stream-sprout-proxy.lovable.app/api/proxy?u=',PROXY_ENCODE=false,
 WA='https://whatsapp.com/channel/0029VaeylYYBPzjVNomWuZ0T',
-POPUNDER_AD_URL='https://capitalhospitals.org/1/90047726b3380c7d92acb8b8d78d864e',LIVE_MAX=432e5,EVERY=6e4;
+POPUNDER_AD_URL='https://capitalhospitals.org/1/90047726b3380c7d92acb8b8d78d864e',LIVE_MAX=432e5,EVERY=6e4,
+PAGE_TITLE='Live Cricket Streaming — Watch Cricket Matches Live Free in HD | MatchCentral',BRAND='MatchCentral';
 const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>{try{const p=new URL(String(u||'').trim());return/^https?:$/.test(p.protocol)?p.href:''}catch(e){return''}};
-const pretty=v=>{let x=String(v==null?'':v).trim();if(!x||/[a-z]/.test(x))return x;x=x.toLowerCase().replace(/(^|[\s/·–—-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());const keep={Icc:'ICC',Ipl:'IPL',Odi:'ODI',T20:'T20',U19:'U19',Usa:'USA',Uae:'UAE',Bcci:'BCCI',Wi:'WI'};return x.replace(/\b(Icc|Ipl|Odi|T20|U19|Usa|Uae|Bcci|Wi)\b/g,m=>keep[m]||m)};
+const pretty=v=>{let x=String(v==null?'':v).trim();if(!x||/[a-z]/.test(x))return x;x=x.toLowerCase().replace(/(^|[\s/·–—-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());const keep={Icc:'ICC',Ipl:'IPL',Odi:'ODI',T20:'T20',T10:'T10',U19:'U19',Usa:'USA',Uae:'UAE',Bcci:'BCCI',Wi:'WI',Ucl:'UCL',Uel:'UEL',Uefa:'UEFA',Fifa:'FIFA',Mls:'MLS',Epl:'EPL',Efl:'EFL',Nba:'NBA',Nfl:'NFL',Nhl:'NHL',Mlb:'MLB',Wwe:'WWE',Ufc:'UFC',Atp:'ATP',Wta:'WTA',F1:'F1',Afc:'AFC',Caf:'CAF',Isl:'ISL',Psl:'PSL',Bbl:'BBL',Wbbl:'WBBL',Cpl:'CPL',Lpl:'LPL',Mlc:'MLC',Wtc:'WTC',Cwc:'CWC',Pk:'PK',Sl:'SL',Ban:'BAN',Ind:'IND',Aus:'AUS',Nz:'NZ',Zim:'ZIM',Afg:'AFG',Ire:'IRE',Sco:'SCO',Ned:'NED',Nam:'NAM',Oman:'OMAN',Nep:'NEP'};return x.replace(/\b(Icc|Ipl|Odi|T20|T10|U19|Usa|Uae|Bcci|Wi|Ucl|Uel|Uefa|Fifa|Mls|Epl|Efl|Nba|Nfl|Nhl|Mlb|Wwe|Ufc|Atp|Wta|F1|Afc|Caf|Isl|Psl|Bbl|Wbbl|Cpl|Lpl|Mlc|Wtc|Cwc|Pk|Sl|Ban|Ind|Aus|Nz|Zim|Afg|Ire|Sco|Ned|Nam|Oman|Nep)\b/g,m=>keep[m]||m)};
 const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
 const dur=ms=>{const s=Math.max(0,Math.floor(ms/1e3));return pad(Math.floor(s/3600))+'h '+pad(Math.floor(s%3600/60))+'m '+pad(s%60)+'s'};
 const cd=ms=>ms>=864e5?Math.floor(ms/864e5)+'d '+Math.floor(ms%864e5/36e5)+'h':dur(ms);
 const parse=(v,z)=>{const t=String(v||'').trim().replace(/\s*IST$/i,'').replace(' ','T');if(!t)return null;const d=new Date(/Z$|[+-]\d\d:?\d\d$/i.test(t)?t:t+z);return isNaN(d)?null:d};
 const day=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(d);
 const fmt=d=>{if(!d)return'Time TBC';const t=day(d),l=t===day(new Date())?'Today':t===day(new Date(Date.now()+864e5))?'Tomorrow':d.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'});return l+' · '+d.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase()+' IST'};
+
+/* ---- per-card neon accents (same palette as the ILT20 event page) ---- */
+const ACCENTS=['#38dcff','#ff943c','#34d399','#a78bfa','#f472b6','#60a5fa','#fbbf24','#2dd4bf','#f87171','#a3e635'];
+const hexToRgba=(hex,alpha)=>{const clean=String(hex||'').replace('#','').trim();if(!/^[0-9a-fA-F]{6}$/.test(clean))return '';return 'rgba('+parseInt(clean.slice(0,2),16)+','+parseInt(clean.slice(2,4),16)+','+parseInt(clean.slice(4,6),16)+','+alpha+')'};
+const av=i=>{const a=ACCENTS[(Number(i)||0)%ACCENTS.length];return '--card-accent:'+a+';--card-accent-soft:'+hexToRgba(a,.13)+';--card-accent-mid:'+hexToRgba(a,.32)+';--card-accent-glow:'+hexToRgba(a,.5)+';--card-accent-line:'+hexToRgba(a,.3)+';'};
 
 /* ---- data ---- */
 const hex=v=>{const h=String(v||'').replace(/[^0-9a-f]/gi,'').toLowerCase();return h.length===32?h:''};
@@ -338,7 +649,7 @@ const parseS=(s,i)=>{
     if(typeof s==='string')s={link:s};if(!s)return null;
     let u=String(s.link||s.url||s.src||s.stream||s.mpd||s.m3u8||'').trim();if(!u)return null;
     let pr='';if(u.includes('|')){const p=u.split('|');u=p.shift().trim();pr=p.join('|')}
-    
+
     let kid='', key='';
     let isMpd = false;
     let typeStr = String(s.type || '').trim();
@@ -362,9 +673,9 @@ const parseS=(s,i)=>{
             if(kp){const x=kp.split(':');kid=hex(x[0]);key=hex(x[1])}
         }
     }
-    
+
     const h=Object.assign({},s.headers&&typeof s.headers==='object'?s.headers:{});if(s.referer||s.referrer)h.Referer=s.referer||s.referrer;
-    
+
     return {
         id: String(s.id||i+1),
         title: s.title||s.name||'',
@@ -382,23 +693,23 @@ const norm=i=>{const e=i.event||{};return{raw:i,id:String(i.id||i.matchId||i.mat
  st:parse(e.startTimeIST||i.startTime||i.start_time,'+05:30')||parse(e.startTimeUTC,'Z'),en:parse(e.endTimeIST,'+05:30')||parse(e.endTimeUTC,'Z'),js:String(i.status||e.status||'').toLowerCase()}};
 const status=(m,n=Date.now())=>{const s=m.st&&+m.st,e=m.en&&+m.en;if(/end|finish|complete/.test(m.js))return'ended';if(e&&n>=e)return'ended';
  if(s&&n>=s)return!e&&n-s>LIVE_MAX?'ended':'live';return/live|progress/.test(m.js)?'live':'upcoming'};
-let EV=[],CUR=null,S=[],CI=0;
+let EV=[],CUR=null,S=[],CI=0,F='all';
 const getRaw=()=>{try{return JSON.parse(localStorage.getItem('mc:'+SPORT)||'[]')}catch(e){return[]}};
 const setEv=a=>{EV=a.filter(x=>x&&typeof x==='object').map(norm).filter(m=>m.id)};
 const fetchEv=async()=>{try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),a=Array.isArray(d)?d:d.events||d.matches||(d.data&&d.data.events)||[];
  setEv(a);try{localStorage.setItem('mc:'+SPORT,JSON.stringify(a))}catch(e){}return true}catch(e){return false}};
 
 /* ---- markup ---- */
-const orb=(u,n)=>`<div class="orb"><b>${esc(ini(n))}</b>${u?`<img src="${esc(u)}" alt="${esc(pretty(n))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;
-const vis=(m,s,big)=>`<div class="vis${big?' big':''}"><div class="top"><span class="chip lgc">${m.ll?`<img src="${esc(m.ll)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(pretty(m.lg||m.cat))}</span><span class="chip s ${s}">${s==='live'?'Live':s==='ended'?'Finished':'Upcoming'}</span></div><div class="teams"><div class="tm">${orb(m.fa,m.a)}<span>${esc(pretty(m.a))}</span></div><div class="vs">Vs</div><div class="tm">${orb(m.fb,m.b)}<span>${esc(pretty(m.b))}</span></div></div></div>`;
-const meta=(m,s)=>{const t=m.st?+m.st:'';return s==='live'?`<span class="ts live">Live for</span><time class="dur" data-k="l" data-t="${t}">${t?dur(Date.now()-t):'Now'}</time>`
+const orb=(u,n)=>`<div class="orb"><b>${esc(ini(n))}</b>${u?`<img src="${esc(u)}" alt="${esc(pretty(n))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;
+const stChip=s=>s==='live'?'<span class="chip st live">Live</span>':s==='upcoming'?'<span class="chip st up">Upcoming</span>':'<span class="chip st ended">Finished</span>';
+const art=(m,s)=>`<div class="card-art"><div class="top"><span class="chip lgc">${m.ll?`<img src="${esc(m.ll)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(pretty(m.lg||m.cat))}</span>${stChip(s)}</div><div class="ca-teams"><div class="tm">${orb(m.fa,m.a)}<span class="nm">${esc(pretty(m.a))}</span></div><span class="vs-b" aria-hidden="true"><span>VS</span></span><div class="tm">${orb(m.fb,m.b)}<span class="nm">${esc(pretty(m.b))}</span></div></div></div>`;
+const meta=(m,s)=>{const t=m.st?+m.st:'';return s==='live'?`<span class="ts live"><i class="dot" aria-hidden="true"></i>Live For</span><time class="dur" data-k="l" data-t="${t}">${t?dur(Date.now()-t):'Now'}</time>`
  :s==='upcoming'?`<span class="ts up">Starts <b data-k="u" data-t="${t}"></b></span><time>${fmt(m.st)}</time>`
- :`<span class="ts">Finished</span><time>${m.en?fmt(m.en):'Ended'}${m.st&&m.en?' · Ran '+dur(m.en-m.st).slice(0,7):''}</time>`};
-const card=(m,s)=>{m.s0=s;return`<a class="card ${s}" href="?id=${encodeURIComponent(m.id)}">${vis(m,s)}<div class="info"><p class="lg">${esc(pretty(m.title))}</p><div class="foot"><div class="meta">${meta(m,s)}</div>${s==='live'?'<span class="go">▶ Watch Now</span>':''}</div></div></a>`};
+ :`<span class="ts">Finished</span><time>${m.en?fmt(m.en):'Ended'}</time>`};
+const card=(m,i,s)=>{m.s0=s;return`<a class="card rise" style="${av(i)}animation-delay:${(i%8)*60}ms" href="?id=${encodeURIComponent(m.id)}" aria-label="${esc(pretty(m.a))} vs ${esc(pretty(m.b))} — watch live">${art(m,s)}<div class="card-info"><p class="lg">${esc(pretty(m.title)||pretty(m.lg||m.cat))}</p><div class="foot"><div class="meta">${meta(m,s)}</div>${s==='live'?'<span class="go"><span class="material-icons-round" aria-hidden="true">play_arrow</span>Watch Now</span>':s==='upcoming'?'<span class="go soon">Coming Soon</span>':''}</div></div></a>`};
 const tick=()=>{const n=Date.now();document.querySelectorAll('[data-k]').forEach(e=>{const t=+e.dataset.t;if(!t)return;e.textContent=e.dataset.k==='l'?dur(n-t):t>n?'in '+cd(t-n):'Starting now'});document.querySelectorAll('[data-next-countdown]').forEach(e=>{const t=+e.dataset.t;if(t)e.textContent=t>n?'Starts in '+cd(t-n):'Starting now'})};
 
 /* ---- list ---- */
-let F='all';
 const LBL={live:'Live Now',upcoming:'Upcoming',ended:'Finished'};
 const group=(list)=>{const n=Date.now(),g={live:[],upcoming:[],ended:[]},k=m=>m.st?+m.st:9e15;list.forEach(m=>g[status(m,n)].push(m));
  g.live.sort((a,b)=>k(a)-k(b));g.upcoming.sort((a,b)=>k(a)-k(b));g.ended.sort((a,b)=>k(b)-k(a));return g};
@@ -406,13 +717,13 @@ const draw=()=>{if(CUR)return paint();const g=group(EV),c=x=>g[x].length;
  // Only Live + Upcoming are listed. Finished/recent matches are intentionally not rendered.
  const total=c('live')+c('upcoming');
  $('bar').innerHTML=[['all','All',total],['live','Live',c('live')],['upcoming','Upcoming',c('upcoming')]].map(x=>`<button type="button" class="pill${F===x[0]?' on':''}" data-f="${x[0]}">${x[1]}<b>${x[2]}</b></button>`).join('')+`<span class="upd">Updated ${new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase()} IST</span>`;
- const nx=g.upcoming[0],nt=$('note');nt.hidden=!!c('live');if(!nt.hidden){nt.className='note next-event';nt.innerHTML=nx?`<span class="clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Next Live Event: ${esc(pretty(nx.a))} Vs ${esc(pretty(nx.b))}<strong data-next-countdown data-t="${nx.st?+nx.st:''}">${nx.st?'Starts in '+cd(nx.st-Date.now()):'Start time will be announced soon'}</strong></span>`:`<span class="clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>No Live Event Right Now<strong>Please check back soon</strong></span>`}
- const h=['live','upcoming'].filter(k=>(F==='all'||F===k)&&c(k)).map(k=>`<div class="sec"><h2>${k==='live'?'<i class="dot"></i>':''}${LBL[k]} <small>${c(k)} match${c(k)>1?'es':''}</small></h2><div class="grid">${g[k].map(m=>card(m,k)).join('')}</div></div>`).join('');
- $('out').innerHTML=h||'<div class="empty" style="margin-top:20px">No live or upcoming matches right now.</div>';tick()};
+ const nx=g.upcoming[0],nt=$('note');nt.hidden=!!c('live');if(!nt.hidden){nt.className='note next-event';nt.innerHTML=nx?`<span class="clock"><span class="material-icons-round" aria-hidden="true">schedule</span></span><span class="txt">Next Live Event: ${esc(pretty(nx.a))} vs ${esc(pretty(nx.b))}<strong data-next-countdown data-t="${nx.st?+nx.st:''}">${nx.st?'Starts in '+cd(nx.st-Date.now()):'Start time will be announced soon'}</strong></span>`:`<span class="clock"><span class="material-icons-round" aria-hidden="true">schedule</span></span><span class="txt">No live event right now<strong>Please check back soon</strong></span>`}
+ const h=['live','upcoming'].filter(k=>(F==='all'||F===k)&&c(k)).map(k=>`<div class="sec"><div class="section-divider" role="separator"><div class="section-label">${k==='live'?'<i class="dot" aria-hidden="true"></i>':''}<span class="material-icons-round" aria-hidden="true">${k==='live'?'sensors':'schedule'}</span><span class="section-label-text">${LBL[k]}</span><span class="section-label-count">${c(k)} Match${c(k)>1?'es':''}</span></div></div><div class="grid">${g[k].map((m,idx)=>card(m,idx,k)).join('')}</div></div>`).join('');
+ $('out').innerHTML=h||'<div class="empty">No live or upcoming matches right now.<br>Please check back soon.</div>';tick()};
 
 /* ---- player ---- */
 let P=null,tok=0,hdr=null,org='';
-const msg=t=>{const o=$('ov'),x=$('ovText');if(x)x.textContent=t||'';o.hidden=!t;o.classList.toggle('error',!!t&&!/loading|retrying/i.test(t))};
+const msg=t=>{const o=$('ov'),x=$('ovText');if(x)x.textContent=t||'';o.hidden=!t;o.classList.toggle('error',!!t&&!/loading|retrying|shortly/i.test(t))};
 const ratioLabel=(w,h)=>{if(!w||!h)return'—';const r=w/h,named={'16:9':16/9,'4:3':4/3,'21:9':21/9,'1:1':1,'9:16':9/16,'3:2':3/2};let best='—',d=.025;Object.keys(named).forEach(k=>{const n=Math.abs(named[k]-r);if(n<d){d=n;best=k}});return best==='—'?r.toFixed(2)+':1':best};
 const injectFitControl=(container,video)=>{const panel=container.querySelector('.shaka-controls-button-panel');if(!panel||panel.querySelector('.sp-fit-btn'))return!!panel;const fits=['contain','fill','cover'],labels={contain:'Fit',fill:'Fill',cover:'Zoom'},btn=document.createElement('button');let idx=0,current='—';btn.className='sp-btn sp-fit-btn';btn.type='button';btn.setAttribute('aria-label','Cycle Video Fit Mode');btn.innerHTML='<span class="fit-pill">—</span>';const anchor=panel.querySelector('.shaka-fullscreen-button');anchor?panel.insertBefore(btn,anchor):panel.appendChild(btn);const apply=i=>{idx=i;const mode=fits[i];video.classList.remove('mode-fill','mode-cover');btn.classList.remove('mode-fill','mode-cover');if(mode!=='contain'){video.classList.add('mode-'+mode);btn.classList.add('mode-'+mode)}btn.title='Video Fit: '+labels[mode];btn.querySelector('.fit-pill').textContent=mode==='contain'?current:labels[mode]};const update=()=>{if(video.videoWidth){current=ratioLabel(video.videoWidth,video.videoHeight);if(idx===0)btn.querySelector('.fit-pill').textContent=current}};btn.onclick=e=>{e.stopPropagation();apply((idx+1)%fits.length)};video.addEventListener('loadedmetadata',update);video.addEventListener('resize',update);apply(0);return true};
 const ensure=async()=>{if(P)return P;await new Promise(r=>{let n=0;(function c(){$('shell').clientWidth||n++>40?r():requestAnimationFrame(c)})()});
@@ -423,9 +734,9 @@ const ensure=async()=>{if(P)return P;await new Promise(r=>{let n=0;(function c()
   const ui=new shaka.ui.Overlay(P,$('shell'),$('v'));
   ui.configure({
    controlPanelElements:['play_pause','mute','volume','time_and_duration','spacer','quality','picture_in_picture','fullscreen'],
-   seekBarColors:{base:'#000000',buffered:'#F52545',played:'#0AAD2B'},
-   volumeBarColors:{base:'#000000',level:'#0AAD2B'},
-   playbackRateBarColors:{base:'#000000',level:'#0AAD2B'}
+   seekBarColors:{base:'#1a1e24',buffered:'#3d4754',played:'#ff943c'},
+   volumeBarColors:{base:'#1a1e24',level:'#ff943c'},
+   playbackRateBarColors:{base:'#1a1e24',level:'#ff943c'}
   });
   let tries=0;(function addFit(){if(injectFitControl($('shell'),$('v')))return;if(++tries<8)setTimeout(addFit,120)})();
  }catch(e){$('v').controls=true}return P};
@@ -433,20 +744,20 @@ const mark=c=>{const b=$('srcs').children[CI];if(b)b.classList.add(c)};
 let A=null;
 const attempts=s=>{const a=[[0,0]];if(s.kid)a.push([0,1]);a.push([1,0]);if(s.kid)a.push([1,1]);return a};
 const fail=t=>{if(!A||A.t!==t||A.f)return;A.f=1;if(A.n+1<attempts(A.s).length)return play(A.s,A.n+1);mark('bad');
- msg(CUR&&status(CUR)==='upcoming'?'Match has not started yet — the stream may go live shortly. Try again soon.':'Channel '+A.s.id+' could not be played. Please try another channel.')};
+ msg(CUR&&status(CUR)==='upcoming'?'Match has not started yet — the stream may go live shortly. Please check back soon.':'Channel '+A.s.id+' could not be played. Please try another channel.')};
 
 const play=async(s,n)=>{
     const t=++tok,at=attempts(s),px=at[n][0],sw=at[n][1];A={s,n,t,f:0};
     const url=px?PROXY+(PROXY_ENCODE||/[&#]/.test(s.url)?encodeURIComponent(s.url):s.url):s.url;
-    msg(px?'Connecting to backup…':n?'Reconnecting…':'Loading Stream…');
-    
+    msg(px?'Connecting to backup…':n?'Reconnecting…':'Loading Stream');
+
     hdr=s.h;try{org=hdr?new URL(url,location.href).origin:''}catch(e){org=''}
-    
+
     try{
         const p=await ensure();if(t!==tok)return;
         const rp={maxAttempts:2,baseDelay:500,backoffFactor:2,fuzzFactor:.5,timeout:20000};
         const kid=sw?s.key:s.kid, key=sw?s.kid:s.key;
-        
+
         let drmConfig = { servers: {} };
         if (kid && key) {
             drmConfig.clearKeys = { [kid]: key };
@@ -456,7 +767,6 @@ const play=async(s,n)=>{
             drm: drmConfig,
             manifest: {
                 defaultPresentationDelay: 4,
-                ignoreTextStreamFailures: true,
                 dash: { ignoreMinBufferTime: true },
                 retryParameters: rp
             },
@@ -464,14 +774,15 @@ const play=async(s,n)=>{
                 bufferingGoal: 10,
                 rebufferingGoal: 2,
                 bufferBehind: 20,
+                ignoreTextStreamFailures: true,
                 retryParameters: rp
             },
             abr: { enabled: true }
         });
-        
-        const mime = /\.mpd(?:[?#]|$)/i.test(s.url) ? 'application/dash+xml' : 
+
+        const mime = /\.mpd(?:[?#]|$)/i.test(s.url) ? 'application/dash+xml' :
                      /\.m3u8(?:[?#]|$)/i.test(s.url) ? 'application/x-mpegURL' : null;
-                     
+
         await p.load(url, null, mime);
         if(t!==tok)return;
         msg('');
@@ -483,18 +794,38 @@ const play=async(s,n)=>{
     }
 };
 
-const pick=(i,push)=>{const s=S[i];if(!s)return;CI=i;[...$('srcs').children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.remove('bad')});
+const pick=(i,push)=>{const s=S[i];if(!s)return;CI=i;[...$('srcs').children].forEach((b,k)=>{b.classList.toggle('is-active',k===i);b.classList.remove('bad')});
+ $('npChannel').textContent=pretty(s.title||'Channel '+s.id);
  if(push&&CUR.id)history.replaceState(null,'','?id='+encodeURIComponent(CUR.id)+'&src='+encodeURIComponent(s.id));play(s,0)};
-const abbr=(s)=>{const w=String(s.title||'').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).filter(Boolean);return(w.length>1?w.slice(0,3).map(x=>x[0]).join(''):(w[0]||'').slice(0,3)||s.id).toUpperCase()};
-const build=()=>{$('srcs').innerHTML=S.map((s,i)=>`<button class="ch" type="button" data-i="${i}"><span class="bg">${esc(abbr(s))}</span><span>${esc(pretty(s.title||'Channel '+s.id))}<small>${esc(s.type)}</small></span></button>`).join('');
-$('cn2').textContent=S.length+' channel'+(S.length===1?'':'s');
- if(!S.length)msg(status(CUR)==='upcoming'?'Stream will be available shortly before the match starts.':'No stream sources are listed for this match.')};
-const subl=(m,s)=>(s==='live'?`<time data-k="l" data-t="${m.st?+m.st:''}"></time>`:s==='upcoming'?`<span>Starts <b data-k="u" data-t="${m.st?+m.st:''}"></b></span><span>${fmt(m.st)}</span>`:`<span>${m.en?fmt(m.en):'Ended'}</span>`)+(m.lg?`<span>${esc(pretty(m.lg))}</span>`:'');
+const chipFor=s=>s.type==='HLS'?'HD Stream':s.type;
+const build=()=>{$('srcs').innerHTML=S.map((s,i)=>`<button class="ch-card rise" type="button" data-i="${i}" style="${av(i+2)}animation-delay:${i*70}ms" title="${esc(pretty(s.title||'Channel '+s.id))}" aria-label="${esc(pretty(s.title||'Channel '+s.id))} — play this stream"><span class="ch-inner"><span class="ch-name">${esc(pretty(s.title||'Channel '+s.id))}</span><span class="ch-chip ch-chip-default">${esc(chipFor(s))}</span><span class="ch-chip ch-chip-live"><i class="np-dot" aria-hidden="true"></i>Now Playing</span></span></button>`).join('');
+ $('cn2').textContent=S.length+(S.length===1?' Channel':' Channels');
+ if(!S.length)msg(status(CUR)==='upcoming'?'Match has not started yet — the stream may go live shortly. Please check back soon.':'No stream sources are listed for this match.')};
 
-const paint=()=>{const s=status(CUR);CUR.s0=s;$('panel').innerHTML=`${orb(CUR.fa,CUR.a)}<div class="mx"><h1 class="pt">${esc(pretty(CUR.title))}</h1><div class="sub"><span class="chip s ${s}">${s==='live'?'Live':s==='ended'?'Finished':'Upcoming'}</span>${subl(CUR,s)}</div></div>${orb(CUR.fb,CUR.b)}`;
+/* ---- match info card + header scoreboard ---- */
+const DESCS={
+ cricket:(a,b,l)=>`Watch ${a} take on ${b}${l?` in this ${l} fixture`:''}, streaming live in HD on MatchCentral. Multiple HD channels stay online from the first ball to the last, so every wicket, boundary and big review lands straight in your browser — free, instant and without any sign-up. Share the link with friends and enjoy the match together.`,
+ football:(a,b,l)=>`Follow ${a} versus ${b}${l?` in the ${l}`:''} live from kick-off to the final whistle. Several HD streams keep every goal, tackle and turning point in view for the full ninety minutes and beyond — free on MatchCentral, with no sign-up and no waiting. Share the link and watch the game together.`,
+ others:(a,b,l)=>`${a} meet ${b}${l?` in this ${l} event`:''}, with every moment live in HD on MatchCentral. From the opening seconds to the final result, multiple HD channels keep you covered — free, instant and straight in your browser. Share the link and enjoy the action together.`};
+const buildDesc=m=>{const a=pretty(m.a),b=pretty(m.b),l=pretty(m.lg||'');return DESCS['cricket'](a,b,l)};
+
+const paint=()=>{const s=status(CUR);CUR.s0=s;
+ const comp=pretty(CUR.lg||CUR.cat)||'Cricket';
+ $('mcComp').textContent=comp;$('npComp').textContent=comp;
+ const ll=$('mcLeagueLogo');
+ if(CUR.ll){ll.hidden=false;ll.onerror=()=>{ll.hidden=true};ll.src=CUR.ll}else{ll.removeAttribute('src');ll.hidden=true}
+ $('mcHomeName').textContent=pretty(CUR.a);$('mcAwayName').textContent=pretty(CUR.b);
+ $('mcDate').textContent=fmt(CUR.st);
+ const chip=$('mcStatus');
+ chip.className='mc-status-chip'+(s==='live'?'':s==='upcoming'?' st-up':' st-ended');
+ $('mcStatusText').textContent=s==='live'?'Live Now':s==='upcoming'?'Upcoming':'Finished';
+ $('mcDesc').textContent=buildDesc(CUR);
+ $('htName').hidden=true;$('htScore').hidden=false;
+ $('htHome').textContent=pretty(CUR.a);$('htAway').textContent=pretty(CUR.b);
  tick()};
 
-const open=()=>{$('list').hidden=true;$('play').hidden=false;$('bk').href=location.pathname;document.title=CUR.name+' Live Stream | MatchCentral';$('robots').content='noindex, follow';
+const open=()=>{$('list').hidden=true;$('play').hidden=false;$('bk').href=location.pathname;
+ document.title=(pretty(CUR.title)||'Live Match')+' — Live Stream | MatchCentral';$('robots').content='noindex, follow';
  build();paint();
  // Only the match being played is shown on this screen — no other/recent matches.
  // Auto-play: with only ?id= (no server/src chosen) the FIRST stream starts automatically.
@@ -502,13 +833,25 @@ const open=()=>{$('list').hidden=true;$('play').hidden=false;$('bk').href=locati
  let i=w?S.findIndex(s=>s.id===w):-1;
  if(i<0)i=0;
  if(S.length)pick(i,false);
-};
+ window.scrollTo(0,0)};
+
+/* ---- Share Now: opens the device share options and copies the page link in the same tap ---- */
+const legacyCopy=text=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(err){ok=false}document.body.removeChild(ta);return ok};
+const copyPageLink=url=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).catch(()=>legacyCopy(url));return}legacyCopy(url)};
+$('miShareNow').addEventListener('click',()=>{
+ const url=window.location.href;
+ const shareText=CUR?`Watch ${pretty(CUR.a)} vs ${pretty(CUR.b)} live free on MatchCentral`:'Watch live sports free on MatchCentral — every match, one home.';
+ copyPageLink(url);
+ const btn=$('miShareNow'),label=btn.querySelector('.ms-label'),icon=btn.querySelector('.material-icons-round');
+ if(label&&!btn.dataset.busy){btn.dataset.busy='1';label.textContent='Link Copied';if(icon)icon.textContent='check';
+  window.setTimeout(()=>{label.textContent='Share Now';if(icon)icon.textContent='share';delete btn.dataset.busy},1800)}
+ if(navigator.share)navigator.share({title:document.title,text:shareText,url:url}).catch(()=>{})});
 
 /* ---- boot ---- */
 const refresh=async()=>{if(!await fetchEv())return;if(CUR&&CUR.id){const n=EV.find(m=>m.id===CUR.id);if(n){const had=S.length;CUR=n;S=streamsOf(n);if(!had&&S.length){msg('');build();pick(0,true)}}}draw()};
 document.addEventListener('DOMContentLoaded',async()=>{
  $('yr').textContent=new Date().getFullYear();
- 
+
  // WhatsApp popup — appears on every refresh. The ad script is preloaded,
  // but it is injected only after the popup has completely closed.
  const waModal=$('waModal');
@@ -533,7 +876,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  if(jb){jb.style.background=sch.bg;jb.style.color=sch.color}
  if(waModal)waModal.classList.add('open'); // show on every refresh
 
- // Slide menu (drawer) — same behaviour as the MatchCentral landing page.
+ // Slide menu (drawer).
  const drawer=$('drawer'),scrim=$('scrim'),hamburger=$('hamburger'),dclose=$('dclose'),drSearch=$('drSearch');
  let dOpen=false,lastFocus=null;
  const openDrawer=()=>{if(dOpen)return;dOpen=true;lastFocus=document.activeElement;try{drawer.inert=false}catch(e){}drawer.setAttribute('aria-hidden','false');hamburger.setAttribute('aria-expanded','true');drawer.classList.add('open');scrim.classList.add('open');hamburger.classList.add('active');document.documentElement.classList.add('lock');setTimeout(()=>{if(dclose)dclose.focus({preventScroll:true})},60)};
@@ -543,20 +886,25 @@ document.addEventListener('DOMContentLoaded',async()=>{
  drawer.addEventListener('click',e=>{const acc=e.target.closest('.dr-acc');if(acc){const o=acc.getAttribute('aria-expanded')!=='true';acc.setAttribute('aria-expanded',String(o));const sub=$('drSub');if(sub)sub.classList.toggle('open',o);return}if(e.target.closest('a'))closeDrawer()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeWa()}});
  drawer.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...drawer.querySelectorAll('a[href],button,input')].filter(el=>el.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
- if(drSearch)drSearch.addEventListener('input',()=>{const q=drSearch.value.trim().toLowerCase();drawer.querySelectorAll('.dr-item').forEach(it=>{if(it.classList.contains('dr-acc'))return;it.style.display=(!q||it.textContent.toLowerCase().includes(q))?'':'none'});drawer.querySelectorAll('.dr-sub-item').forEach(it=>{it.style.display=(!q||it.textContent.toLowerCase().includes(q))?'':'none'});const sub=$('drSub'),sep=drawer.querySelector('.dr-sep');if(sub)sub.style.display=q?'none':'';if(sep)sep.style.display=q?'none':''});
+ if(drSearch)drSearch.addEventListener('input',()=>{const q=drSearch.value.trim().toLowerCase();drawer.querySelectorAll('.dr-item').forEach(it=>{if(it.classList.contains('dr-acc'))return;it.style.display=(!q||it.textContent.toLowerCase().includes(q))?'':'none'});drawer.querySelectorAll('.dr-sub-item').forEach(it=>{it.style.display=(!q||it.textContent.toLowerCase().includes(q))?'':'none'});const sub=$('drSub'),sep=drawer.querySelector('.dr-sep'),acc=drawer.querySelector('.dr-acc');if(sub)sub.classList.toggle('open',!!q);if(acc)acc.style.display=q?'none':'';if(sep)sep.style.display=q?'none':''});
+
+ // Scroll progress (same as the event pages).
+ const bar=$('cnScrollProgress');let tickQ=false;
+ const updBar=()=>{const st=window.pageYOffset||document.documentElement.scrollTop||0,max=(document.documentElement.scrollHeight-window.innerHeight)||1;bar.style.width=(Math.min(1,st/max)*100)+'%';tickQ=false};
+ window.addEventListener('scroll',()=>{if(tickQ)return;tickQ=true;window.requestAnimationFrame(updBar)},{passive:true});updBar();
 
  const um=e=>{if(e.target.closest&&e.target.closest('.shaka-controls-container'))return;$('v').muted=false;['pointerdown','touchstart','keydown'].forEach(n=>document.removeEventListener(n,um,true))};['pointerdown','touchstart','keydown'].forEach(n=>document.addEventListener(n,um,true));
  $('bar').onclick=e=>{const b=e.target.closest('[data-f]');if(b){F=b.dataset.f;draw()}};
- $('srcs').onclick=e=>{const b=e.target.closest('.ch');if(b)pick(+b.dataset.i,true)};
+ $('srcs').onclick=e=>{const b=e.target.closest('.ch-card');if(b)pick(+b.dataset.i,true)};
  setInterval(tick,1e3);setInterval(()=>{if(EV.some(m=>m.s0&&m.s0!==status(m))||(CUR&&CUR.s0!==status(CUR)))draw()},15e3);
  if(Q.get('url')){CUR={id:'',title:'Direct stream',name:'Direct stream',cat:'Stream',a:'Direct',b:'Stream',fa:'',fb:'',st:null,en:null,js:'live'};
   S=[parseS({url:Q.get('url'),keys:Q.get('keys')||'',keyId:Q.get('keyId')||'',key:Q.get('key')||''},0)].filter(Boolean);open();return}
  setEv(getRaw());const id=(Q.get('id')||'').trim();if(EV.length&&!id)draw();
  const ok=await fetchEv();
  if(!ok&&!EV.length){$('out').innerHTML='<div class="empty"><p>Unable to load matches right now.</p><button class="mini" type="button" onclick="location.reload()">Retry</button></div>';return}
- if(id){const m=EV.find(x=>x.id===id);if(m){CUR=m;S=streamsOf(m);open()}else{$('note').hidden=false;$('note').textContent='Match '+id+' was not found. Showing all matches.';draw()}}else draw();
+ if(id){const m=EV.find(x=>x.id===id);if(m){CUR=m;S=streamsOf(m);open()}else{$('note').hidden=false;$('note').textContent='Match not found — showing all matches.';draw()}}else draw();
  setInterval(refresh,EVERY)});
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a55e0356d8877a18',t:'MTc5MzkwNDMwMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a55e0356d8877a18',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
