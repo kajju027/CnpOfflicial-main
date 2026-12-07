@@ -264,6 +264,21 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
+      "tournament": "International League T20 2026",
+      "homeTeam": {
+        "name": "MI Emirates",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "awayTeam": {
+        "name": "Gulf Giants",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251070_53162_MIE_GG_FC-APP.jpg",
+      "date": "07 December 2026 - 8:00 PM",
+      "colors": "orange",
+      "watchUrl": "/home/live/ilt20.html"
+    },
+    {
       "tournament": "Bangladesh Tour Of SouthAfrica 2026",
       "homeTeam": {
         "name": "South Africa",
@@ -280,21 +295,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "text": "#04222b"
       },
       "watchUrl": "/home/live/sa-vs-ban.html"
-    },
-    {
-      "tournament": "International League T20 2026",
-      "homeTeam": {
-        "name": "MI Emirates",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "awayTeam": {
-        "name": "Gulf Giants",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251070_53162_MIE_GG_FC-APP.jpg",
-      "date": "07 December 2026 - 8:00 PM",
-      "colors": "orange",
-      "watchUrl": "/home/live/ilt20.html"
     }
   ];
 }
