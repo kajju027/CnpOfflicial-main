@@ -293,6 +293,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       },
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251070_53162_MIE_GG_FC-APP.jpg",
       "date": "07 December 2026 - 8:00 PM",
+      "colors": "orange",
       "watchUrl": "/home/live/ilt20.html"
     }
   ];
