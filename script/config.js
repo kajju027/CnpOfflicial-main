@@ -289,7 +289,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
       },
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/SA_vs_BAN_ODI_2026_FC-App.jpg",
-      "date": "07 December 2026, 05:00 PM",
+      "date": "10 December 2026, 09:00 PM",
       "colors": {
         "bg": "#38dcff",
         "text": "#04222b"
