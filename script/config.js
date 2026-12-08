@@ -266,15 +266,15 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
     {
       "tournament": "International League T20 2026",
       "homeTeam": {
-        "name": "MI Emirates",
+        "name": "Dubai Capitals",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
       "awayTeam": {
-        "name": "Gulf Giants",
+        "name": "Sharjah Warriorz",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251070_53162_MIE_GG_FC-APP.jpg",
-      "date": "07 December 2026 - 8:00 PM",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251071_53162_DC_SW_FC-APP.jpg",
+      "date": "08 December 2026 - 8:00 PM",
       "colors": "orange",
       "watchUrl": "/home/live/ilt20.html"
     },
