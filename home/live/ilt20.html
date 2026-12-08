@@ -991,6 +991,82 @@
       html { scroll-behavior: auto; }
       .ch-card.is-active::before { animation: none; }
     }
+    .promo-box {
+      width: 100%;
+      margin: 0;
+      padding: 14px 0 2px;
+    }
+    .promo-link {
+      position: relative;
+      display: block;
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      transition: transform .22s var(--ease), border-color .22s var(--ease);
+    }
+    .promo-link:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.24); }
+    .promo-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .promo-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 5;
+      max-height: 300px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .promo-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .promo-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.82);
+      background: rgba(10,12,16,0.55);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .promo-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      background: #0d0f13;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .promo-note {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .promo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--cyan-soft);
+    }
+    .promo-cta svg { width: 14px; height: 14px; }
   </style>
 
   <script>
@@ -1015,7 +1091,7 @@
       "options": {
         "popunderEnabled": true,
         "ads": true,
-        "promo": false,
+        "promo": true,
         "promoImage": "https://freecricket.pages.dev/balaji99.jpg",
         "promoLink": "https://matchcentral.in/balaji99",
         "waBg": "#fbbf24",
@@ -1097,6 +1173,19 @@
         <span class="np-comp" id="npCompetition">International League T20 2026</span>
       </div>
     </div>
+
+    <aside class="promo-box" aria-label="Advertisement">
+      <a class="promo-link" href="https://matchcentral.in/balaji99" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="promo-media">
+          <img src="https://freecricket.pages.dev/balaji99.jpg" alt="Advertisement" loading="lazy" decoding="async" width="1600" height="500" />
+          <span class="promo-tag">Advertisement</span>
+        </span>
+        <span class="promo-strip">
+          <span class="promo-note">Play On The Website &amp; Win Money</span>
+          <span class="promo-cta">Play Now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </a>
+    </aside>
 
     <div class="inner-wrap">
 
