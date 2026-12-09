@@ -276,8 +276,8 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "poster": "https://imgh.in/host/nfj8gf",
       "date": "09 December 2026 - 7:30 PM",
       "colors": {
-        "bg": "#38dcff",
-        "text": "#04222b"
+        "bg": "#a3e635",
+        "text": "#142200"
       },
       "watchUrl": "/home/live/aus-vs-nz.html"
     },
