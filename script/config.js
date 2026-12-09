@@ -275,10 +275,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       },
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/Australia-vs-New-Zealand-Test-Series-Sprty_1796745573362.png",
       "date": "09 December 2026 - 7:30 PM",
-      "colors": {
-        "bg": "#38dcff",
-        "text": "#04222b"
-      },
+      "colors": "orange",
       "watchUrl": "/home/live/aus-vs-nz.html"
     },
     {
