@@ -289,7 +289,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
       "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251072_53162_SW_ADKR_FC-APP.jpg",
-      "date": "09 December 2026 - 8:00 PM",
+      "date": "10 December 2026 - 8:00 PM",
       "colors": "orange",
       "watchUrl": "/home/live/ilt20.html"
     },
