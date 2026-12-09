@@ -274,7 +274,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
       },
       "poster": "https://imgh.in/host/nfj8gf",
-      "date": "09 December 2026 - 7:30 PM",
+      "date": "09 December 2026 - 7:30 AM",
       "colors": {
         "bg": "#a3e635",
         "text": "#142200"
