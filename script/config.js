@@ -264,6 +264,21 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
+      "tournament": "International League T20 2026",
+      "homeTeam": {
+        "name": "Sharjah Warriorz",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "awayTeam": {
+        "name": "Abu Dhabi Knight Riders",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251072_53162_SW_ADKR_FC-APP.jpg",
+      "date": "09 December 2026 - 8:00 PM",
+      "colors": "orange",
+      "watchUrl": "/home/live/ilt20.html"
+    },
+    {
       "tournament": "New Zealand tour of Australia, 2026-27",
       "homeTeam": {
         "name": "Australia",
@@ -280,21 +295,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "text": "#142200"
       },
       "watchUrl": "/home/live/aus-vs-nz.html"
-    },
-    {
-      "tournament": "International League T20 2026",
-      "homeTeam": {
-        "name": "Sharjah Warriorz",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "awayTeam": {
-        "name": "Abu Dhabi Knight Riders",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251072_53162_SW_ADKR_FC-APP.jpg",
-      "date": "09 December 2026 - 8:00 PM",
-      "colors": "orange",
-      "watchUrl": "/home/live/ilt20.html"
     },
     {
       "tournament": "Bangladesh Tour Of SouthAfrica 2026",
