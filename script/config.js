@@ -264,6 +264,21 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
+      "tournament": "New Zealand tour of Australia, 2026-27",
+      "homeTeam": {
+        "name": "Australia",
+        "logo": "https://flagpedia.net/data/flags/w1160/au.webp"
+      },
+      "awayTeam": {
+        "name": "New Zealand",
+        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
+      },
+      "poster": "https://imgh.in/host/nfj8gf",
+      "date": "11 December 2026 - 7:30 AM",
+      "colors": "green",
+      "watchUrl": "/home/live/aus-vs-nz.html"
+    },
+    {
       "tournament": "Bangladesh Tour Of SouthAfrica 2026",
       "homeTeam": {
         "name": "South Africa",
@@ -291,21 +306,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "date": "10 December 2026 - 8:00 PM",
       "colors": "orange",
       "watchUrl": "/home/live/ilt20.html"
-    },
-    {
-      "tournament": "New Zealand tour of Australia, 2026-27",
-      "homeTeam": {
-        "name": "Australia",
-        "logo": "https://flagpedia.net/data/flags/w1160/au.webp"
-      },
-      "awayTeam": {
-        "name": "New Zealand",
-        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
-      },
-      "poster": "https://imgh.in/host/nfj8gf",
-      "date": "11 December 2026 - 7:30 AM",
-      "colors": "green",
-      "watchUrl": "/home/live/aus-vs-nz.html"
     }
   ];
 }
