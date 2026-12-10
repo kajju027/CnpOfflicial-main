@@ -264,31 +264,16 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
-      "tournament": "New Zealand tour of Australia, 2026-27",
-      "homeTeam": {
-        "name": "Australia",
-        "logo": "https://flagpedia.net/data/flags/w1160/au.webp"
-      },
-      "awayTeam": {
-        "name": "New Zealand",
-        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
-      },
-      "poster": "https://imgh.in/host/nfj8gf",
-      "date": "10 December 2026 - 7:30 AM",
-      "colors": "green",
-      "watchUrl": "/home/live/aus-vs-nz.html"
-    },
-    {
       "tournament": "International League T20 2026",
       "homeTeam": {
-        "name": "Sharjah Warriorz",
+        "name": "Dubai Capitals",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
       "awayTeam": {
-        "name": "Abu Dhabi Knight Riders",
+        "name": "Gulf Giants",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251072_53162_SW_ADKR_FC-APP.jpg",
+      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251073_53162_DC_GG_FC-APP.jpg",
       "date": "10 December 2026 - 8:00 PM",
       "colors": "orange",
       "watchUrl": "/home/live/ilt20.html"
@@ -310,6 +295,21 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "text": "#04222b"
       },
       "watchUrl": "/home/live/sa-vs-ban.html"
+    },
+    {
+      "tournament": "New Zealand tour of Australia, 2026-27",
+      "homeTeam": {
+        "name": "Australia",
+        "logo": "https://flagpedia.net/data/flags/w1160/au.webp"
+      },
+      "awayTeam": {
+        "name": "New Zealand",
+        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
+      },
+      "poster": "https://imgh.in/host/nfj8gf",
+      "date": "10 December 2026 - 7:30 AM",
+      "colors": "green",
+      "watchUrl": "/home/live/aus-vs-nz.html"
     }
   ];
 }
