@@ -288,7 +288,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "name": "Bangladesh",
         "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
       },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251073_53162_DC_GG_FC-APP.jpg",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/Cricket_FC-App-v2123.png",
       "date": "10 December 2026, 09:00 PM",
       "watchUrl": "/home/live/sa-vs-ban.html"
     },
