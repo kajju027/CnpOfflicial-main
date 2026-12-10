@@ -288,12 +288,8 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "name": "Bangladesh",
         "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
       },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/SA_vs_BAN_ODI_2026_FC-App.jpg",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251073_53162_DC_GG_FC-APP.jpg",
       "date": "10 December 2026, 09:00 PM",
-      "colors": {
-        "bg": "#38dcff",
-        "text": "#04222b"
-      },
       "watchUrl": "/home/live/sa-vs-ban.html"
     },
     {
