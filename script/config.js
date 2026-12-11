@@ -264,6 +264,20 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
+      "tournament": "Bangladesh Tour Of SouthAfrica 2026",
+      "homeTeam": {
+        "name": "South Africa",
+        "logo": "https://flagpedia.net/data/flags/w1160/za.webp"
+      },
+      "awayTeam": {
+        "name": "Bangladesh",
+        "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
+      },
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/Cricket_FC-App-v2123.png",
+      "date": "10 December 2026, 09:00 PM",
+      "watchUrl": "/home/live/sa-vs-ban.html"
+    },
+    {
       "tournament": "New Zealand tour of Australia, 2026-27",
       "homeTeam": {
         "name": "Australia",
@@ -277,20 +291,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "date": "11 December 2026 - 7:30 AM",
       "colors": "green",
       "watchUrl": "/home/live/aus-vs-nz.html"
-    },
-    {
-      "tournament": "Bangladesh Tour Of SouthAfrica 2026",
-      "homeTeam": {
-        "name": "South Africa",
-        "logo": "https://flagpedia.net/data/flags/w1160/za.webp"
-      },
-      "awayTeam": {
-        "name": "Bangladesh",
-        "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/Cricket_FC-App-v2123.png",
-      "date": "10 December 2026, 09:00 PM",
-      "watchUrl": "/home/live/sa-vs-ban.html"
     },
     {
       "tournament": "International League T20 2026",
