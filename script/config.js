@@ -274,7 +274,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
       },
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/Cricket_FC-App-v2123.png",
-      "date": "12 December 2026, 06:00 PM",
+      "date": "12 December 2026, 09:00 PM",
       "colors": {
         "bg": "#38dcff",
         "text": "#04222b"
