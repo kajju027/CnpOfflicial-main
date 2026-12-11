@@ -292,7 +292,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
       },
       "poster": "https://imgh.in/host/nfj8gf",
-      "date": "11 December 2026 - 7:30 AM",
+      "date": "12 December 2026 - 7:30 AM",
       "colors": "green",
       "watchUrl": "/home/live/aus-vs-nz.html"
     },
