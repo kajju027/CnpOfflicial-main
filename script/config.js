@@ -297,21 +297,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "watchUrl": "/home/live/aus-vs-nz.html"
     },
     {
-      "tournament": "International League T20 2026",
-      "homeTeam": {
-        "name": "Dubai Capitals",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "awayTeam": {
-        "name": "Gulf Giants",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251073_53162_DC_GG_FC-APP.jpg",
-      "date": "10 December 2026 - 8:00 PM",
-      "colors": "orange",
-      "watchUrl": "/home/live/ilt20.html"
-    },
-    {
       "tournament": "Men's Big Bash League 2026",
       "homeTeam": {
         "name": "Melbourne",
