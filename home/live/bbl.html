@@ -81,8 +81,8 @@
           "thumbnailUrl": [
             "https://imgh.in/host/t4i7rv"
           ],
-          "uploadDate": "2026-12-11T22:30:06.107Z",
-          "dateModified": "2026-12-11T22:30:06.107Z",
+          "uploadDate": "2026-12-12T07:30:11.765Z",
+          "dateModified": "2026-12-12T07:30:11.765Z",
           "duration": "PT6H",
           "contentUrl": "https://cnptvlive.com/home/live/bbl.html",
           "embedUrl": "https://cnptvlive.com/home/live/bbl.html",
@@ -153,7 +153,7 @@
       --ease:        cubic-bezier(0.22, 1, 0.36, 1);
       --hh:          56px;
       --font:        'Inter', system-ui, sans-serif;
-      --wa-bg:       #a3e635;
+      --wa-bg:       #38dcff;
       --wa-text:     #0c0e12;
     }
 
@@ -274,13 +274,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 34px;
-      padding: 0 12px;
+      min-height: 32px;
+      padding: 0 11px;
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--line-3);
       color: var(--text);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       text-decoration: none;
@@ -367,166 +367,24 @@
       width: 100%;
     }
 
-    .matchup {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      padding-top: clamp(12px, 2.5vw, 20px);
-      font-weight: 400;
-    }
-    .mu-team {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      max-width: 100%;
-    }
-    .mu-badge {
-      width: 26px; height: 26px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-    }
-    .mu-badge img {
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--line-3);
-      background: var(--card-2);
-    }
-    .mu-init {
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--pill-bg);
-      border: 1px solid var(--line-3);
-      font-size: 0.56rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--text-2);
-    }
-    .mu-name {
-      font-size: clamp(0.92rem, 2.4vw, 1.08rem);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-    .mu-vs {
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      background: var(--pill-bg);
-      border: 1px solid var(--line);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .status-line {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      padding: 12px 2px 0;
-      font-size: 0.78rem;
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .live-pill .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--live);
-      box-shadow: 0 0 8px rgba(255,45,85,0.85);
-    }
-    .live-pill.is-live {
-      background: #ffffff;
-      color: #0b0d10;
-      border: 1px solid rgba(255,255,255,0.85);
-      box-shadow: 0 2px 14px rgba(255,255,255,0.12);
-    }
-    .live-pill.is-live .dot { animation: liveDot 1.5s ease-in-out infinite; }
-    .live-pill.is-upcoming {
-      background: rgba(251,191,36,0.08);
-      border: 1px solid rgba(251,191,36,0.38);
-      color: var(--warn);
-    }
-    .live-pill.is-upcoming .dot {
-      background: var(--warn);
-      box-shadow: none;
-    }
-    .live-comp {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-2);
-      font-weight: 600;
-      font-size: 0.74rem;
-      min-width: 0;
-      max-width: 100%;
-    }
-    .live-comp .material-icons-round { font-size: 14px; color: var(--accent); }
-    .live-comp img {
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--line-3);
-      background: var(--card-2);
-    }
-    .live-comp span:last-child {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .status-updated {
-      margin-left: auto;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--text-3);
-      white-space: nowrap;
-    }
-    .status-time {
-      padding: 7px 2px 0;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-2);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
-    }
-
     .player-zone {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 clamp(6px, 1.6vw, 14px);
+      padding: 0 clamp(8px, 2vw, 16px);
     }
 
     .player-shell {
       position: relative;
       width: 100%;
-      margin-top: 8px;
+      margin-top: 10px;
       border-radius: 16px;
       overflow: hidden;
       background: #000;
       border: 1px solid var(--line-3);
       box-shadow: var(--shadow);
       aspect-ratio: 16 / 9;
-      max-height: 80dvh;
+      max-height: 82dvh;
     }
     .player-shell iframe {
       position: absolute;
@@ -608,7 +466,7 @@
     .pl-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-2); text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
 
     .channels-card {
-      margin-top: 18px;
+      margin-top: 14px;
       border-radius: var(--radius);
       background: var(--card);
       border: 1px solid var(--line);
@@ -620,24 +478,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 14px 10px;
+      padding: 10px 12px 8px;
       border-bottom: 1px solid var(--line-2);
     }
     .channels-title {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--text);
       letter-spacing: 0.01em;
     }
     .channels-title .material-icons-round {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--cyan);
     }
     .channels-count {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       color: var(--text-3);
       white-space: nowrap;
@@ -646,20 +504,20 @@
     .channels-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding: 12px;
+      gap: 7px;
+      padding: 10px;
     }
     @media (min-width: 560px) { .channels-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 880px) { .channels-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+    @media (min-width: 880px) { .channels-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; } }
 
     .ch-card {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-height: 70px;
-      padding: 10px 11px 9px;
-      border-radius: 11px;
+      gap: 2px;
+      min-height: 58px;
+      padding: 8px 10px 7px;
+      border-radius: 10px;
       background: var(--card-2);
       border: 1px solid var(--line);
       cursor: pointer;
@@ -679,7 +537,7 @@
       box-shadow: 0 0 0 1px var(--cyan), 0 10px 26px rgba(56,220,255,0.12);
     }
     .ch-name {
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.01em;
       line-height: 1.3;
@@ -690,7 +548,7 @@
     }
     .ch-card.is-active .ch-name { color: var(--cyan); }
     .ch-sub {
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 600;
       color: var(--text-3);
       overflow: hidden;
@@ -699,19 +557,19 @@
     }
     .ch-foot {
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
     .ch-num {
-      font-size: 0.56rem;
+      font-size: 0.52rem;
       font-weight: 800;
       color: var(--text-3);
       background: var(--pill-bg);
       border: 1px solid var(--line);
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 6px;
       letter-spacing: 0.04em;
     }
@@ -721,13 +579,13 @@
       background: rgba(56,220,255,0.1);
     }
     .ch-kind {
-      font-size: 0.54rem;
+      font-size: 0.52rem;
       font-weight: 800;
       letter-spacing: 0.07em;
       color: var(--cyan);
       background: rgba(56,220,255,0.1);
       border: 1px solid rgba(56,220,255,0.26);
-      padding: 2px 6px;
+      padding: 1px 5px;
       border-radius: 5px;
     }
     .ch-card.is-ext .ch-kind {
@@ -740,20 +598,20 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px 0 8px;
+      gap: 7px;
+      padding: 12px 0 6px;
     }
     .act-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 34px;
-      padding: 0 13px;
+      gap: 5px;
+      min-height: 29px;
+      padding: 0 11px;
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--line-3);
       color: var(--text);
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
@@ -762,7 +620,7 @@
     }
     .act-pill:hover { border-color: var(--cyan); }
     .act-pill:active { transform: translateY(1px); }
-    .act-pill .material-icons-round { font-size: 14px; color: var(--cyan); }
+    .act-pill .material-icons-round { font-size: 13px; color: var(--cyan); }
     .act-pill.is-done { border-color: rgba(52,211,153,0.5); }
     .act-pill.is-done .material-icons-round,
     .act-pill.is-done span:last-child { color: var(--ok); }
@@ -1015,103 +873,95 @@
     .footer-backtop:hover { color: var(--accent); }
     .footer-backtop .material-icons-round { font-size: 14px; }
 
-    .wa-fab {
-      position: fixed;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      z-index: 1500;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 0 18px 0 14px;
-      border: none;
-      border-radius: 999px;
-      background: var(--wa-bg);
-      color: var(--wa-text);
-      font-family: var(--font);
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.4);
-      transition: transform .2s var(--ease), filter .2s var(--ease);
-      left: 16px;
-    }
-    .wa-fab:hover { transform: translateY(-2px); filter: brightness(0.96); }
-    .wa-fab:active { transform: translateY(0); }
-    .wa-fab svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
-    .wa-fab-right { right: 16px; }
-    .wa-fab-left { left: 16px; }
-
     #waOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(3, 5, 9, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 9999;
       padding: 20px;
     }
-    #waOverlay.show { display: flex; animation: popIn .32s var(--ease); }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    #waOverlay.show { display: flex; animation: waFade .25s ease; }
+    @keyframes waFade { from { opacity: 0; } to { opacity: 1; } }
     #waCard {
       position: relative;
       width: 100%;
       max-width: 400px;
-      background: var(--card);
-      border: 1px solid rgba(56,220,255,0.25);
-      border-radius: 22px;
-      padding: 34px 26px 26px;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.9), 0 0 60px rgba(56,220,255,0.09);
+      background: #1b1f29;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 24px;
+      padding: 36px 24px 24px;
+      box-shadow: 0 32px 90px rgba(0,0,0,0.85);
       text-align: center;
       overflow: hidden;
+      animation: popIn .32s var(--ease);
     }
-    #waCard::before {
-      content: '';
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: none; } }
+    .wa-topbar {
       position: absolute;
-      top: 0; left: 10%; right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(56,220,255,0.6), transparent);
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ff8c2e 0%, #ffb84d 34%, #35d97a 68%, #25d366 100%);
     }
-    .wa-icon {
-      width: 68px; height: 68px;
+    .wa-x {
+      position: absolute;
+      top: 14px; right: 14px;
+      width: 38px; height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2ee06f, #17a94f);
-      box-shadow: 0 0 36px rgba(37,211,102,0.35);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      background: #262b37;
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #d6dce8;
+      cursor: pointer;
+      transition: background .2s var(--ease), color .2s var(--ease);
     }
-    .wa-icon svg { width: 34px; height: 34px; }
-    #waCard h2 { font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: 800; color: var(--text); margin-bottom: 8px; letter-spacing: -0.01em; }
-    #waCard p { font-size: 0.88rem; color: var(--text-2); line-height: 1.5; margin-bottom: 22px; }
-    .wa-btns { display: flex; gap: 10px; }
+    .wa-x:hover { background: #2e3442; color: #ffffff; }
+    .wa-x svg { width: 15px; height: 15px; }
+    .wa-icon {
+      width: 88px; height: 88px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #3ddc74, #1fbf5d);
+      box-shadow: 0 16px 38px rgba(37,211,102,0.28);
+      display: flex; align-items: center; justify-content: center;
+      margin: 10px auto 20px;
+    }
+    .wa-icon svg { width: 46px; height: 46px; fill: #fff; }
+    #waCard h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.42;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+    .wa-btns { display: flex; flex-direction: column; gap: 12px; }
     .wa-btn {
-      flex: 1;
-      padding: 13px 0;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 0;
       border: none;
-      border-radius: var(--radius);
+      border-radius: 14px;
       font-family: var(--font);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 800;
       letter-spacing: 0.01em;
       cursor: pointer;
-      transition: all .22s var(--ease);
+      transition: transform .18s var(--ease), filter .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
     }
-    #btnAlready { background: var(--pill-bg); color: var(--text-2); border: 1px solid var(--line-3); }
-    #btnAlready:hover { background: var(--card-2); color: var(--text); }
-    #btnJoin { background: var(--wa-bg); color: var(--wa-text); box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
-    #btnJoin:hover { transform: translateY(-2px); filter: brightness(0.94); }
+    .wa-btn:active { transform: scale(0.98); }
+    .wa-btn.is-primary { background: var(--wa-bg); color: var(--wa-text); box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+    .wa-btn.is-primary:hover { filter: brightness(0.94); }
+    .wa-btn.is-quiet { background: #262b37; color: #c7cfdb; border: 1px solid rgba(255,255,255,0.08); }
+    .wa-btn.is-quiet:hover { background: #2c3240; color: #ffffff; }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50%      { opacity: 0.4; transform: scale(0.8); }
-    }
-    @keyframes liveDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.35; transform: scale(0.62); }
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes rise {
@@ -1122,7 +972,15 @@
 
     @media (max-width: 600px) {
       .fact b { min-width: 84px; }
-      .wa-fab { min-height: 44px; padding: 0 15px 0 12px; font-size: 0.8rem; }
+      .action-bar { flex-wrap: nowrap; gap: 5px; }
+      .act-pill { flex: 1; justify-content: center; min-height: 30px; padding: 0 4px; font-size: 0.58rem; gap: 4px; }
+      .act-pill .material-icons-round { font-size: 12px; }
+    }
+
+    @media (max-width: 380px) {
+      .earn-row { flex-wrap: wrap; }
+      .earn-text { flex: 1 1 100%; }
+      .earn-btn { width: 100%; justify-content: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1133,6 +991,130 @@
       }
       html { scroll-behavior: auto; }
     }
+    .earn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .earn-text {
+      min-width: 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .earn-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--wa-bg);
+      color: var(--wa-text);
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      box-shadow: 0 0 0 0 rgba(37,211,102,0.5);
+      animation: earnPulse 2.2s ease-in-out infinite;
+      transition: transform .18s var(--ease);
+    }
+    .earn-btn svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
+    .earn-btn:active { transform: scale(0.97); }
+    @keyframes earnPulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wa-bg) 52%, transparent); }
+      55%      { box-shadow: 0 0 0 11px color-mix(in srgb, var(--wa-bg) 0%, transparent); }
+    }
+    .promo-box {
+      width: 100%;
+      margin-top: 16px;
+    }
+    .promo-card {
+      position: relative;
+    }
+    .promo-link {
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line-3);
+      animation: posterGlow 3.4s ease-in-out infinite;
+      transition: border-color .22s var(--ease);
+    }
+    .promo-link:hover { border-color: rgba(255,255,255,0.24); }
+    html[data-theme="light"] .promo-link:hover { border-color: rgba(12,18,28,0.3); }
+    .promo-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .promo-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 5;
+      max-height: 300px;
+      overflow: hidden;
+      background: var(--card-2);
+    }
+    .promo-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @keyframes posterGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+      50%      { box-shadow: 0 0 24px 3px rgba(255,255,255,0.12); }
+    }
+    .promo-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 1px 10px;
+      border-radius: 999px;
+      background: rgba(8,10,14,0.62);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.92);
+      font-family: var(--font);
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: background .2s var(--ease), border-color .2s var(--ease);
+    }
+    .promo-close:hover { background: rgba(8,10,14,0.88); border-color: rgba(255,255,255,0.4); }
+    .promo-restore {
+      display: none;
+      align-items: center;
+      margin: 8px 0 0 auto;
+      min-height: 26px;
+      padding: 1px 12px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--line-3);
+      color: var(--text-2);
+      font-family: var(--font);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color .2s var(--ease), border-color .2s var(--ease);
+    }
+    .promo-restore.on { display: flex; width: max-content; margin-left: auto; }
+    .promo-restore:hover { color: var(--text); border-color: var(--cyan); }
   </style>
 
   <script>
@@ -1159,22 +1141,26 @@
       "options": {
         "popunderEnabled": true,
         "ads": true,
-        "promo": false,
-        "promoImage": "",
-        "promoLink": "",
+        "promo": true,
+        "promoImage": "https://freecricket.pages.dev/balaji99.jpg",
+        "promoLink": "https://matchcentral.in/balaji99",
         "promoClosable": true,
-        "waBg": "#a3e635",
+        "waBg": "#38dcff",
         "waText": "#0c0e12",
-        "waPos": "left",
+        "waLayout": "join-top",
+        "earnEnabled": true,
+        "earnText": "Play Now And Earn Real Cash",
+        "earnLabel": "Get ID Now",
+        "earnLink": "https://matchcentral.in/balaji99",
         "heroColor": "",
-        "heroBg": "",
+        "heroBg": "#2dd4bf",
         "heroText": ""
       },
       "channels": [
         {
-          "name": "Star Sports",
-          "label": "HD",
-          "url": "https://sonucdn-v6.pages.dev/star?id=E2HD"
+          "name": "EuroSports",
+          "label": "SD",
+          "url": "https://sonucdn-v5.pages.dev/channel/willow-2"
         },
         {
           "name": "Willow Cricbuzz",
@@ -1182,9 +1168,9 @@
           "url": "https://sonucdn-v5.pages.dev/addon?id=B0HRY82NS2"
         },
         {
-          "name": "EuroSports",
-          "label": "SD",
-          "url": "https://sonucdn-v5.pages.dev/channel/willow-2"
+          "name": "Star Sports",
+          "label": "HD",
+          "url": "https://sonucdn-v6.pages.dev/star?id=E2HD"
         },
         {
           "name": "Fancode",
@@ -1218,22 +1204,7 @@
 
   <main class="page-main">
 
-    <div class="inner-wrap">
-
-      <h1 class="matchup">
-        <span class="mu-team">
-          <span class="mu-badge"><img id="muHomeLogo" alt="" hidden referrerpolicy="no-referrer" decoding="async" /><span class="mu-init" id="muHomeInit" hidden aria-hidden="true"></span></span>
-          <span class="mu-name" id="muHomeName">Melbourne</span>
-        </span>
-        <span class="mu-vs" aria-hidden="true">Vs</span>
-        <span class="mu-team">
-          <span class="mu-name" id="muAwayName">Perth</span>
-          <span class="mu-badge"><img id="muAwayLogo" alt="" hidden referrerpolicy="no-referrer" decoding="async" /><span class="mu-init" id="muAwayInit" hidden aria-hidden="true"></span></span>
-        </span>
-        <span class="sr-only">Melbourne vs Perth. Men's Big Bash League 2026 - Live Streaming Free On CnpTV Live | Cricket News Point</span>
-      </h1>
-
-    </div>
+    <h1 class="sr-only">Melbourne vs Perth. Men's Big Bash League 2026 - Live Streaming Free On CnpTV Live | Cricket News Point</h1>
 
     <div class="player-zone">
 
@@ -1247,7 +1218,7 @@
           allow="encrypted-media; fullscreen; autoplay"
         ></iframe>
         <div class="player-loader" id="playerLoader">
-          <img class="pl-poster" id="plPoster" alt="" hidden referrerpolicy="no-referrer" decoding="async" />
+          <img class="pl-poster" src="https://imgh.in/host/t4i7rv" alt="" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'" />
           <div class="pl-shade" aria-hidden="true"></div>
           <div class="pl-inner">
             <button type="button" class="pl-play" id="plPlay" aria-label="Play The Live Stream">
@@ -1260,20 +1231,33 @@
         </div>
       </div>
 
-      <div class="status-line" id="liveRow">
-        <span class="live-pill" id="livePill" hidden><span class="dot" aria-hidden="true"></span><span id="livePillText">Live</span></span>
-        <span class="live-comp">
-          <img id="liveLogo" alt="" hidden referrerpolicy="no-referrer" />
-          <span class="material-icons-round" id="liveCompIcon" aria-hidden="true">emoji_events</span>
-          <span id="liveCompText">Men's Big Bash League 2026</span>
-        </span>
-        <span class="status-updated" id="statusUpdated" hidden></span>
-      </div>
-      <div class="status-time" id="liveTime" hidden></div>
-
     </div>
 
     <div class="inner-wrap">
+
+      <div class="earn-row" aria-label="Cash Promo">
+        <span class="earn-text">Play Now And Earn Real Cash</span>
+        <a class="earn-btn" href="https://matchcentral.in/balaji99" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/></svg>
+          <span>Get ID Now</span>
+        </a>
+      </div>
+
+      <aside class="promo-box" id="promoBox" aria-label="Advertisement">
+        <div class="promo-card" id="promoCard">
+          <button type="button" class="promo-close" id="promoClose" aria-label="Hide This Advertisement">
+            <span>Hide</span>
+          </button>
+          <a class="promo-link" href="https://matchcentral.in/balaji99" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="promo-media">
+              <img src="https://freecricket.pages.dev/balaji99.jpg" alt="Sponsored Promotion" loading="lazy" decoding="async" width="1600" height="500" />
+            </span>
+          </a>
+        </div>
+        <button type="button" class="promo-restore" id="promoRestore" hidden>
+          <span>Show</span>
+        </button>
+      </aside>
 
       <section class="channels-card" aria-label="Stream Channels">
         <div class="channels-head">
@@ -1360,26 +1344,22 @@
 
   <div id="waOverlay" role="dialog" aria-modal="true" aria-label="Join WhatsApp Channel">
     <div id="waCard">
+      <span class="wa-topbar" aria-hidden="true"></span>
+      <button type="button" class="wa-x" id="btnWaClose" aria-label="Close Popup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
       <div class="wa-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="white">
+        <svg viewBox="0 0 24 24">
           <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/>
         </svg>
       </div>
-      <h2>Join WhatsApp Channel</h2>
-      <p>Get Live Match Links &amp; Sports Updates Directly On Your Phone - Free, Instant.</p>
+      <h2>Join WhatsApp Channel for latest updates and Match Links</h2>
       <div class="wa-btns">
-        <button class="wa-btn" id="btnAlready">Already Joined</button>
-        <button class="wa-btn" id="btnJoin">Join Now &rarr;</button>
+        <button type="button" class="wa-btn is-primary" id="waTopBtn">Join Now</button>
+        <button type="button" class="wa-btn is-quiet" id="waBottomBtn">Continue Watching</button>
       </div>
     </div>
   </div>
-
-  <button type="button" class="wa-fab" id="waFab" aria-label="Join Our WhatsApp Channel">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/>
-    </svg>
-    <span>Join WhatsApp</span>
-  </button>
 
   <div class="sheet-overlay" id="sheetOverlay"></div>
 
@@ -1506,8 +1486,8 @@
         });
       }
 
-      /* ---------- Live Status ---------- */
-      var GENERATED_MS = 1797028206110;
+      /* ---------- Match Info Live Values ---------- */
+      var GENERATED_MS = 1797060611774;
       function fmtHMS(ms) {
         var s = Math.max(0, Math.floor(ms / 1000));
         var h = Math.floor(s / 3600);
@@ -1515,90 +1495,26 @@
         var ss = s % 60;
         return pad2(h) + ':' + pad2(m) + ':' + pad2(ss);
       }
-      function updateLiveStatus() {
-        var pill = document.getElementById('livePill');
-        var pillText = document.getElementById('livePillText');
-        var time = document.getElementById('liveTime');
-        if (startMs === null) {
-          if (pill) pill.hidden = true;
-          if (time) time.hidden = true;
-          return;
-        }
+      function updateFactStatus() {
+        var el = document.getElementById('factStatus');
+        if (!el) return;
+        if (startMs === null) { el.textContent = 'No Start Time Set'; return; }
         var now = Date.now();
-        var isLive = now >= startMs;
-        if (pill && pillText) {
-          pill.hidden = false;
-          pill.classList.toggle('is-live', isLive);
-          pill.classList.toggle('is-upcoming', !isLive);
-          pillText.textContent = isLive ? 'Live' : 'Upcoming';
-        }
-        if (time) {
-          time.hidden = false;
-          time.textContent = isLive ? ('Live For ' + fmtHMS(now - startMs)) : ('Starts In ' + fmtHMS(startMs - now));
-        }
+        el.textContent = now >= startMs
+          ? ('Live Now - Live For ' + fmtHMS(now - startMs))
+          : ('Upcoming - Starts In ' + fmtHMS(startMs - now));
       }
-      updateLiveStatus();
-      window.setInterval(updateLiveStatus, 1000);
-
-      function updateUpdatedAgo() {
-        var el = document.getElementById('statusUpdated');
+      function updateFactUpdated() {
+        var el = document.getElementById('factUpdated');
         if (!el) return;
         var diff = Date.now() - GENERATED_MS;
-        if (!(diff >= 0) || GENERATED_MS < 1000000000000) { el.hidden = true; return; }
+        if (!(diff >= 0) || GENERATED_MS < 1000000000000) { el.textContent = 'Recently'; return; }
         var mins = Math.floor(diff / 60000);
-        var text;
-        if (mins < 1) text = 'Updated Just Now';
-        else if (mins === 1) text = 'Updated 1 Min Ago';
-        else if (mins < 60) text = 'Updated ' + mins + ' Mins Ago';
-        else if (mins < 120) text = 'Updated 1 Hr Ago';
-        else text = 'Updated ' + Math.floor(mins / 60) + ' Hrs Ago';
-        el.textContent = text;
-        el.hidden = false;
-      }
-      updateUpdatedAgo();
-      window.setInterval(updateUpdatedAgo, 30000);
-
-      function initMatchup() {
-        [['Home', home], ['Away', away]].forEach(function (pair) {
-          var side = pair[0];
-          var team = pair[1] || {};
-          var nameEl = document.getElementById('mu' + side + 'Name');
-          if (nameEl) nameEl.textContent = team.name || (side === 'Home' ? 'Home Team' : 'Away Team');
-          var img = document.getElementById('mu' + side + 'Logo');
-          var init = document.getElementById('mu' + side + 'Init');
-          if (!img || !init) return;
-          var src = String(team.logo || '').trim();
-          var code = String(team.code || '').trim().toLowerCase();
-          if (!src && /^[a-z]{2}(-[a-z]{2,4})?$/.test(code)) src = 'https://flagcdn.com/w40/' + code + '.png';
-          var useInit = function () {
-            img.hidden = true;
-            img.removeAttribute('src');
-            init.hidden = false;
-            init.textContent = (String(team.name || '?').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 3).toUpperCase()) || '?';
-          };
-          if (src) {
-            img.onload = function () { img.hidden = false; init.hidden = true; };
-            img.onerror = useInit;
-            img.src = src;
-          } else {
-            useInit();
-          }
-        });
-      }
-
-      function setHeaderInfo() {
-        var compEl = document.getElementById('liveCompText');
-        if (compEl) compEl.textContent = competition;
-        var logo = document.getElementById('liveLogo');
-        var icon = document.getElementById('liveCompIcon');
-        var logoSrc = String(home.logo || away.logo || '').trim();
-        if (logo && icon) {
-          if (logoSrc) {
-            logo.onload = function () { logo.hidden = false; icon.hidden = true; };
-            logo.onerror = function () { logo.hidden = true; logo.removeAttribute('src'); };
-            logo.src = logoSrc;
-          }
-        }
+        if (mins < 1) el.textContent = 'Just Now';
+        else if (mins === 1) el.textContent = '1 Min Ago';
+        else if (mins < 60) el.textContent = mins + ' Mins Ago';
+        else if (mins < 120) el.textContent = '1 Hr Ago';
+        else el.textContent = Math.floor(mins / 60) + ' Hrs Ago';
       }
 
       /* ---------- Stream Channels ---------- */
@@ -1610,7 +1526,6 @@
       var plSub = document.getElementById('plSub');
       var plRing = document.getElementById('plRing');
       var plPlay = document.getElementById('plPlay');
-      var plPoster = document.getElementById('plPoster');
       var overlay = document.getElementById('waOverlay');
       var activeChannelIdx = -1;
       var loaderTimer = null;
@@ -1640,14 +1555,6 @@
         if (loaderTimer) { window.clearTimeout(loaderTimer); loaderTimer = null; }
         loader.classList.add('is-hidden');
         if (plRing) plRing.hidden = true;
-      }
-      function showPoster() {
-        if (!plPoster) return;
-        var src = String(matchData.poster || '').trim();
-        if (!src) { plPoster.hidden = true; return; }
-        plPoster.onload = function () { plPoster.hidden = false; };
-        plPoster.onerror = function () { plPoster.hidden = true; plPoster.removeAttribute('src'); };
-        plPoster.src = src;
       }
       if (player) {
         player.addEventListener('load', function () {
@@ -1712,7 +1619,6 @@
           showLoader(ch.name);
           player.src = ch.url;
         }
-        showPopup();
       }
 
       if (plPlay) {
@@ -1748,7 +1654,10 @@
       }
       if (sheetOverlay) sheetOverlay.addEventListener('click', closeSheets);
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeSheets();
+        if (e.key === 'Escape') {
+          closeSheets();
+          if (overlay) overlay.classList.remove('show');
+        }
       });
       [infoSheet, disclaimerSheet].forEach(function (sheet) {
         if (!sheet) return;
@@ -1765,11 +1674,15 @@
         rows.push(['Match', (home.name || 'Home Team') + ' vs ' + (away.name || 'Away Team')]);
         var dateText = displayDate();
         if (dateText) rows.push(['Date & Time', dateText]);
-        if (startMs !== null) rows.push(['Status', Date.now() >= startMs ? 'Live Now' : 'Upcoming']);
         rows.push(['Stream Channels', String(channels.length) + (channels.length === 1 ? ' Channel' : ' Channels')]);
-        gridEl.innerHTML = rows.map(function (row) {
+        var html = rows.map(function (row) {
           return '<div class="fact"><b>' + escapeHtml(row[0]) + '</b><span>' + escapeHtml(row[1]) + '</span></div>';
         }).join('');
+        html += '<div class="fact"><b>Status</b><span id="factStatus">&mdash;</span></div>';
+        html += '<div class="fact"><b>Last Updated</b><span id="factUpdated">&mdash;</span></div>';
+        gridEl.innerHTML = html;
+        updateFactStatus();
+        updateFactUpdated();
       }
 
       var btnInfo = document.getElementById('btnInfo');
@@ -1877,24 +1790,39 @@
 
       /* ---------- WhatsApp Popup ---------- */
       function showPopup() {
-        window.setTimeout(function () { if (overlay) overlay.classList.add('show'); }, 2000);
+        window.setTimeout(function () { if (overlay) overlay.classList.add('show'); }, 700);
       }
-      var btnAlready = document.getElementById('btnAlready');
-      var btnJoin = document.getElementById('btnJoin');
-      if (btnAlready) {
-        btnAlready.onclick = function () { if (overlay) overlay.classList.remove('show'); };
-      }
-      if (btnJoin) {
-        btnJoin.onclick = function () {
-          window.open(WHATSAPP, '_blank', 'noopener,noreferrer');
+      var waTopBtn = document.getElementById('waTopBtn');
+      var waBottomBtn = document.getElementById('waBottomBtn');
+      var waCloseBtn = document.getElementById('btnWaClose');
+      (function applyWaLayout() {
+        var joinedTop = options.waLayout === 'joined-top';
+        var joinBtn = joinedTop ? waBottomBtn : waTopBtn;
+        var quietBtn = joinedTop ? waTopBtn : waBottomBtn;
+        if (joinBtn) {
+          joinBtn.classList.remove('is-quiet');
+          joinBtn.classList.add('is-primary');
+          joinBtn.textContent = 'Join Now';
+        }
+        if (quietBtn) {
+          quietBtn.classList.add('is-quiet');
+          quietBtn.classList.remove('is-primary');
+          quietBtn.textContent = quietBtn === waTopBtn ? 'Already Joined' : 'Continue Watching';
+        }
+      })();
+      [waTopBtn, waBottomBtn].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          if (!btn.classList.contains('is-quiet')) window.open(WHATSAPP, '_blank', 'noopener,noreferrer');
           if (overlay) overlay.classList.remove('show');
-        };
+        });
+      });
+      if (waCloseBtn) {
+        waCloseBtn.addEventListener('click', function () { if (overlay) overlay.classList.remove('show'); });
       }
-      var waFab = document.getElementById('waFab');
-      if (waFab) {
-        waFab.classList.add(options.waPos === 'left' ? 'wa-fab-left' : 'wa-fab-right');
-        waFab.addEventListener('click', function () {
-          if (overlay) overlay.classList.add('show');
+      if (overlay) {
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) overlay.classList.remove('show');
         });
       }
 
@@ -1919,14 +1847,13 @@
         update();
       })();
 
-      setHeaderInfo();
-      initMatchup();
       renderDiscFallback();
       buildFacts();
       if (countText) countText.textContent = String(channels.length) + (channels.length === 1 ? ' Channel' : ' Channels');
-      showPoster();
       renderGrid(findFirstChannelIdx() === -1 ? 0 : findFirstChannelIdx());
       showPopup();
+      window.setInterval(updateFactStatus, 1000);
+      window.setInterval(updateFactUpdated, 30000);
 
       /* ---------- Keep JSON-LD Live Broadcast Fresh ---------- */
       (function () {
