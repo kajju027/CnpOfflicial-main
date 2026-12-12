@@ -81,8 +81,8 @@
           "thumbnailUrl": [
             "https://imgh.in/host/t4i7rv"
           ],
-          "uploadDate": "2026-12-12T07:30:11.765Z",
-          "dateModified": "2026-12-12T07:30:11.765Z",
+          "uploadDate": "2026-12-12T08:11:01.077Z",
+          "dateModified": "2026-12-12T08:11:01.077Z",
           "duration": "PT6H",
           "contentUrl": "https://cnptvlive.com/home/live/bbl.html",
           "embedUrl": "https://cnptvlive.com/home/live/bbl.html",
@@ -153,7 +153,8 @@
       --ease:        cubic-bezier(0.22, 1, 0.36, 1);
       --hh:          56px;
       --font:        'Inter', system-ui, sans-serif;
-      --wa-bg:       #38dcff;
+      --act-text:    #c3cbd8;
+      --wa-bg:       #fbbf24;
       --wa-text:     #0c0e12;
     }
 
@@ -179,6 +180,7 @@
       --cyan:        #0899b8;
       --accent:      #d97a17;
       --live:        #e0244a;
+      --act-text:    #4d5865;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -259,15 +261,6 @@
       background: var(--header-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
-    }
-    .site-header::after {
-      content: '';
-      position: absolute;
-      bottom: -1px; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 4%, rgba(255,148,60,0.5) 34%, rgba(56,220,255,0.45) 66%, transparent 96%);
-      pointer-events: none;
     }
 
     .top-pill {
@@ -293,65 +286,30 @@
     .top-pill:active { transform: translateY(1px); }
     .top-pill .material-icons-round { font-size: 14px; color: var(--cyan); }
 
-    .theme-switch {
-      position: relative;
+    .theme-toggle {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 7px;
       height: 34px;
-      width: 98px;
-      padding: 0;
+      padding: 0 14px;
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--line-3);
       color: var(--text);
+      font-family: var(--font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       cursor: pointer;
+      white-space: nowrap;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: border-color .25s var(--ease), background .25s var(--ease);
+      transition: border-color .25s var(--ease), color .25s var(--ease), background .25s var(--ease), transform .15s var(--ease);
     }
-    .theme-switch:hover { border-color: var(--cyan); }
-    .ts-opt {
-      position: absolute;
-      top: 0; bottom: 0;
-      width: calc(50% - 4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      line-height: 1;
-      color: var(--text-3);
-      opacity: 0;
-      transition: opacity .25s var(--ease), color .25s var(--ease);
-      pointer-events: none;
-    }
-    .ts-l { left: 4px; }
-    .ts-r { right: 4px; }
-    .ts-knob {
-      position: absolute;
-      top: 3px; left: 3px;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, #232b38, #141922);
-      border: 1px solid var(--line-3);
-      color: #9cc9ff;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-      transition: transform .32s var(--ease), color .32s var(--ease), background .32s var(--ease);
-      pointer-events: none;
-    }
-    .ts-knob .material-icons-round { font-size: 15px; }
-    html[data-theme="light"] .ts-knob {
-      transform: translateX(62px);
-      background: linear-gradient(145deg, #fff6dc, #ffe9b0);
-      color: #f59e0b;
-    }
-    html[data-theme="dark"] .ts-knob { transform: translateX(0); }
-    html[data-theme="dark"] .ts-r { opacity: 1; color: var(--text); }
-    html[data-theme="light"] .ts-l { opacity: 1; color: var(--text); }
+    .theme-toggle:hover { border-color: var(--cyan); color: var(--cyan); }
+    .theme-toggle:active { transform: translateY(1px); }
+    .theme-toggle .material-icons-round { font-size: 15px; color: var(--cyan); }
 
     .page-main {
       padding-top: var(--hh);
@@ -396,74 +354,19 @@
       display: block;
     }
 
-    .player-loader {
+    .player-empty {
       position: absolute;
       inset: 0;
-      z-index: 4;
-      background:
-        radial-gradient(85% 90% at 50% -12%, rgba(255,148,60,0.1) 0%, transparent 55%),
-        radial-gradient(85% 90% at 50% 112%, rgba(56,220,255,0.09) 0%, transparent 55%),
-        var(--bg-deep);
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
-      overflow: hidden;
-    }
-    .player-loader.is-hidden { opacity: 0; visibility: hidden; }
-    .pl-poster {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
-    .pl-shade {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(180deg, rgba(4,6,10,0.55) 0%, rgba(4,6,10,0.16) 42%, rgba(4,6,10,0.74) 100%);
-    }
-    .pl-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 13px;
       text-align: center;
-      padding: 20px;
+      padding: 18px;
+      color: var(--text-3);
+      font-size: 0.78rem;
+      font-weight: 600;
     }
-    .pl-play {
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      border: none;
-      display: grid;
-      place-items: center;
-      background: rgba(255,255,255,0.96);
-      color: #0b0d10;
-      cursor: pointer;
-      box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 8px rgba(255,255,255,0.14);
-      transition: transform .2s var(--ease), box-shadow .2s var(--ease);
-    }
-    .pl-play:hover {
-      transform: scale(1.06);
-      box-shadow: 0 16px 44px rgba(0,0,0,0.55), 0 0 0 10px rgba(255,255,255,0.18);
-    }
-    .pl-play:active { transform: scale(0.97); }
-    .pl-play svg { width: 30px; height: 30px; margin-left: 3px; }
-    .pl-ring {
-      width: 46px; height: 46px;
-      border-radius: 50%;
-      border: 3px solid rgba(56,220,255,0.16);
-      border-top-color: var(--cyan);
-      animation: spin 0.9s linear infinite;
-      box-shadow: 0 0 22px rgba(56,220,255,0.18);
-    }
-    .pl-title { font-size: 0.92rem; font-weight: 800; color: var(--text); letter-spacing: 0.01em; text-shadow: 0 2px 14px rgba(0,0,0,0.7); }
-    .pl-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-2); text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
 
     .channels-card {
       margin-top: 14px;
@@ -610,7 +513,7 @@
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--line-3);
-      color: var(--text);
+      color: var(--act-text);
       font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.01em;
@@ -890,12 +793,12 @@
     #waCard {
       position: relative;
       width: 100%;
-      max-width: 400px;
+      max-width: 320px;
       background: #1b1f29;
       border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 24px;
-      padding: 36px 24px 24px;
-      box-shadow: 0 32px 90px rgba(0,0,0,0.85);
+      border-radius: 20px;
+      padding: 28px 18px 18px;
+      box-shadow: 0 26px 70px rgba(0,0,0,0.8);
       text-align: center;
       overflow: hidden;
       animation: popIn .32s var(--ease);
@@ -909,8 +812,8 @@
     }
     .wa-x {
       position: absolute;
-      top: 14px; right: 14px;
-      width: 38px; height: 38px;
+      top: 10px; right: 10px;
+      width: 32px; height: 32px;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -921,33 +824,33 @@
       transition: background .2s var(--ease), color .2s var(--ease);
     }
     .wa-x:hover { background: #2e3442; color: #ffffff; }
-    .wa-x svg { width: 15px; height: 15px; }
+    .wa-x svg { width: 13px; height: 13px; }
     .wa-icon {
-      width: 88px; height: 88px;
-      border-radius: 26px;
+      width: 64px; height: 64px;
+      border-radius: 19px;
       background: linear-gradient(145deg, #3ddc74, #1fbf5d);
-      box-shadow: 0 16px 38px rgba(37,211,102,0.28);
+      box-shadow: 0 12px 30px rgba(37,211,102,0.28);
       display: flex; align-items: center; justify-content: center;
-      margin: 10px auto 20px;
+      margin: 8px auto 14px;
     }
-    .wa-icon svg { width: 46px; height: 46px; fill: #fff; }
+    .wa-icon svg { width: 34px; height: 34px; fill: #fff; }
     #waCard h2 {
-      font-size: 1.3rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.42;
+      line-height: 1.45;
       letter-spacing: -0.01em;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
-    .wa-btns { display: flex; flex-direction: column; gap: 12px; }
+    .wa-btns { display: flex; flex-direction: column; gap: 9px; }
     .wa-btn {
       width: 100%;
-      min-height: 54px;
-      padding: 14px 0;
+      min-height: 44px;
+      padding: 12px 0;
       border: none;
-      border-radius: 14px;
+      border-radius: 12px;
       font-family: var(--font);
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.01em;
       cursor: pointer;
@@ -963,7 +866,6 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50%      { opacity: 0.4; transform: scale(0.8); }
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes rise {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: none; }
@@ -995,13 +897,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 12px;
     }
     .earn-text {
       min-width: 0;
-      font-size: 0.92rem;
-      font-weight: 800;
+      font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: 0.01em;
       color: var(--text);
       overflow-wrap: anywhere;
@@ -1011,14 +913,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 0 16px;
-      border-radius: 12px;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 10px;
       background: var(--wa-bg);
       color: var(--wa-text);
       font-family: var(--font);
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.01em;
       text-decoration: none;
@@ -1026,7 +928,7 @@
       animation: earnPulse 2.2s ease-in-out infinite;
       transition: transform .18s var(--ease);
     }
-    .earn-btn svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
+    .earn-btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
     .earn-btn:active { transform: scale(0.97); }
     @keyframes earnPulse {
       0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wa-bg) 52%, transparent); }
@@ -1034,7 +936,7 @@
     }
     .promo-box {
       width: 100%;
-      margin-top: 16px;
+      margin-top: 8px;
     }
     .promo-card {
       position: relative;
@@ -1073,48 +975,47 @@
     }
     .promo-close {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 6px;
+      right: 6px;
       z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      min-height: 22px;
-      padding: 1px 10px;
-      border-radius: 999px;
-      background: rgba(8,10,14,0.62);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: rgba(255,255,255,0.92);
-      font-family: var(--font);
-      font-size: 0.56rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(8,10,14,0.55);
+      border: 1px solid rgba(255,255,255,0.26);
+      color: rgba(255,255,255,0.9);
       cursor: pointer;
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
-      transition: background .2s var(--ease), border-color .2s var(--ease);
+      transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
     }
-    .promo-close:hover { background: rgba(8,10,14,0.88); border-color: rgba(255,255,255,0.4); }
+    .promo-close:hover { background: rgba(8,10,14,0.85); border-color: rgba(255,255,255,0.45); color: #ffffff; }
+    .promo-close .material-icons-round { font-size: 13px; }
     .promo-restore {
       display: none;
       align-items: center;
-      margin: 8px 0 0 auto;
-      min-height: 26px;
-      padding: 1px 12px;
+      gap: 5px;
+      margin: 7px 0 0 auto;
+      min-height: 22px;
+      padding: 1px 10px;
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--line-3);
       color: var(--text-2);
       font-family: var(--font);
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 800;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
       transition: color .2s var(--ease), border-color .2s var(--ease);
     }
-    .promo-restore.on { display: flex; width: max-content; margin-left: auto; }
+    .promo-restore.on { display: inline-flex; width: max-content; margin-left: auto; }
     .promo-restore:hover { color: var(--text); border-color: var(--cyan); }
+    .promo-restore .material-icons-round { font-size: 12px; }
   </style>
 
   <script>
@@ -1145,16 +1046,16 @@
         "promoImage": "https://freecricket.pages.dev/balaji99.jpg",
         "promoLink": "https://matchcentral.in/balaji99",
         "promoClosable": true,
-        "waBg": "#38dcff",
+        "waBg": "#fbbf24",
         "waText": "#0c0e12",
-        "waLayout": "join-top",
+        "waLayout": "joined-top",
         "earnEnabled": true,
         "earnText": "Play Now And Earn Real Cash",
         "earnLabel": "Get ID Now",
         "earnLink": "https://matchcentral.in/balaji99",
         "heroColor": "",
-        "heroBg": "#2dd4bf",
-        "heroText": ""
+        "heroBg": "#ff943c",
+        "heroText": "#111318"
       },
       "channels": [
         {
@@ -1175,7 +1076,8 @@
         {
           "name": "Fancode",
           "label": "HLS",
-          "url": "https://sonucdn-v6.pages.dev/player/plyrr/?url=https://in-mc-vod.fancode.com/mumbai/4251073_english_hls_73d193f75482488_1ta-di_h264/720p.m3u8"
+          "url": "https://sonucdn-v6.pages.dev/player/plyrr/?url=https://in-mc-vod.fancode.com/mumbai/4251073_english_hls_73d193f75482488_1ta-di_h264/720p.m3u8",
+          "external": true
         }
       ],
       "startMs": 1797064200000
@@ -1194,10 +1096,9 @@
       <span>All Matches</span>
     </a>
 
-    <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="Switch Between Dark And Light Theme">
-      <span class="ts-opt ts-l" aria-hidden="true">Light</span>
-      <span class="ts-opt ts-r" aria-hidden="true">Dark</span>
-      <span class="ts-knob" aria-hidden="true"><span class="material-icons-round" id="tsIcon">dark_mode</span></span>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch Between Dark And Light Theme">
+      <span class="material-icons-round" id="tsIcon" aria-hidden="true">dark_mode</span>
+      <span id="tsLabel">Dark</span>
     </button>
 
   </header>
@@ -1217,18 +1118,7 @@
           title="Live Match Stream"
           allow="encrypted-media; fullscreen; autoplay"
         ></iframe>
-        <div class="player-loader" id="playerLoader">
-          <img class="pl-poster" src="https://imgh.in/host/t4i7rv" alt="" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'" />
-          <div class="pl-shade" aria-hidden="true"></div>
-          <div class="pl-inner">
-            <button type="button" class="pl-play" id="plPlay" aria-label="Play The Live Stream">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.7-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>
-            </button>
-            <p class="pl-title" id="plTitle">Live Streaming Free</p>
-            <p class="pl-sub" id="plSub">Tap Play To Start Watching</p>
-            <div class="pl-ring" id="plRing" hidden aria-hidden="true"></div>
-          </div>
-        </div>
+        <div class="player-empty" id="playerEmpty" hidden>Pick Any Channel Below To Start Watching</div>
       </div>
 
     </div>
@@ -1246,7 +1136,7 @@
       <aside class="promo-box" id="promoBox" aria-label="Advertisement">
         <div class="promo-card" id="promoCard">
           <button type="button" class="promo-close" id="promoClose" aria-label="Hide This Advertisement">
-            <span>Hide</span>
+            <span class="material-icons-round" aria-hidden="true">close</span>
           </button>
           <a class="promo-link" href="https://matchcentral.in/balaji99" target="_blank" rel="sponsored noopener noreferrer">
             <span class="promo-media">
@@ -1255,6 +1145,7 @@
           </a>
         </div>
         <button type="button" class="promo-restore" id="promoRestore" hidden>
+          <span class="material-icons-round" aria-hidden="true">visibility</span>
           <span>Show</span>
         </button>
       </aside>
@@ -1471,8 +1362,8 @@
         document.documentElement.setAttribute('data-theme', theme);
         var icon = document.getElementById('tsIcon');
         if (icon) icon.textContent = theme === 'light' ? 'light_mode' : 'dark_mode';
-        var btn = document.getElementById('themeToggle');
-        if (btn) btn.setAttribute('aria-checked', theme === 'light' ? 'true' : 'false');
+        var label = document.getElementById('tsLabel');
+        if (label) label.textContent = theme === 'light' ? 'Light' : 'Dark';
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'light' ? '#eef1f6' : '#101216');
       }
@@ -1487,7 +1378,7 @@
       }
 
       /* ---------- Match Info Live Values ---------- */
-      var GENERATED_MS = 1797060611774;
+      var GENERATED_MS = 1797063061082;
       function fmtHMS(ms) {
         var s = Math.max(0, Math.floor(ms / 1000));
         var h = Math.floor(s / 3600);
@@ -1521,45 +1412,16 @@
       var grid = document.getElementById('channelsGrid');
       var countText = document.getElementById('channelCountText');
       var player = document.getElementById('mainPlayer');
-      var loader = document.getElementById('playerLoader');
-      var plTitle = document.getElementById('plTitle');
-      var plSub = document.getElementById('plSub');
-      var plRing = document.getElementById('plRing');
-      var plPlay = document.getElementById('plPlay');
       var overlay = document.getElementById('waOverlay');
       var activeChannelIdx = -1;
-      var loaderTimer = null;
-      var streamStarted = false;
 
-      var KIND_LABEL = { dash: 'DASH', hls: 'HLS', ext: 'EXT', live: 'LIVE' };
+      var KIND_LABEL = { dash: 'DASH', hls: 'HLS', ext: 'EXT' };
       function channelKind(ch) {
         var u = String(ch.url || '').toLowerCase();
         if (ch.external) return 'ext';
         if (u.indexOf('.mpd') !== -1 || u.indexOf('dash') !== -1) return 'dash';
         if (u.indexOf('.m3u8') !== -1 || u.indexOf('hls') !== -1) return 'hls';
         return 'live';
-      }
-
-      function showLoader(name) {
-        if (!loader) return;
-        if (plTitle) plTitle.textContent = name ? ('Loading ' + name) : 'Connecting To The Stream';
-        if (plSub) plSub.textContent = 'If It Does Not Start, Pick Any Channel Below';
-        if (plPlay) plPlay.hidden = true;
-        if (plRing) plRing.hidden = false;
-        loader.classList.remove('is-hidden');
-        if (loaderTimer) window.clearTimeout(loaderTimer);
-        loaderTimer = window.setTimeout(hideLoader, 12000);
-      }
-      function hideLoader() {
-        if (!loader) return;
-        if (loaderTimer) { window.clearTimeout(loaderTimer); loaderTimer = null; }
-        loader.classList.add('is-hidden');
-        if (plRing) plRing.hidden = true;
-      }
-      if (player) {
-        player.addEventListener('load', function () {
-          if (streamStarted) hideLoader();
-        });
       }
       function findFirstChannelIdx() {
         for (var i = 0; i < channels.length; i++) {
@@ -1574,6 +1436,7 @@
         grid.innerHTML = channels.map(function (ch, i) {
           var kind = channelKind(ch);
           var sub = ch.label ? escapeHtml(ch.label) : '';
+          var kindTag = kind === 'live' ? '' : '<span class="ch-kind">' + KIND_LABEL[kind] + '</span>';
           return (
             '<div class="ch-card rise' + (i === activeIdx ? ' is-active' : '') + (kind === 'ext' ? ' is-ext' : '') + '"' +
             ' data-index="' + i + '" role="listitem" tabindex="0"' +
@@ -1583,7 +1446,7 @@
               (sub ? '<span class="ch-sub">' + sub + '</span>' : '') +
               '<span class="ch-foot">' +
                 '<span class="ch-num">' + pad2(i + 1) + '</span>' +
-                '<span class="ch-kind">' + KIND_LABEL[kind] + '</span>' +
+                kindTag +
               '</span>' +
             '</div>'
           );
@@ -1606,6 +1469,13 @@
         });
       }
 
+      function loadChannel(idx) {
+        var ch = channels[idx];
+        if (!ch || ch.external) return;
+        setActiveCard(idx);
+        if (player) player.src = ch.url;
+      }
+
       function switchChannel(idx) {
         var ch = channels[idx];
         if (!ch) return;
@@ -1613,24 +1483,8 @@
           window.open(ch.url, '_blank', 'noopener,noreferrer');
           return;
         }
-        streamStarted = true;
-        setActiveCard(idx);
-        if (player) {
-          showLoader(ch.name);
-          player.src = ch.url;
-        }
-      }
-
-      if (plPlay) {
-        plPlay.addEventListener('click', function () {
-          var idx = findFirstChannelIdx();
-          if (idx === -1) {
-            if (plTitle) plTitle.textContent = 'No Stream Channel Available';
-            if (plSub) plSub.textContent = 'Please Check Back Later';
-            return;
-          }
-          switchChannel(idx);
-        });
+        loadChannel(idx);
+        schedulePopup(800);
       }
 
       /* ---------- Bottom Sheets ---------- */
@@ -1789,8 +1643,11 @@
       }
 
       /* ---------- WhatsApp Popup ---------- */
-      function showPopup() {
-        window.setTimeout(function () { if (overlay) overlay.classList.add('show'); }, 700);
+      function openWaPopup() {
+        if (overlay) overlay.classList.add('show');
+      }
+      function schedulePopup(delayMs) {
+        window.setTimeout(openWaPopup, delayMs || 800);
       }
       var waTopBtn = document.getElementById('waTopBtn');
       var waBottomBtn = document.getElementById('waBottomBtn');
@@ -1850,8 +1707,15 @@
       renderDiscFallback();
       buildFacts();
       if (countText) countText.textContent = String(channels.length) + (channels.length === 1 ? ' Channel' : ' Channels');
-      renderGrid(findFirstChannelIdx() === -1 ? 0 : findFirstChannelIdx());
-      showPopup();
+      var firstIdx = findFirstChannelIdx();
+      renderGrid(firstIdx === -1 ? 0 : firstIdx);
+      if (firstIdx !== -1) {
+        loadChannel(firstIdx);
+      } else {
+        var emptyBox = document.getElementById('playerEmpty');
+        if (emptyBox) emptyBox.hidden = false;
+      }
+      schedulePopup(2000);
       window.setInterval(updateFactStatus, 1000);
       window.setInterval(updateFactUpdated, 30000);
 
