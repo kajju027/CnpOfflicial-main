@@ -266,18 +266,18 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
     {
       "tournament": "International League T20 2026",
       "homeTeam": {
-        "name": "Desert Vipers",
+        "name": "MI Emirates",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
       "awayTeam": {
-        "name": "Abu Dhabi Knight Riders",
+        "name": "Dubai Capitals",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251075_53162_DV_ADKR_FC-APP.jpg",
-      "date": "12 December 2026 - 7:30 PM",
+      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251076_53162_MIE_DC_FC-APP.jpg",
+      "date": "13 December 2026 - 3:30 PM",
       "colors": {
-        "bg": "#2dd4bf",
-        "text": "#06231f"
+        "bg": "#fbbf24",
+        "text": "#2a1a00"
       },
       "watchUrl": "/home/live/ilt20.html"
     },
