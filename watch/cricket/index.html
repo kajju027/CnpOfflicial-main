@@ -8,27 +8,18 @@
 <meta name="author" content="CnpTV Live">
 <meta name="theme-color" content="#050912">
 
-<!-- Apply the saved theme before first paint -->
 <script>try{var t=localStorage.getItem("cnptv-theme");if(t!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
 
-<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://sonujson-v6.pages.dev" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Acme&family=Amaranth:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 
-<style>
-/* ============================================================
-   CnpTV Live v3 — clean studio look
-   Hand-written CSS. No framework. Flat backgrounds only.
-   ============================================================ */
-
-/* ── Tokens ─────────────────────────────────────────────── */
-:root {
+<style>:root {
   color-scheme: light;
-  /* Light theme: cool mist, not flat white. Cards sit above the page. */
+
   --bg: #dfe6ef;
   --head-bg: rgba(224, 232, 241, .82);
   --card: #f8fafc;
@@ -84,7 +75,6 @@
   --shadow-lift: 0 2px 6px rgba(0, 0, 0, .55), 0 28px 44px -26px rgba(0, 0, 0, 1);
 }
 
-/* ── Reset ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; border: 0 solid var(--line); }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body {
@@ -116,13 +106,12 @@ img, svg, video { display: block; max-width: 100%; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
 }
 .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
-/* Title Case for every English label, as asked. Chips and badges set their own case. */
+
 .wrap, .head-inner { text-transform: capitalize; }
 .wrap { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 1rem; }
 @media (min-width: 640px) { .wrap { padding: 0 1.75rem; } }
 .page-watch .wrap { max-width: 78rem; }
 
-/* ── Header ────────────────────────────────────────────── */
 .site-head {
   position: sticky; top: 0; z-index: 30;
   background: var(--head-bg);
@@ -157,10 +146,6 @@ img, svg, video { display: block; max-width: 100%; }
 .back-btn:hover { border-color: var(--teal); color: var(--teal-ink); background: var(--teal-soft); }
 .back-btn svg { width: 1rem; height: 1rem; }
 
-/* Theme switch: a sliding knob, like the switch on a phone.
-   Dark is on: knob sits right with the moon, label reads Dark.
-   Light is off: knob slides left, the moon turns into the sun,
-   and the Light label moves to the other side. */
 .theme-switch {
   position: relative; flex-shrink: 0;
   display: inline-flex; align-items: center;
@@ -192,7 +177,6 @@ img, svg, video { display: block; max-width: 100%; }
 .theme-switch .ts-label { left: 2.1rem; right: .4rem; text-align: left; }
 .theme-switch[data-on="true"] .ts-label { left: .4rem; right: 2.1rem; text-align: right; }
 
-/* ── Home head ─────────────────────────────────────────── */
 .page-head { padding: 1.5rem 0 .25rem; }
 .page-head h1 {
   font-size: clamp(1.6rem, 4.6vw, 2.1rem);
@@ -200,7 +184,6 @@ img, svg, video { display: block; max-width: 100%; }
 }
 .page-head p { margin-top: .4rem; max-width: 44ch; font-size: .875rem; color: var(--muted); }
 
-/* ── Filters ───────────────────────────────────────────── */
 .filters {
   display: flex; gap: .4rem;
   margin: 1rem -1rem 0; padding: .2rem 1rem;
@@ -224,7 +207,6 @@ img, svg, video { display: block; max-width: 100%; }
 .filter-dot { width: .38rem; height: .38rem; border-radius: 50%; background: var(--live); }
 .filter[aria-pressed="true"] .filter-dot { background: var(--live); }
 
-/* ── Grid ──────────────────────────────────────────────── */
 .match-grid {
   display: grid; gap: 1rem;
   grid-template-columns: minmax(0, 1fr);
@@ -233,7 +215,6 @@ img, svg, video { display: block; max-width: 100%; }
 @media (min-width: 560px) { .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; } }
 
-/* ── Match card ────────────────────────────────────────── */
 .match-card {
   position: relative;
   display: flex; flex-direction: column;
@@ -250,7 +231,6 @@ img, svg, video { display: block; max-width: 100%; }
   box-shadow: var(--shadow-lift);
 }
 
-/* Status pill */
 .chip {
   display: inline-flex; align-items: center; gap: .35rem;
   padding: .24rem .55rem;
@@ -263,7 +243,7 @@ img, svg, video { display: block; max-width: 100%; }
 .chip-end { background: var(--surface-2); color: var(--muted); border-color: var(--line-strong); }
 .chip .dot { width: .34rem; height: .34rem; border-radius: 50%; background: currentColor; }
 .chip-live .dot { background: #fff; animation: pulse 1.8s ease-in-out infinite; }
-/* On poster art the pill is always light, so it reads on any team colour. */
+
 .chip-art { padding: .34rem .72rem; font-size: .72rem; letter-spacing: .05em; }
 .chip-art .dot { width: .44rem; height: .44rem; }
 .chip-art.chip-live { background: #fff; color: #0b0f16; box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .6); }
@@ -271,7 +251,6 @@ img, svg, video { display: block; max-width: 100%; }
 .chip-art.chip-up { background: #fff; color: #0b0f16; border-color: transparent; box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .6); }
 .chip-art.chip-end { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .4); }
 
-/* Card info */
 .card-info { display: block; padding: .6rem .75rem .7rem; }
 .card-top {
   display: flex; align-items: center; justify-content: space-between; gap: .5rem;
@@ -323,7 +302,7 @@ img, svg, video { display: block; max-width: 100%; }
 }
 .match-card:hover .card-cta { box-shadow: 0 8px 22px -10px var(--teal); }
 .card-cta svg { width: .8rem; height: .8rem; }
-/* Upcoming matches: the button says Coming Soon, the whole card still opens the player. */
+
 .card-cta.soon {
   background: transparent;
   border: 1px solid var(--line-strong);
@@ -334,7 +313,6 @@ img, svg, video { display: block; max-width: 100%; }
 .match-card:hover .card-cta.soon { border-color: var(--teal); color: var(--teal-ink); background: var(--teal-soft); }
 .match-card:hover .card-cta.soon svg { color: var(--teal-ink); }
 
-/* ── Empty + loading ───────────────────────────────────── */
 .empty {
   margin-top: 1.1rem;
   padding: 3rem 1.25rem;
@@ -358,7 +336,6 @@ img, svg, video { display: block; max-width: 100%; }
   animation: shimmer 1.6s linear infinite;
 }
 
-/* ── Watch page ────────────────────────────────────────── */
 .watch-title {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
   gap: .35rem .55rem;
@@ -393,7 +370,7 @@ img, svg, video { display: block; max-width: 100%; }
 .player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
 .player-frame video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 .player-frame[data-fit="fill"] video { object-fit: fill; }
-/* No stream yet: same frame, softer fill, so it does not read as a dead player. */
+
 .player-frame.empty {
   background:
     radial-gradient(120% 100% at 50% 0%, rgba(46, 230, 208, .09), transparent 62%),
@@ -413,7 +390,7 @@ img, svg, video { display: block; max-width: 100%; }
 .player-frame .shaka-controls-button-panel > button:hover {
   background: rgba(255, 255, 255, .14);
 }
-/* Play button has its own colour: teal glass, so play, buffer and base all differ. */
+
 .player-frame .shaka-play-button {
   width: 3.7rem; height: 3.7rem; padding: 0;
   background: rgba(12, 122, 121, .62);
@@ -423,6 +400,9 @@ img, svg, video { display: block; max-width: 100%; }
   transition: background-color .16s ease, box-shadow .16s ease;
 }
 .player-frame .shaka-play-button:hover { background: rgba(12, 122, 121, .92); box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .9), 0 0 40px -4px rgba(46, 230, 208, .7); }
+.player-frame[data-load="failed"] .shaka-play-button,
+.player-frame[data-load="idle"] .shaka-play-button { display: none !important; }
+.player-frame[data-playing="true"] .shaka-play-button { pointer-events: none; }
 .player-frame .shaka-scrim-container {
   background: linear-gradient(0deg, rgba(3, 6, 11, .92) 0%, rgba(3, 6, 11, .55) 28%, rgba(3, 6, 11, 0) 72%);
 }
@@ -431,8 +411,7 @@ img, svg, video { display: block; max-width: 100%; }
   height: 6px; border-radius: 999px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
 }
-/* Player clock: wider spacing and fixed-width digits, so it does not jump. */
-/* Player clock: one line, even width, so the digits do not jump or wrap. */
+
 .player-frame .shaka-current-time {
   flex: 0 0 auto; width: auto; min-width: 4.6rem;
   white-space: nowrap; text-align: center;
@@ -503,7 +482,6 @@ img, svg, video { display: block; max-width: 100%; }
 }
 .watch-league span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Channels */
 .channels {
   margin-top: 1.1rem;
   padding: .9rem .9rem 1rem;
@@ -579,7 +557,6 @@ img, svg, video { display: block; max-width: 100%; }
 }
 .no-streams b { display: block; margin-bottom: .2rem; color: var(--text); font-size: .85rem; }
 
-/* Info + disclaimer */
 .watch-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 .info-btn {
   display: inline-flex; align-items: center; gap: .45rem;
@@ -611,7 +588,6 @@ img, svg, video { display: block; max-width: 100%; }
 .share-btn.copied { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink); }
 .share-btn.copied .share-mark { background: var(--teal); color: var(--on-teal); }
 
-/* Disclaimer: a quiet sheet with a golden top rule and numbered lines. */
 .panel {
   position: relative;
   margin-top: .7rem;
@@ -682,7 +658,6 @@ img, svg, video { display: block; max-width: 100%; }
 .wa-link svg { width: 1rem; height: 1rem; color: #25d366; }
 .panel-foot small { font-size: .72rem; color: var(--muted); }
 
-/* ── Misc ──────────────────────────────────────────────── */
 .missing { display: grid; place-items: center; min-height: 70vh; text-align: center; padding: 2rem 1rem; }
 .missing h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
 .missing p { margin-top: .4rem; font-size: .85rem; color: var(--muted); }
@@ -706,7 +681,6 @@ img, svg, video { display: block; max-width: 100%; }
   }
 }
 
-/* Updated reference poster */
 :root {
   --poster-charcoal: oklch(.252 0 0);
   --poster-orange: oklch(.705 .187 48);
@@ -736,34 +710,214 @@ img, svg, video { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .ribbon-light { animation: none; stroke-dasharray: none; opacity: .07; } }
 
 .poster-logo b { display: grid; place-items: center; width: 100%; height: 100%; }
-</style>
+
+
+.popup-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(0, 0, 0, .92);
+      display: flex;
+      padding: 12px;
+      z-index: 99999;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .popup-box {
+      width: 100%;
+      max-width: 340px;
+      margin: auto;
+      background: #1C1D22;
+      border: 2px solid #00BFFF;
+      border-radius: 24px;
+      padding: 29px 20px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        0 0 14px rgba(0, 191, 255, .30),
+        0 18px 40px rgba(0, 0, 0, .55);
+      animation: popIn .5s cubic-bezier(.175, .885, .32, 1.275) both;
+    }
+
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(.8) translateY(30px) }
+      60%  { opacity: 1; transform: scale(1.03) translateY(-4px) }
+      100% { opacity: 1; transform: scale(1) translateY(0) }
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1.5px solid rgba(255, 204, 0, .5);
+      border-radius: 50%;
+      background: rgba(255, 204, 0, .12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background .18s, border-color .18s, transform .18s;
+    }
+
+    .popup-close::after {
+      content: '';
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      bottom: -7px;
+      left: -7px;
+    }
+
+    .popup-close:hover {
+      background: rgba(255, 204, 0, .22);
+      border-color: rgba(255, 204, 0, .8);
+    }
+
+    .popup-close:active { transform: scale(.9) }
+
+    .popup-close:focus-visible {
+      outline: 2px solid #ffcc00;
+      outline-offset: 2px;
+    }
+
+    .popup-close svg {
+      display: block;
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .popup-title {
+      color: #ffcc00;
+      font-family: 'Acme', sans-serif;
+      font-size: clamp(21px, 6.4vw, 27px);
+      margin-bottom: 9px;
+    }
+
+    .popup-text {
+      margin-bottom: 22px;
+    }
+
+    .popup-text b {
+      color: #fff;
+      font-family: 'Amaranth', sans-serif;
+      font-size: clamp(16px, 4.8vw, 18px);
+      letter-spacing: .4px;
+      display: block;
+    }
+
+    .btn-popup {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Amaranth', sans-serif;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      transition: transform .18s;
+    }
+
+    .btn-popup:active { transform: scale(.95) }
+
+    .btn-join-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 18px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      color: #fff;
+      background: linear-gradient(180deg, #1ba7ff, #0a7fd8);
+      box-shadow: 0 5px 18px rgba(0, 150, 255, .30);
+      transition: transform .18s, filter .18s;
+    }
+
+    .btn-join-main:hover { filter: brightness(1.07) }
+
+    .btn-join-main svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .btn-joined-main {
+      display: block;
+      width: 90%;
+      height: 42px;
+      padding: 0 14px;
+      margin: 0 auto;
+      background: transparent;
+      color: #aab0bd;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 9px;
+      transition: color .18s, border-color .18s, transform .18s;
+    }
+
+    .btn-joined-main:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .32);
+    }
+
+    @media (max-width: 360px) {
+      .popup-box { padding: 24px 16px 16px }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+.filters.liquid { position: relative; }
+.filters-liquid {
+  position: absolute; top: 0; left: 0;
+  display: block; z-index: 0; pointer-events: none;
+}
+.filters.liquid .filter { position: relative; z-index: 1; }
+.filters.liquid .filter[aria-pressed="true"] {
+  background: transparent; border-color: transparent;
+}</style>
 </head>
 <body><div id="root"></div>
 <script>
 (() => {
   "use strict";
 
-  /* ============================================================
-     CnpTV Live — vanilla JavaScript, no framework.
-     Sections (they mirror the stylesheet order):
-       1. Config            5. Icons + DOM helpers
-       2. Text helpers      6. Theme switch
-       3. Clock (IST)       7. Header, poster, match card
-       4. Schedule model    8. Views: loading / home / watch / missing
-                            9. Shaka player
-                           10. App state + boot
-     ============================================================ */
-
-  /* ── 1. Config ──────────────────────────────────────────── */
-
   const SCHEDULE_URL = "https://sonujson-v6.pages.dev/Data/events/allinone.json";
   const STREAM_PROXY = "https://stream-sprout-proxy.lovable.app/api/proxy?u=";
   const WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VaeylYYBPzjVNomWuZ0T";
-  const MAX_LIVE_MS = 43200000;   // a match without an end time stays "live" for 12h
-  const REFRESH_MS = 60000;       // schedule poll interval
-  const TIME_ZONE = "Asia/Kolkata"; // every clock on this page is IST
+  const MAX_LIVE_MS = 43200000;
+  const REFRESH_MS = 60000;
+  const TIME_ZONE = "Asia/Kolkata";
 
-  const SHAKA_VERSION = "4.16.59";
+  const SHAKA_VERSION = "4.16.57";
   const SHAKA_DIST = "https://cdn.jsdelivr.net/npm/shaka-player@" + SHAKA_VERSION + "/dist";
   const MUX_JS = "https://cdn.jsdelivr.net/npm/mux.js@7.1.0/dist/mux.min.js";
 
@@ -781,8 +935,6 @@ img, svg, video { display: block; max-width: 100%; }
     "If you own something listed here and want it removed, message us and we will take it down quickly."
   ];
 
-  /* ── 2. Text helpers ────────────────────────────────────── */
-
   function clean(value) {
     return value == null ? "" : String(value).trim();
   }
@@ -794,7 +946,10 @@ img, svg, video { display: block; max-width: 100%; }
     return undefined;
   }
 
-  /* Title Case every display name, keeping cricket acronyms upper case. */
+  function defined(value, fallback) {
+    return value != null ? value : fallback;
+  }
+
   const ACRONYMS = /\b(icc|ipl|odi|t20|t10|u19|psl|bbl|wbbl|cpl|lpl|ilt|sa20|usa|uae|ind|aus|nz|eng|pak|sl|ban|wi|afg|hd|fhd|sd|aq|alt|in)\b/gi;
 
   function titleCase(value) {
@@ -831,11 +986,8 @@ img, svg, video { display: block; max-width: 100%; }
     }
   }
 
-  /* ── 3. Clock (IST) ─────────────────────────────────────── */
-
   const dayFormatter = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE });
 
-  /* Parse "2026-12-12 05:30:00 IST" (or a UTC string) into epoch ms. */
   function parseScheduleTime(value, suffix) {
     let raw = clean(value).replace(/\s*IST$/i, "").replace(" ", "T");
     if (!raw) return null;
@@ -873,8 +1025,6 @@ img, svg, video { display: block; max-width: 100%; }
     if (hours) return hours + "h " + String(minutes).padStart(2, "0") + "m";
     return minutes + "m " + String(total % 60).padStart(2, "0") + "s";
   }
-
-  /* ── 4. Schedule model (feed JSON → UI objects) ─────────── */
 
   function normalizeStream(input, index) {
     const raw = typeof input === "string" ? { link: input } : (input && typeof input === "object" ? input : null);
@@ -949,15 +1099,15 @@ img, svg, video { display: block; max-width: 100%; }
       title: clean(raw.title),
       league: clean(event.name) || clean(event.type) || clean(event.league) ||
               clean(raw.league) || clean(raw.title) || clean(event.category),
-      leagueLogo: safeUrl(firstDefined(event, ["logo"]) ?? firstDefined(raw, ["logo"])),
-      category: clean(event.category ?? raw.cat) || "Cricket",
+      leagueLogo: safeUrl(defined(firstDefined(event, ["logo"]), firstDefined(raw, ["logo"]))),
+      category: clean(defined(event.category, raw.cat)) || "Cricket",
       teamA: clean(event.teamA),
       teamB: clean(event.teamB),
-      logoA: safeUrl(event.teamAFlag ?? event.teamALogo),
-      logoB: safeUrl(event.teamBFlag ?? event.teamBLogo),
-      start: parseScheduleTime(event.startTimeIST, "+05:30") ?? parseScheduleTime(event.startTimeUTC, "Z"),
-      end: parseScheduleTime(event.endTimeIST, "+05:30") ?? parseScheduleTime(event.endTimeUTC, "Z"),
-      feedStatus: clean(raw.status ?? event.status).toLowerCase(),
+      logoA: safeUrl(defined(event.teamAFlag, event.teamALogo)),
+      logoB: safeUrl(defined(event.teamBFlag, event.teamBLogo)),
+      start: defined(parseScheduleTime(event.startTimeIST, "+05:30"), parseScheduleTime(event.startTimeUTC, "Z")),
+      end: defined(parseScheduleTime(event.endTimeIST, "+05:30"), parseScheduleTime(event.endTimeUTC, "Z")),
+      feedStatus: clean(defined(raw.status, event.status)).toLowerCase(),
       streams: streams
     };
   }
@@ -974,7 +1124,6 @@ img, svg, video { display: block; max-width: 100%; }
     return matches;
   }
 
-  /* Live / upcoming / ended — feed status first, clock as fallback. */
   function matchStatus(match, now) {
     if (/end|finish|complete/.test(match.feedStatus)) return "ended";
     if (match.end && now >= match.end) return "ended";
@@ -987,13 +1136,12 @@ img, svg, video { display: block; max-width: 100%; }
   function groupMatches(matches, now) {
     const groups = { live: [], upcoming: [], ended: [] };
     for (const match of matches) groups[matchStatus(match, now)].push(match);
-    const byStart = (a, b) => (a.start ?? 9007199254740991) - (b.start ?? 9007199254740991);
+    const byStart = (a, b) => defined(a.start, Infinity) - defined(b.start, Infinity);
     groups.live.sort(byStart);
     groups.upcoming.sort(byStart);
     return groups;
   }
 
-  /* Decide duel vs single-team poster and which side gets which name/logo. */
   const TEAM_PLACEHOLDER = /^team [ab]$/i;
 
   function teamInfo(match) {
@@ -1018,7 +1166,6 @@ img, svg, video { display: block; max-width: 100%; }
     };
   }
 
-  /* A stable orange/blue ribbon tone per match. */
   function toneFor(id) {
     let hash = 0;
     for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
@@ -1028,8 +1175,6 @@ img, svg, video { display: block; max-width: 100%; }
   function streamKey(stream) {
     return stream ? [stream.url, stream.kind, stream.kid, stream.key].join("|") : "";
   }
-
-  /* ── 5. Icons + DOM helpers ─────────────────────────────── */
 
   const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -1045,7 +1190,6 @@ img, svg, video { display: block; max-width: 100%; }
     return node;
   }
 
-  /* Builds <div class="x" data-y="z">children</div> without any framework. */
   function el(tag, attrs, children) {
     const node = document.createElement(tag);
     if (attrs) {
@@ -1128,8 +1272,6 @@ img, svg, video { display: block; max-width: 100%; }
     return svg;
   }
 
-  /* ── 6. Theme switch ────────────────────────────────────── */
-
   let themeDark = true;
 
   function readTheme() {
@@ -1165,29 +1307,28 @@ img, svg, video { display: block; max-width: 100%; }
       document.documentElement.classList.toggle("dark", themeDark);
       try {
         localStorage.setItem("cnptv-theme", themeDark ? "dark" : "light");
-      } catch (error) { /* storage can be unavailable; the theme still switches */ }
+      } catch (error) {   }
       btn.dataset.on = String(themeDark);
       btn.setAttribute("aria-checked", String(themeDark));
       btn.setAttribute("aria-label", themeLabel());
       btn.title = themeLabel();
       label.textContent = themeDark ? "Dark" : "Light";
       knob.replaceChildren(icon(themeDark ? "moon" : "sun"));
+      document.dispatchEvent(new CustomEvent("cnptv:theme"));
     });
 
     return btn;
   }
 
-  /* ── 7. Header, chips, poster, match card ───────────────── */
-
   function buildHeader(variant) {
     const inner = el("div", { class: "head-inner" });
     if (variant === "home") {
       const brand = el("button", { type: "button", class: "brand", "aria-label": "CnpTV Live home" }, ["CnpTV ", el("span", { text: "Live" })]);
-      brand.addEventListener("click", () => { location.hash = ""; });
+      brand.addEventListener("click", () => { location.href = homeHref(); });
       inner.append(el("div", { class: "head-left" }, [brand]));
     } else {
       const back = el("button", { type: "button", class: "back-btn" }, [icon("back"), "All matches"]);
-      back.addEventListener("click", () => { location.hash = ""; });
+      back.addEventListener("click", () => { location.href = homeHref(); });
       inner.append(back);
     }
     inner.append(buildThemeSwitch());
@@ -1202,7 +1343,6 @@ img, svg, video { display: block; max-width: 100%; }
     return chip;
   }
 
-  /* Team/tournament logo with a initials fallback when the image fails. */
   function logo(src, name, className, priority, decorative) {
     const wrap = el("span", { class: className });
     if (src) {
@@ -1242,7 +1382,6 @@ img, svg, video { display: block; max-width: 100%; }
     return gradient;
   }
 
-  /* The 16:9 card artwork: charcoal background, two logos, ribbon sweep. */
   function buildPoster(match, status, priority) {
     const teams = teamInfo(match);
     const poster = el("span", {
@@ -1345,16 +1484,15 @@ img, svg, video { display: block; max-width: 100%; }
       ])
     ]);
 
-    card.addEventListener("click", () => { location.hash = match.id; });
+    card.addEventListener("click", () => { location.href = watchHref(match.id, 0); });
     return card;
   }
 
-  /* ── 8. Views ───────────────────────────────────────────── */
-
   const root = document.getElementById("root");
+  normalizeLegacyHash();
   const state = {
-    matches: null,                 // null = first load not finished yet
-    route: readRoute(),            // "#matchId&src=n" → { id, src }
+    matches: null,
+    route: readRoute(),
     filter: "all",
     now: Date.now(),
     watchMatch: null
@@ -1362,6 +1500,7 @@ img, svg, video { display: block; max-width: 100%; }
   let view = { type: "boot" };
   let lastHomeSignature = "";
   let watchRefs = null;
+  let homeRefs = null;
   let activeIndex = 0;
   let failedChannels = new Set();
   let playerState = "loading";
@@ -1371,9 +1510,25 @@ img, svg, video { display: block; max-width: 100%; }
   let playerCtrl = null;
 
   function readRoute() {
+    const query = new URLSearchParams(location.search);
+    return { id: clean(query.get("id")), src: Math.max(0, Number(query.get("src")) || 0) };
+  }
+
+  function watchHref(id, src) {
+    return location.pathname + "?id=" + encodeURIComponent(id) + "&src=" + (Number(src) || 0);
+  }
+
+  function homeHref() {
+    return location.pathname;
+  }
+
+  function normalizeLegacyHash() {
+    if (!location.hash || location.hash === "#") return;
     const parts = location.hash.slice(1).split("&");
+    const id = clean(decodeURIComponent(parts[0] || ""));
     const query = new URLSearchParams(parts[1] || "");
-    return { id: parts[0] || "", src: Math.max(0, Number(query.get("src")) || 0) };
+    const src = Math.max(0, Number(query.get("src")) || 0);
+    history.replaceState(null, "", id ? watchHref(id, src) : homeHref());
   }
 
   function findMatch(id) {
@@ -1391,14 +1546,233 @@ img, svg, video { display: block; max-width: 100%; }
     return out;
   }
 
-  /* Only rebuild the grid when its content actually changed, so images
-     and the one-second clock never fight each other. */
   function homeSignature(groups) {
     let signature = dayKey(state.now) + "|" + state.filter;
     for (const entry of visibleMatches(groups)) {
       signature += "|" + entry.match.id + ":" + entry.status + ":" + entry.match.streams.length;
     }
     return signature;
+  }
+
+  const REDUCED_MOTION = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function clamp(value, min, max) {
+    return value < min ? min : value > max ? max : value;
+  }
+
+  function smoothMin(a, b, k) {
+    const h = clamp(0.5 + 0.5 * (b - a) / k, 0, 1);
+    return b + (a - b) * h - k * h * (1 - h);
+  }
+
+  function segmentDistance(x, y, ax, ay, bx, by) {
+    const abx = ax - bx, aby = ay - by;
+    const length2 = abx * abx + aby * aby || 1;
+    let t = ((x - bx) * abx + (y - ay) * aby) / length2;
+    t = clamp(t, 0, 1);
+    const dx = x - (bx + abx * t), dy = y - (ay + aby * t);
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function parseColor(value, fallback) {
+    const raw = clean(value).toLowerCase();
+    let match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/.exec(raw);
+    if (match) return { r: parseInt(match[1], 16), g: parseInt(match[2], 16), b: parseInt(match[3], 16) };
+    match = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(raw);
+    if (match) return {
+      r: parseInt(match[1] + match[1], 16),
+      g: parseInt(match[2] + match[2], 16),
+      b: parseInt(match[3] + match[3], 16)
+    };
+    match = /^rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(raw);
+    if (match) return { r: Number(match[1]), g: Number(match[2]), b: Number(match[3]) };
+    return fallback;
+  }
+
+  class MercuryIndicator {
+    constructor(nav) {
+      this.loop = (now) => {
+        this.raf = 0;
+        if (!this.canvas.isConnected) return;
+        const step = clamp((now - this.lastTime) / 1000, 0.001, 0.032);
+        this.lastTime = now;
+        const stiffness = 170;
+        const damping = 23;
+        const accel = -stiffness * (this.pos - this.target) - damping * this.vel;
+        this.vel += accel * step;
+        this.pos += this.vel * step;
+        this.draw();
+        const settled = Math.abs(this.pos - this.target) < 0.35 && Math.abs(this.vel) < 9;
+        if (settled) {
+          if (++this.calm > 5) {
+            this.pos = this.target;
+            this.vel = 0;
+            this.draw();
+            return;
+          }
+        } else {
+          this.calm = 0;
+        }
+        this.raf = requestAnimationFrame(this.loop);
+      };
+      this.nav = nav;
+      this.canvas = document.createElement("canvas");
+      this.canvas.className = "filters-liquid";
+      this.canvas.setAttribute("aria-hidden", "true");
+      this.ctx = this.canvas.getContext("2d");
+      this.pos = 0;
+      this.vel = 0;
+      this.target = 0;
+      this.track = null;
+      this.raf = 0;
+      this.lastTime = 0;
+      this.calm = 0;
+      this.width = 1;
+      this.height = 1;
+      this.dpr = 1;
+      this.rgb = { r: 13, g: 22, b: 38 };
+      nav.classList.add("liquid");
+      nav.insertBefore(this.canvas, nav.firstChild);
+      this.measure();
+      this.snapTo(this.activeButton());
+      this.onResize = () => this.refresh();
+      this.onTheme = () => this.refresh();
+      window.addEventListener("resize", this.onResize);
+      document.addEventListener("cnptv:theme", this.onTheme);
+      if (typeof ResizeObserver === "function") {
+        this.observer = new ResizeObserver(() => this.refresh());
+        this.observer.observe(nav);
+      }
+    }
+
+    activeButton() {
+      return this.nav.querySelector('.filter[aria-pressed="true"]');
+    }
+
+    measure() {
+      const nav = this.nav;
+      this.dpr = clamp(window.devicePixelRatio || 1, 1, 2);
+      this.width = Math.max(nav.scrollWidth, nav.clientWidth, 1);
+      this.height = Math.max(nav.clientHeight, 1);
+      this.canvas.width = Math.round(this.width * this.dpr);
+      this.canvas.height = Math.round(this.height * this.dpr);
+      this.canvas.style.width = this.width + "px";
+      this.canvas.style.height = this.height + "px";
+      this.rgb = parseColor(getComputedStyle(nav).getPropertyValue("--text"), this.rgb);
+    }
+
+    boundsOf(button) {
+      return {
+        cx: button.offsetLeft + button.offsetWidth / 2,
+        cy: button.offsetTop + button.offsetHeight / 2,
+        halfW: button.offsetWidth / 2,
+        r: button.offsetHeight / 2
+      };
+    }
+
+    snapTo(button) {
+      if (!button) return;
+      const bounds = this.boundsOf(button);
+      this.track = bounds;
+      this.pos = bounds.cx;
+      this.target = bounds.cx;
+      this.vel = 0;
+      this.draw();
+    }
+
+    glideTo(button) {
+      if (!button) return;
+      this.measure();
+      this.track = this.boundsOf(button);
+      this.target = this.track.cx;
+      if (REDUCED_MOTION) {
+        this.snapTo(button);
+        return;
+      }
+      if (!this.raf) {
+        this.lastTime = performance.now();
+        this.calm = 0;
+        this.raf = requestAnimationFrame(this.loop);
+      }
+    }
+
+    refresh() {
+      if (!this.canvas.isConnected) return;
+      this.measure();
+      this.snapTo(this.activeButton());
+    }
+
+    destroy() {
+      if (this.raf) cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      window.removeEventListener("resize", this.onResize);
+      document.removeEventListener("cnptv:theme", this.onTheme);
+      if (this.observer) this.observer.disconnect();
+      this.observer = null;
+    }
+
+    draw() {
+      const track = this.track;
+      const ctx = this.ctx;
+      if (!track || !ctx) return;
+      const dpr = this.dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, this.width, this.height);
+
+      const speed = Math.abs(this.vel);
+      const stretch = clamp(speed * 0.045, 0, 26);
+      const bulge = 2.6 + clamp(speed * 0.011, 0, 6.2);
+      const dropR = track.r + bulge;
+
+      const left = Math.max(0, Math.min(track.cx - track.halfW, this.pos - stretch - dropR) - 3);
+      const right = Math.min(this.width, Math.max(track.cx + track.halfW, this.pos + stretch + dropR) + 3);
+      const top = Math.max(0, Math.min(track.cy - track.r, track.cy - dropR) - 3);
+      const bottom = Math.min(this.height, Math.max(track.cy + track.r, track.cy + dropR) + 3);
+      if (right <= left || bottom <= top) return;
+
+      const pixelsW = Math.max(1, Math.round((right - left) * dpr));
+      const pixelsH = Math.max(1, Math.round((bottom - top) * dpr));
+      const mask = document.createElement("canvas");
+      mask.width = pixelsW;
+      mask.height = pixelsH;
+      const maskCtx = mask.getContext("2d");
+      if (!maskCtx) return;
+
+      const image = maskCtx.createImageData(pixelsW, pixelsH);
+      const data = image.data;
+      const merge = Math.max(14, track.r * 1.05);
+      const inset = Math.max(0, track.halfW - track.r);
+      const color = this.rgb;
+      let cursor = 0;
+      for (let py = 0; py < pixelsH; py++) {
+        const y = top + (py + 0.5) / dpr;
+        for (let px = 0; px < pixelsW; px++) {
+          const x = left + (px + 0.5) / dpr;
+          const pill = segmentDistance(x, y, track.cx - inset, track.cy, track.cx + inset, track.cy) - track.r;
+          const drop = segmentDistance(x, y, this.pos - stretch, track.cy, this.pos + stretch, track.cy) - dropR;
+          const alpha = clamp(0.5 - smoothMin(pill, drop, merge), 0, 1);
+          data[cursor] = color.r;
+          data[cursor + 1] = color.g;
+          data[cursor + 2] = color.b;
+          data[cursor + 3] = Math.round(alpha * 255);
+          cursor += 4;
+        }
+      }
+      maskCtx.putImageData(image, 0, 0);
+
+      maskCtx.globalCompositeOperation = "source-atop";
+      const sheen = maskCtx.createLinearGradient(0, 0, 0, pixelsH);
+      sheen.addColorStop(0, "rgba(255,255,255,0.20)");
+      sheen.addColorStop(0.45, "rgba(255,255,255,0.05)");
+      sheen.addColorStop(0.78, "rgba(255,255,255,0)");
+      sheen.addColorStop(1, "rgba(0,0,0,0.12)");
+      maskCtx.fillStyle = sheen;
+      maskCtx.fillRect(0, 0, pixelsW, pixelsH);
+      maskCtx.globalCompositeOperation = "source-over";
+
+      ctx.drawImage(mask, left, top, right - left, bottom - top);
+    }
   }
 
   function buildLoading() {
@@ -1430,33 +1804,21 @@ img, svg, video { display: block; max-width: 100%; }
       const btn = el("button", {
         type: "button",
         class: "filter",
+        "data-filter": filter.id,
         "aria-pressed": String(state.filter === filter.id)
       });
       if (filter.id === "live") btn.append(el("i", { class: "filter-dot", "aria-hidden": "true" }));
       btn.append(filter.label, el("small", { text: String(counts[filter.id]) }));
-      btn.addEventListener("click", () => {
-        if (state.filter === filter.id) return;
-        state.filter = filter.id;
-        buildHome();
-      });
+      btn.addEventListener("click", () => applyFilter(filter.id));
       nav.append(btn);
     }
     return nav;
   }
 
-  function buildHome() {
-    const groups = groupMatches(state.matches || [], state.now);
-    lastHomeSignature = homeSignature(groups);
-
+  function buildGrid(groups) {
     const entries = visibleMatches(groups);
-    let grid;
-    if (entries.length) {
-      grid = el("section", { class: "match-grid", "aria-label": "Matches" });
-      entries.forEach((entry, index) => {
-        grid.append(buildCard(entry.match, entry.status, state.now, index === 0));
-      });
-    } else {
-      grid = el("div", { class: "empty" }, [
+    if (!entries.length) {
+      return el("div", { class: "empty" }, [
         el("h2", { text: state.filter === "live" ? "Nothing Live Right Now" : "No Matches Scheduled" }),
         el("p", {
           text: state.filter === "live" && groups.upcoming.length
@@ -1465,6 +1827,19 @@ img, svg, video { display: block; max-width: 100%; }
         })
       ]);
     }
+    const grid = el("section", { class: "match-grid", "aria-label": "Matches" });
+    entries.forEach((entry, index) => {
+      grid.append(buildCard(entry.match, entry.status, state.now, index === 0));
+    });
+    return grid;
+  }
+
+  function buildHome() {
+    dropHomeRefs();
+    const groups = groupMatches(state.matches || [], state.now);
+    lastHomeSignature = homeSignature(groups);
+    const nav = buildFilters(groups);
+    const grid = buildGrid(groups);
 
     const page = el("div", { class: "page page-home" }, [
       buildHeader("home"),
@@ -1477,19 +1852,71 @@ img, svg, video { display: block; max-width: 100%; }
             el("h1", { text: "Live Cricket" }),
             el("p", { text: "Every Match In One Place. Pick A Match, Then Pick The Channel That Works Best For You." })
           ]),
-          buildFilters(groups),
+          nav,
           grid
         );
         return main;
       })()
     ]);
     root.replaceChildren(page);
+
+    homeRefs = { nav: nav, grid: grid, indicator: null };
+    try {
+      homeRefs.indicator = new MercuryIndicator(nav);
+    } catch (error) {
+
+      nav.classList.remove("liquid");
+      const broken = nav.querySelector(".filters-liquid");
+      if (broken) broken.remove();
+      homeRefs.indicator = null;
+    }
+  }
+
+  function dropHomeRefs() {
+    if (!homeRefs) return;
+    if (homeRefs.indicator) homeRefs.indicator.destroy();
+    homeRefs = null;
+  }
+
+  function applyFilter(id) {
+    if (!homeRefs || state.filter === id) return;
+    state.filter = id;
+    for (const button of homeRefs.nav.querySelectorAll(".filter")) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === id));
+    }
+    const target = homeRefs.nav.querySelector('.filter[data-filter="' + id + '"]');
+    if (homeRefs.indicator && target) homeRefs.indicator.glideTo(target);
+    rebuildGrid();
+  }
+
+  function updateFilterCounts(groups) {
+    if (!homeRefs) return;
+    const counts = {
+      live: groups.live.length,
+      upcoming: groups.upcoming.length,
+      all: groups.live.length + groups.upcoming.length
+    };
+    for (const button of homeRefs.nav.querySelectorAll(".filter")) {
+      const badge = button.querySelector("small");
+      const value = counts[button.dataset.filter];
+      if (badge && value != null) badge.textContent = String(value);
+    }
+  }
+
+  function rebuildGrid() {
+    if (!homeRefs) return;
+    const groups = groupMatches(state.matches || [], state.now);
+    lastHomeSignature = homeSignature(groups);
+    const next = buildGrid(groups);
+    homeRefs.grid.replaceWith(next);
+    homeRefs.grid = next;
+    updateFilterCounts(groups);
   }
 
   function tickHome() {
     const groups = groupMatches(state.matches || [], state.now);
     if (homeSignature(groups) !== lastHomeSignature) {
-      buildHome();
+      rebuildGrid();
       return;
     }
     for (const node of root.querySelectorAll("[data-live-elapsed]")) {
@@ -1500,7 +1927,7 @@ img, svg, video { display: block; max-width: 100%; }
 
   function buildMissing() {
     const button = el("button", { type: "button", class: "btn", text: "See Today's Matches" });
-    button.addEventListener("click", () => { location.hash = ""; });
+    button.addEventListener("click", () => { location.href = homeHref(); });
     const page = el("div", { class: "page" }, [
       buildHeader("home"),
       el("main", { class: "wrap missing" }, [
@@ -1513,8 +1940,6 @@ img, svg, video { display: block; max-width: 100%; }
     ]);
     root.replaceChildren(page);
   }
-
-  /* ── Watch page ─────────────────────────────────────────── */
 
   function watchTimeText(match, status) {
     let text = dateLabel(match.start, state.now) + " · " + clockLabel(match.start) + " IST";
@@ -1546,7 +1971,7 @@ img, svg, video { display: block; max-width: 100%; }
         }, 2200);
       }
       if (navigator.share) {
-        try { await navigator.share({ title: title, text: title, url: url }); } catch (error) { /* dismissed */ }
+        try { await navigator.share({ title: title, text: title, url: url }); } catch (error) {   }
         return;
       }
       window.open("https://wa.me/?text=" + encodeURIComponent(title + " " + url), "_blank", "noopener,noreferrer,width=640,height=720");
@@ -1700,6 +2125,7 @@ img, svg, video { display: block; max-width: 100%; }
     mountPlayerOrEmpty();
     renderChannelsContent();
     updateWatchMeta(true);
+    mountWatchPopup();
   }
 
   function setDisclaimer(open) {
@@ -1709,7 +2135,6 @@ img, svg, video { display: block; max-width: 100%; }
     watchRefs.panel.hidden = !open;
   }
 
-  /* Channel list + the "no streams yet" note. Safe to rebuild: no images. */
   function renderChannelsContent() {
     const match = state.watchMatch;
     if (!match || !watchRefs) return;
@@ -1759,7 +2184,7 @@ img, svg, video { display: block; max-width: 100%; }
     activeIndex = index;
     failedChannels.delete(index);
     playerState = "loading";
-    history.replaceState(null, "", "#" + match.id + "&src=" + index);
+    history.replaceState(null, "", watchHref(match.id, index));
     renderChannelsContent();
     const stream = match.streams[index];
     if (stream && playerCtrl) {
@@ -1792,8 +2217,6 @@ img, svg, video { display: block; max-width: 100%; }
     watchRefs.metaTime.textContent = watchTimeText(match, status);
   }
 
-  /* ── 9. Shaka player ────────────────────────────────────── */
-
   const loadedScripts = new Map();
   let shakaPromise = null;
 
@@ -1808,7 +2231,6 @@ img, svg, video { display: block; max-width: 100%; }
     });
   }
 
-  /* Fit / Fill / Zoom button added to Shaka's control bar. */
   function registerFitControl(shaka) {
     const modes = [
       { id: "fit", label: "Fit" },
@@ -1862,7 +2284,7 @@ img, svg, video { display: block; max-width: 100%; }
         link.href = SHAKA_DIST + "/controls.css";
         document.head.appendChild(link);
       }
-      await loadScript(MUX_JS).catch(() => { /* mux.js is optional */ });
+      await loadScript(MUX_JS).catch(() => {   });
       await loadScript(SHAKA_DIST + "/shaka-player.ui.js");
       const shaka = window.shaka;
       if (!shaka) throw new Error("Shaka failed to initialise");
@@ -1879,8 +2301,6 @@ img, svg, video { display: block; max-width: 100%; }
     ctrl.messageEl.style.display = text ? "" : "none";
   }
 
-  /* Direct first, then the same URL through the public proxy; DRM keys are
-     tried in both orders because some feeds swap kid and key. */
   function playbackRoutes(stream) {
     const routes = [{ proxy: false, swapKeys: false }];
     if (stream.kid) routes.push({ proxy: false, swapKeys: true });
@@ -1892,19 +2312,26 @@ img, svg, video { display: block; max-width: 100%; }
   function teardownPlayer() {
     if (!playerCtrl) return;
     playerCtrl.destroyed = true;
-    try { if (playerCtrl.overlay) playerCtrl.overlay.destroy(); } catch (error) { /* already gone */ }
-    try { if (playerCtrl.player) playerCtrl.player.destroy(); } catch (error) { /* already gone */ }
+    try { if (playerCtrl.overlay) playerCtrl.overlay.destroy(); } catch (error) {   }
+    try { if (playerCtrl.player) playerCtrl.player.destroy(); } catch (error) {   }
     playerCtrl = null;
   }
 
   function createPlayer() {
-    const frame = el("div", { class: "player-frame", "data-fit": "fit", "data-shaka-player-container": "" });
+    const frame = el("div", {
+      class: "player-frame", "data-fit": "fit", "data-load": "idle",
+      "data-playing": "false", "data-shaka-player-container": ""
+    });
     const video = el("video", { playsinline: true, autoplay: true, "data-shaka-player": "" });
     const textEl = el("p", { text: "Connecting…" });
     const messageEl = el("div", { class: "player-message", role: "status" }, [
       el("div", { class: "pm-inner" }, [el("span", { class: "pm-mark" }, [icon("bars")]), textEl])
     ]);
     frame.append(video, messageEl);
+
+    video.addEventListener("playing", () => frame.setAttribute("data-playing", "true"));
+    video.addEventListener("pause", () => frame.setAttribute("data-playing", "false"));
+    video.addEventListener("ended", () => frame.setAttribute("data-playing", "false"));
 
     const ctrl = {
       frame: frame, video: video, textEl: textEl, messageEl: messageEl,
@@ -1941,6 +2368,7 @@ img, svg, video { display: block; max-width: 100%; }
 
     ctrl.ready.catch(() => {
       if (!ctrl.destroyed) {
+        ctrl.frame.setAttribute("data-load", "failed");
         setMessage(ctrl, "Your Browser Can't Run The Video Player. Try Chrome, Edge Or Safari.");
         onPlayerState("failed");
       }
@@ -1958,11 +2386,14 @@ img, svg, video { display: block; max-width: 100%; }
       const route = routes[index];
       if (!route) {
         setMessage(ctrl, "This Channel Did Not Respond. Try Another Channel Below.");
+        ctrl.frame.setAttribute("data-load", "failed");
         onPlayerState("failed");
         return;
       }
 
       setMessage(ctrl, index === 0 ? "Connecting…" : route.proxy ? "Trying A Backup Route…" : "Reconnecting…");
+      ctrl.frame.setAttribute("data-load", "loading");
+      ctrl.frame.setAttribute("data-playing", "false");
       onPlayerState("loading");
 
       const url = route.proxy ? STREAM_PROXY + encodeURIComponent(stream.url) : stream.url;
@@ -1995,12 +2426,13 @@ img, svg, video { display: block; max-width: 100%; }
         await player.load(url, null, mimeType);
         if (ctrl.destroyed || token !== ctrl.token) return;
 
+        ctrl.frame.setAttribute("data-load", "ok");
         setMessage(ctrl, "");
         onPlayerState("playing");
-        ctrl.video.play().catch(() => { /* autoplay can be blocked; the button stays */ });
+        ctrl.video.play().catch(() => { });
       } catch (error) {
         if (ctrl.destroyed || token !== ctrl.token) return;
-        if (error && error.code === 7000) return; // interrupted by the next attempt
+        if (error && error.code === 7000) return;
         attempt(index + 1);
       }
     };
@@ -2008,8 +2440,6 @@ img, svg, video { display: block; max-width: 100%; }
     attempt(0);
   }
 
-  /* Keep the player mounted across schedule refreshes; only reload it when
-     the selected stream's URL/keys actually changed. */
   function mountPlayerOrEmpty() {
     const match = state.watchMatch;
     const streams = match.streams;
@@ -2047,12 +2477,172 @@ img, svg, video { display: block; max-width: 100%; }
     updateWatchMeta(true);
   }
 
-  /* ── 10. App state + boot ───────────────────────────────── */
+  const POPUNDER_AD_URL = "https://capitalhospitals.org/1/2a1aa6764f2ac5eca6a9750b10d1d164";
+  const POPUNDER_RETRY_DELAYS = [500, 1500];
+
+  const POPUP_JOIN_SCHEMES = [
+    { bg: "linear-gradient(135deg,#43a047,#2e7d32)", color: "#fff",    shadow: "rgba(67,160,71,.40)" },
+    { bg: "linear-gradient(90deg,#1bcc26,#17b823)",  color: "#fff",    shadow: "rgba(27,204,38,.38)" },
+    { bg: "linear-gradient(90deg,#11f7e0,#0dcaba)",  color: "#003d36", shadow: "rgba(17,247,224,.38)" },
+    { bg: "linear-gradient(90deg,#ffd60a,#ffb703)",  color: "#3d2b00", shadow: "rgba(255,190,10,.42)" },
+    { bg: "linear-gradient(90deg,#ff5fa2,#ff2d78)",  color: "#fff",    shadow: "rgba(255,93,162,.38)" },
+    { bg: "linear-gradient(90deg,#8e5bff,#6a35ff)",  color: "#fff",    shadow: "rgba(142,91,255,.38)" }
+  ];
+
+  const popupAd = {
+    state: "idle",
+    retries: 0,
+    timer: null,
+    popupClosed: false,
+    closing: false,
+    shown: false
+  };
+
+  window.__cnptvPopupAd = popupAd;
+
+  function isMobileDevice() {
+    const ua = navigator.userAgent || navigator.vendor || "";
+    if (/android|iphone|ipad|ipod|iemobile|blackberry|opera mini|mobile/i.test(ua)) return true;
+    if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+    return false;
+  }
+
+  function adOpenTab(url) {
+    if (!url) return;
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 150);
+  }
+
+  function startPopunder() {
+    if (!POPUNDER_AD_URL) return;
+    if (!popupAd.popupClosed) return;
+    if (popupAd.state === "loading" || popupAd.state === "ready") return;
+    if (navigator.onLine === false) return;
+
+    clearTimeout(popupAd.timer);
+    popupAd.timer = null;
+    popupAd.state = "loading";
+
+    const adScript = document.createElement("script");
+    adScript.setAttribute("data-cfasync", "false");
+    adScript.setAttribute("fetchpriority", "high");
+    adScript.async = true;
+
+    adScript.onload = () => {
+      popupAd.state = "ready";
+      adScript.onload = adScript.onerror = null;
+    };
+
+    adScript.onerror = () => {
+      adScript.onload = adScript.onerror = null;
+      if (adScript.parentNode) adScript.parentNode.removeChild(adScript);
+      popupAd.state = "failed";
+      if (popupAd.retries < POPUNDER_RETRY_DELAYS.length) {
+        popupAd.timer = setTimeout(startPopunder, POPUNDER_RETRY_DELAYS[popupAd.retries++]);
+      }
+    };
+
+    adScript.src = POPUNDER_AD_URL;
+    document.body.appendChild(adScript);
+  }
+
+  function primeAdNetwork() {
+    if (document.querySelector("link[data-cnptv-ad-hint]")) return;
+    const preconnect = document.createElement("link");
+    preconnect.rel = "preconnect";
+    preconnect.href = "https://capitalhospitals.org/";
+    preconnect.setAttribute("data-cnptv-ad-hint", "");
+    document.head.appendChild(preconnect);
+
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "script";
+    preload.href = POPUNDER_AD_URL;
+    preload.setAttribute("fetchpriority", "high");
+    preload.setAttribute("data-cnptv-ad-hint", "");
+    document.head.appendChild(preload);
+  }
+
+  function dismissPopup(overlay, cleanup) {
+    if (!overlay || popupAd.closing || overlay.style.display === "none") return;
+    popupAd.closing = true;
+    overlay.style.transition = "opacity .2s";
+    overlay.style.opacity = "0";
+    overlay.style.pointerEvents = "none";
+    overlay.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      if (cleanup) cleanup();
+      popupAd.closing = false;
+      popupAd.popupClosed = true;
+      startPopunder();
+    }, 220);
+  }
+
+  function mountWatchPopup() {
+    if (popupAd.shown) return;
+    popupAd.shown = true;
+    primeAdNetwork();
+
+    const joinScheme = POPUP_JOIN_SCHEMES[Math.floor(Math.random() * POPUP_JOIN_SCHEMES.length)];
+
+    const closeMark = svgEl("svg", { viewBox: "0 0 12 12", fill: "none", "aria-hidden": "true" });
+    closeMark.append(
+      svgEl("line", { x1: "2.5", y1: "2.5", x2: "9.5", y2: "9.5", stroke: "#FFCC00", "stroke-width": "2", "stroke-linecap": "round" }),
+      svgEl("line", { x1: "9.5", y1: "2.5", x2: "2.5", y2: "9.5", stroke: "#FFCC00", "stroke-width": "2", "stroke-linecap": "round" })
+    );
+
+    const overlay = el("div", {
+      class: "popup-overlay",
+      id: "popup",
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-labelledby": "popupTitle"
+    });
+    const btnClose = el("button", { class: "popup-close", id: "popupClose", type: "button", "aria-label": "Close Popup" }, [closeMark]);
+    const btnJoin = el("button", { class: "btn-popup btn-join-main", id: "btnJoinNow", type: "button" }, [el("span", { text: "JOIN NOW" })]);
+    const btnJoined = el("button", { class: "btn-popup btn-joined-main", id: "btnAlreadyJoined", type: "button", text: "Continue Watching" });
+
+    overlay.append(el("div", { class: "popup-box" }, [
+      btnClose,
+      el("div", { class: "popup-title", id: "popupTitle", text: "Follow Us" }),
+      el("div", { class: "popup-text" }, [el("b", { text: "CRICKET NEWS POINT" })]),
+      btnJoin,
+      btnJoined
+    ]));
+
+    btnJoin.style.background = joinScheme.bg;
+    btnJoin.style.color = joinScheme.color;
+    btnJoin.style.boxShadow = "0 5px 18px " + joinScheme.shadow;
+
+    const onKey = (event) => {
+      if (event.key === "Escape" || event.key === "Esc") dismissPopup(overlay, () => document.removeEventListener("keydown", onKey));
+    };
+    document.addEventListener("keydown", onKey);
+
+    btnJoin.addEventListener("click", () => {
+      if (isMobileDevice()) window.location.href = WHATSAPP_CHANNEL;
+      else adOpenTab(WHATSAPP_CHANNEL);
+      dismissPopup(overlay, () => document.removeEventListener("keydown", onKey));
+    });
+    btnJoined.addEventListener("click", () => dismissPopup(overlay, () => document.removeEventListener("keydown", onKey)));
+    btnClose.addEventListener("click", () => dismissPopup(overlay, () => document.removeEventListener("keydown", onKey)));
+
+    setTimeout(() => {
+      if (!popupAd.closing && popupAd.shown && !popupAd.popupClosed) document.body.appendChild(overlay);
+    }, 400);
+  }
 
   function render() {
     if (state.matches === null) {
       if (view.type !== "loading") {
         teardownPlayer();
+        dropHomeRefs();
         buildLoading();
         view = { type: "loading" };
       }
@@ -2071,6 +2661,7 @@ img, svg, video { display: block; max-width: 100%; }
     const match = findMatch(state.route.id);
     if (!match) {
       teardownPlayer();
+      dropHomeRefs();
       buildMissing();
       view = { type: "missing" };
       return;
@@ -2081,6 +2672,7 @@ img, svg, video { display: block; max-width: 100%; }
       return;
     }
     teardownPlayer();
+    dropHomeRefs();
     buildWatch(match);
     view = { type: "watch", matchId: match.id };
   }
@@ -2110,10 +2702,34 @@ img, svg, video { display: block; max-width: 100%; }
   loadSchedule();
   setInterval(tick, 1000);
 
-  window.addEventListener("hashchange", () => {
+  window.addEventListener("popstate", () => {
     state.route = readRoute();
     window.scrollTo(0, 0);
     render();
+  });
+
+  window.addEventListener("hashchange", () => {
+    normalizeLegacyHash();
+    state.route = readRoute();
+    window.scrollTo(0, 0);
+    render();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    if (popupAd.state !== "failed") return;
+    popupAd.retries = 0;
+    startPopunder();
+  });
+
+  window.addEventListener("online", () => {
+    if (popupAd.state === "loading" || popupAd.state === "ready") return;
+    popupAd.retries = 0;
+    startPopunder();
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && readRoute().id) window.location.reload();
   });
 })();
 
