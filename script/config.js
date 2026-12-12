@@ -274,7 +274,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
       },
       "poster": "https://imgh.in/host/t4i7rv",
-      "date": "12 December 2026, 02:00 PM",
+      "date": "12 December 2026, 03:00 PM",
       "colors": {
         "bg": "#ff943c",
         "text": "#111318"
