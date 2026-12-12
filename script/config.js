@@ -264,6 +264,24 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
+      "tournament": "International League T20 2026",
+      "homeTeam": {
+        "name": "Desert Vipers",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "awayTeam": {
+        "name": "Abu Dhabi Knight Riders",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+      },
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251075_53162_DV_ADKR_FC-APP.jpg",
+      "date": "12 December 2026 - 7:30 PM",
+      "colors": {
+        "bg": "#2dd4bf",
+        "text": "#06231f"
+      },
+      "watchUrl": "/home/live/ilt20.html"
+    },
+    {
       "tournament": "Men's Big Bash League 2026",
       "homeTeam": {
         "name": "Melbourne",
@@ -280,20 +298,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "text": "#111318"
       },
       "watchUrl": "/home/live/bbl.html"
-    },
-    {
-      "tournament": "International League T20 2026",
-      "homeTeam": {
-        "name": "Desert Vipers",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "awayTeam": {
-        "name": "Abu Dhabi Knight Riders",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251075_53162_DV_ADKR_FC-APP.jpg",
-      "date": "12 December 2026 - 7:30 PM",
-      "watchUrl": "/home/live/ilt20.html"
     },
     {
       "tournament": "New Zealand tour of Australia, 2026-27",
