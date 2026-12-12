@@ -282,24 +282,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "watchUrl": "/home/live/ilt20.html"
     },
     {
-      "tournament": "Men's Big Bash League 2026",
-      "homeTeam": {
-        "name": "Melbourne",
-        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
-      },
-      "awayTeam": {
-        "name": "Perth",
-        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
-      },
-      "poster": "https://imgh.in/host/t4i7rv",
-      "date": "12 December 2026, 03:00 PM",
-      "colors": {
-        "bg": "#ff943c",
-        "text": "#111318"
-      },
-      "watchUrl": "/home/live/bbl.html"
-    },
-    {
       "tournament": "New Zealand tour of Australia, 2026-27",
       "homeTeam": {
         "name": "Australia",
