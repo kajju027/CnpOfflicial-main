@@ -313,6 +313,21 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "text": "#04222b"
       },
       "watchUrl": "/home/live/sa-vs-ban.html"
+    },
+    {
+      "tournament": "Sri Lanka Tour Of India 2026",
+      "homeTeam": {
+        "name": "India",
+        "logo": "https://flagpedia.net/data/flags/w1160/in.webp"
+      },
+      "awayTeam": {
+        "name": "Sri Lanka",
+        "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
+      },
+      "poster": "https://imgh.in/host/t5kjkj",
+      "date": "13 December 2026 - 2:00 PM",
+      "colors": "orange",
+      "watchUrl": "/home/live/ind-vs-sl.html"
     }
   ];
 }
