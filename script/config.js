@@ -264,6 +264,20 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
+      "tournament": "Men's Big Bash League 2026",
+      "homeTeam": {
+        "name": "Melbourne",
+        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
+      },
+      "awayTeam": {
+        "name": "Perth",
+        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
+      },
+      "poster": "https://imgh.in/host/t4i7rv",
+      "date": "12 December 2026, 02:00 PM",
+      "watchUrl": "/home/live/bbl.html"
+    },
+    {
       "tournament": "New Zealand tour of Australia, 2026-27",
       "homeTeam": {
         "name": "Australia",
@@ -277,20 +291,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "date": "12 December 2026 - 7:30 AM",
       "colors": "green",
       "watchUrl": "/home/live/aus-vs-nz.html"
-    },
-    {
-      "tournament": "Men's Big Bash League 2026",
-      "homeTeam": {
-        "name": "Melbourne",
-        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
-      },
-      "awayTeam": {
-        "name": "Perth",
-        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
-      },
-      "poster": "https://imgh.in/host/t4i7rv",
-      "date": "12 December 2026, 02:00 PM",
-      "watchUrl": "/home/live/bbl.html"
     },
     {
       "tournament": "Bangladesh Tour Of SouthAfrica 2026",
