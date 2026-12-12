@@ -79,8 +79,8 @@
           "thumbnailUrl": [
             "https://imgh.in/host/nfj8gf"
           ],
-          "uploadDate": "2026-12-11T22:30:39.950Z",
-          "dateModified": "2026-12-11T22:30:39.950Z",
+          "uploadDate": "2026-12-12T12:16:00.858Z",
+          "dateModified": "2026-12-12T12:16:00.858Z",
           "duration": "PT6H",
           "contentUrl": "https://cnptvlive.com/home/live/aus-vs-nz.html",
           "embedUrl": "https://cnptvlive.com/home/live/aus-vs-nz.html",
@@ -145,6 +145,7 @@
       --ease:        cubic-bezier(0.22, 1, 0.36, 1);
       --hh:          56px;
       --font:        'Inter', system-ui, sans-serif;
+      --act-text:    #c3cbd8;
       --wa-bg:       #a3e635;
       --wa-text:     #0c0e12;
     }
@@ -171,6 +172,7 @@
       --cyan:        #0899b8;
       --accent:      #d97a17;
       --live:        #e0244a;
+      --act-text:    #4d5865;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -251,28 +253,19 @@
       background: var(--header-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
-    }
-    .site-header::after {
-      content: '';
-      position: absolute;
-      bottom: -1px; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 4%, rgba(255,148,60,0.5) 34%, rgba(56,220,255,0.45) 66%, transparent 96%);
-      pointer-events: none;
     }
 
     .top-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 34px;
-      padding: 0 12px;
+      min-height: 32px;
+      padding: 0 11px;
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--line-3);
       color: var(--text);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       text-decoration: none;
@@ -285,65 +278,30 @@
     .top-pill:active { transform: translateY(1px); }
     .top-pill .material-icons-round { font-size: 14px; color: var(--cyan); }
 
-    .theme-switch {
-      position: relative;
+    .theme-toggle {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 7px;
       height: 34px;
-      width: 98px;
-      padding: 0;
+      padding: 0 14px;
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--line-3);
       color: var(--text);
+      font-family: var(--font);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       cursor: pointer;
+      white-space: nowrap;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: border-color .25s var(--ease), background .25s var(--ease);
+      transition: border-color .25s var(--ease), color .25s var(--ease), background .25s var(--ease), transform .15s var(--ease);
     }
-    .theme-switch:hover { border-color: var(--cyan); }
-    .ts-opt {
-      position: absolute;
-      top: 0; bottom: 0;
-      width: calc(50% - 4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      line-height: 1;
-      color: var(--text-3);
-      opacity: 0;
-      transition: opacity .25s var(--ease), color .25s var(--ease);
-      pointer-events: none;
-    }
-    .ts-l { left: 4px; }
-    .ts-r { right: 4px; }
-    .ts-knob {
-      position: absolute;
-      top: 3px; left: 3px;
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, #232b38, #141922);
-      border: 1px solid var(--line-3);
-      color: #9cc9ff;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-      transition: transform .32s var(--ease), color .32s var(--ease), background .32s var(--ease);
-      pointer-events: none;
-    }
-    .ts-knob .material-icons-round { font-size: 15px; }
-    html[data-theme="light"] .ts-knob {
-      transform: translateX(62px);
-      background: linear-gradient(145deg, #fff6dc, #ffe9b0);
-      color: #f59e0b;
-    }
-    html[data-theme="dark"] .ts-knob { transform: translateX(0); }
-    html[data-theme="dark"] .ts-r { opacity: 1; color: var(--text); }
-    html[data-theme="light"] .ts-l { opacity: 1; color: var(--text); }
+    .theme-toggle:hover { border-color: var(--cyan); color: var(--cyan); }
+    .theme-toggle:active { transform: translateY(1px); }
+    .theme-toggle .material-icons-round { font-size: 15px; color: var(--cyan); }
 
     .page-main {
       padding-top: var(--hh);
@@ -359,166 +317,24 @@
       width: 100%;
     }
 
-    .matchup {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      padding-top: clamp(12px, 2.5vw, 20px);
-      font-weight: 400;
-    }
-    .mu-team {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      max-width: 100%;
-    }
-    .mu-badge {
-      width: 26px; height: 26px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-    }
-    .mu-badge img {
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--line-3);
-      background: var(--card-2);
-    }
-    .mu-init {
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--pill-bg);
-      border: 1px solid var(--line-3);
-      font-size: 0.56rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--text-2);
-    }
-    .mu-name {
-      font-size: clamp(0.92rem, 2.4vw, 1.08rem);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-    .mu-vs {
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      background: var(--pill-bg);
-      border: 1px solid var(--line);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .status-line {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      padding: 12px 2px 0;
-      font-size: 0.78rem;
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .live-pill .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--live);
-      box-shadow: 0 0 8px rgba(255,45,85,0.85);
-    }
-    .live-pill.is-live {
-      background: #ffffff;
-      color: #0b0d10;
-      border: 1px solid rgba(255,255,255,0.85);
-      box-shadow: 0 2px 14px rgba(255,255,255,0.12);
-    }
-    .live-pill.is-live .dot { animation: liveDot 1.5s ease-in-out infinite; }
-    .live-pill.is-upcoming {
-      background: rgba(251,191,36,0.08);
-      border: 1px solid rgba(251,191,36,0.38);
-      color: var(--warn);
-    }
-    .live-pill.is-upcoming .dot {
-      background: var(--warn);
-      box-shadow: none;
-    }
-    .live-comp {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-2);
-      font-weight: 600;
-      font-size: 0.74rem;
-      min-width: 0;
-      max-width: 100%;
-    }
-    .live-comp .material-icons-round { font-size: 14px; color: var(--accent); }
-    .live-comp img {
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--line-3);
-      background: var(--card-2);
-    }
-    .live-comp span:last-child {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .status-updated {
-      margin-left: auto;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--text-3);
-      white-space: nowrap;
-    }
-    .status-time {
-      padding: 7px 2px 0;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-2);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
-    }
-
     .player-zone {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 clamp(6px, 1.6vw, 14px);
+      padding: 0 clamp(8px, 2vw, 16px);
     }
 
     .player-shell {
       position: relative;
       width: 100%;
-      margin-top: 8px;
+      margin-top: 10px;
       border-radius: 16px;
       overflow: hidden;
       background: #000;
       border: 1px solid var(--line-3);
       box-shadow: var(--shadow);
       aspect-ratio: 16 / 9;
-      max-height: 80dvh;
+      max-height: 82dvh;
     }
     .player-shell iframe {
       position: absolute;
@@ -530,77 +346,22 @@
       display: block;
     }
 
-    .player-loader {
+    .player-empty {
       position: absolute;
       inset: 0;
-      z-index: 4;
-      background:
-        radial-gradient(85% 90% at 50% -12%, rgba(255,148,60,0.1) 0%, transparent 55%),
-        radial-gradient(85% 90% at 50% 112%, rgba(56,220,255,0.09) 0%, transparent 55%),
-        var(--bg-deep);
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
-      overflow: hidden;
-    }
-    .player-loader.is-hidden { opacity: 0; visibility: hidden; }
-    .pl-poster {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
-    .pl-shade {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(180deg, rgba(4,6,10,0.55) 0%, rgba(4,6,10,0.16) 42%, rgba(4,6,10,0.74) 100%);
-    }
-    .pl-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 13px;
       text-align: center;
-      padding: 20px;
+      padding: 18px;
+      color: var(--text-3);
+      font-size: 0.78rem;
+      font-weight: 600;
     }
-    .pl-play {
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      border: none;
-      display: grid;
-      place-items: center;
-      background: rgba(255,255,255,0.96);
-      color: #0b0d10;
-      cursor: pointer;
-      box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 8px rgba(255,255,255,0.14);
-      transition: transform .2s var(--ease), box-shadow .2s var(--ease);
-    }
-    .pl-play:hover {
-      transform: scale(1.06);
-      box-shadow: 0 16px 44px rgba(0,0,0,0.55), 0 0 0 10px rgba(255,255,255,0.18);
-    }
-    .pl-play:active { transform: scale(0.97); }
-    .pl-play svg { width: 30px; height: 30px; margin-left: 3px; }
-    .pl-ring {
-      width: 46px; height: 46px;
-      border-radius: 50%;
-      border: 3px solid rgba(56,220,255,0.16);
-      border-top-color: var(--cyan);
-      animation: spin 0.9s linear infinite;
-      box-shadow: 0 0 22px rgba(56,220,255,0.18);
-    }
-    .pl-title { font-size: 0.92rem; font-weight: 800; color: var(--text); letter-spacing: 0.01em; text-shadow: 0 2px 14px rgba(0,0,0,0.7); }
-    .pl-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-2); text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
 
     .channels-card {
-      margin-top: 18px;
+      margin-top: 14px;
       border-radius: var(--radius);
       background: var(--card);
       border: 1px solid var(--line);
@@ -612,24 +373,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 14px 10px;
+      padding: 10px 12px 8px;
       border-bottom: 1px solid var(--line-2);
     }
     .channels-title {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--text);
       letter-spacing: 0.01em;
     }
     .channels-title .material-icons-round {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--cyan);
     }
     .channels-count {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       color: var(--text-3);
       white-space: nowrap;
@@ -638,20 +399,20 @@
     .channels-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding: 12px;
+      gap: 7px;
+      padding: 10px;
     }
     @media (min-width: 560px) { .channels-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 880px) { .channels-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+    @media (min-width: 880px) { .channels-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; } }
 
     .ch-card {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-height: 70px;
-      padding: 10px 11px 9px;
-      border-radius: 11px;
+      gap: 2px;
+      min-height: 58px;
+      padding: 8px 10px 7px;
+      border-radius: 10px;
       background: var(--card-2);
       border: 1px solid var(--line);
       cursor: pointer;
@@ -671,7 +432,7 @@
       box-shadow: 0 0 0 1px var(--cyan), 0 10px 26px rgba(56,220,255,0.12);
     }
     .ch-name {
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.01em;
       line-height: 1.3;
@@ -682,7 +443,7 @@
     }
     .ch-card.is-active .ch-name { color: var(--cyan); }
     .ch-sub {
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 600;
       color: var(--text-3);
       overflow: hidden;
@@ -691,19 +452,19 @@
     }
     .ch-foot {
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
     .ch-num {
-      font-size: 0.56rem;
+      font-size: 0.52rem;
       font-weight: 800;
       color: var(--text-3);
       background: var(--pill-bg);
       border: 1px solid var(--line);
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 6px;
       letter-spacing: 0.04em;
     }
@@ -713,13 +474,13 @@
       background: rgba(56,220,255,0.1);
     }
     .ch-kind {
-      font-size: 0.54rem;
+      font-size: 0.52rem;
       font-weight: 800;
       letter-spacing: 0.07em;
       color: var(--cyan);
       background: rgba(56,220,255,0.1);
       border: 1px solid rgba(56,220,255,0.26);
-      padding: 2px 6px;
+      padding: 1px 5px;
       border-radius: 5px;
     }
     .ch-card.is-ext .ch-kind {
@@ -732,20 +493,20 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px 0 8px;
+      gap: 7px;
+      padding: 12px 0 6px;
     }
     .act-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 34px;
-      padding: 0 13px;
+      gap: 5px;
+      min-height: 29px;
+      padding: 0 11px;
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--line-3);
-      color: var(--text);
-      font-size: 0.72rem;
+      color: var(--act-text);
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
@@ -754,7 +515,7 @@
     }
     .act-pill:hover { border-color: var(--cyan); }
     .act-pill:active { transform: translateY(1px); }
-    .act-pill .material-icons-round { font-size: 14px; color: var(--cyan); }
+    .act-pill .material-icons-round { font-size: 13px; color: var(--cyan); }
     .act-pill.is-done { border-color: rgba(52,211,153,0.5); }
     .act-pill.is-done .material-icons-round,
     .act-pill.is-done span:last-child { color: var(--ok); }
@@ -1007,105 +768,96 @@
     .footer-backtop:hover { color: var(--accent); }
     .footer-backtop .material-icons-round { font-size: 14px; }
 
-    .wa-fab {
-      position: fixed;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      z-index: 1500;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 0 18px 0 14px;
-      border: none;
-      border-radius: 999px;
-      background: var(--wa-bg);
-      color: var(--wa-text);
-      font-family: var(--font);
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.4);
-      transition: transform .2s var(--ease), filter .2s var(--ease);
-      left: 16px;
-    }
-    .wa-fab:hover { transform: translateY(-2px); filter: brightness(0.96); }
-    .wa-fab:active { transform: translateY(0); }
-    .wa-fab svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
-    .wa-fab-right { right: 16px; }
-    .wa-fab-left { left: 16px; }
-
     #waOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(3, 5, 9, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 9999;
       padding: 20px;
     }
-    #waOverlay.show { display: flex; animation: popIn .32s var(--ease); }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    #waOverlay.show { display: flex; animation: waFade .25s ease; }
+    @keyframes waFade { from { opacity: 0; } to { opacity: 1; } }
     #waCard {
       position: relative;
       width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border: 1px solid rgba(56,220,255,0.25);
-      border-radius: 22px;
-      padding: 34px 26px 26px;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.9), 0 0 60px rgba(56,220,255,0.09);
+      max-width: 320px;
+      background: #1b1f29;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      padding: 28px 18px 18px;
+      box-shadow: 0 26px 70px rgba(0,0,0,0.8);
       text-align: center;
       overflow: hidden;
+      animation: popIn .32s var(--ease);
     }
-    #waCard::before {
-      content: '';
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: none; } }
+    .wa-topbar {
       position: absolute;
-      top: 0; left: 10%; right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(56,220,255,0.6), transparent);
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ff8c2e 0%, #ffb84d 34%, #35d97a 68%, #25d366 100%);
     }
-    .wa-icon {
-      width: 68px; height: 68px;
+    .wa-x {
+      position: absolute;
+      top: 10px; right: 10px;
+      width: 32px; height: 32px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2ee06f, #17a94f);
-      box-shadow: 0 0 36px rgba(37,211,102,0.35);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      background: #262b37;
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #d6dce8;
+      cursor: pointer;
+      transition: background .2s var(--ease), color .2s var(--ease);
     }
-    .wa-icon svg { width: 34px; height: 34px; }
-    #waCard h2 { font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: 800; color: var(--text); margin-bottom: 8px; letter-spacing: -0.01em; }
-    #waCard p { font-size: 0.88rem; color: var(--text-2); line-height: 1.5; margin-bottom: 22px; }
-    .wa-btns { display: flex; gap: 10px; }
+    .wa-x:hover { background: #2e3442; color: #ffffff; }
+    .wa-x svg { width: 13px; height: 13px; }
+    .wa-icon {
+      width: 64px; height: 64px;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #3ddc74, #1fbf5d);
+      box-shadow: 0 12px 30px rgba(37,211,102,0.28);
+      display: flex; align-items: center; justify-content: center;
+      margin: 8px auto 14px;
+    }
+    .wa-icon svg { width: 34px; height: 34px; fill: #fff; }
+    #waCard h2 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .wa-btns { display: flex; flex-direction: column; gap: 9px; }
     .wa-btn {
-      flex: 1;
-      padding: 13px 0;
+      width: 100%;
+      min-height: 44px;
+      padding: 12px 0;
       border: none;
-      border-radius: var(--radius);
+      border-radius: 12px;
       font-family: var(--font);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.01em;
       cursor: pointer;
-      transition: all .22s var(--ease);
+      transition: transform .18s var(--ease), filter .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
     }
-    #btnAlready { background: var(--pill-bg); color: var(--text-2); border: 1px solid var(--line-3); }
-    #btnAlready:hover { background: var(--card-2); color: var(--text); }
-    #btnJoin { background: var(--wa-bg); color: var(--wa-text); box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
-    #btnJoin:hover { transform: translateY(-2px); filter: brightness(0.94); }
+    .wa-btn:active { transform: scale(0.98); }
+    .wa-btn.is-primary { background: var(--wa-bg); color: var(--wa-text); box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+    .wa-btn.is-primary:hover { filter: brightness(0.94); }
+    .wa-btn.is-quiet { background: #262b37; color: #c7cfdb; border: 1px solid rgba(255,255,255,0.08); }
+    .wa-btn.is-quiet:hover { background: #2c3240; color: #ffffff; }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50%      { opacity: 0.4; transform: scale(0.8); }
     }
-    @keyframes liveDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.35; transform: scale(0.62); }
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes rise {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: none; }
@@ -1114,7 +866,15 @@
 
     @media (max-width: 600px) {
       .fact b { min-width: 84px; }
-      .wa-fab { min-height: 44px; padding: 0 15px 0 12px; font-size: 0.8rem; }
+      .action-bar { flex-wrap: nowrap; gap: 5px; }
+      .act-pill { flex: 1; justify-content: center; min-height: 30px; padding: 0 4px; font-size: 0.58rem; gap: 4px; }
+      .act-pill .material-icons-round { font-size: 12px; }
+    }
+
+    @media (max-width: 380px) {
+      .earn-row { flex-wrap: wrap; }
+      .earn-text { flex: 1 1 100%; }
+      .earn-btn { width: 100%; justify-content: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1124,6 +884,47 @@
         transition-duration: 0.01ms !important;
       }
       html { scroll-behavior: auto; }
+    }
+    .earn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .earn-text {
+      min-width: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .earn-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background: var(--wa-bg);
+      color: var(--wa-text);
+      font-family: var(--font);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      box-shadow: 0 0 0 0 rgba(37,211,102,0.5);
+      animation: earnPulse 2.2s ease-in-out infinite;
+      transition: transform .18s var(--ease);
+    }
+    .earn-btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+    .earn-btn:active { transform: scale(0.97); }
+    @keyframes earnPulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wa-bg) 52%, transparent); }
+      55%      { box-shadow: 0 0 0 11px color-mix(in srgb, var(--wa-bg) 0%, transparent); }
     }
   </style>
 
@@ -1146,7 +947,7 @@
       "description": "Australia vs New Zealand, 1st Test - Full Match Preview\n\nMatch Details\n\nThis is the opening Test of a four-match series between Australia and New Zealand, forming part of the ICC World Test Championship 2025 - 27 cycle. The match will be played at Optus Stadium, also known as Perth Stadium, in Perth, Australia. It is scheduled from Wednesday, December 9 to Sunday, December 13, 2026.\n\nStart Time\n\nDay 1 first ball is scheduled for 10:20 AM local time in Perth. In India, this is 7:50 AM IST. In Australian Eastern Daylight Time, it is 1:20 PM. In UK time, it is 2:20 AM. In US Eastern Time, it is 9:20 PM on the previous day.\n\nVenue and Pitch\n\nOptus Stadium has hosted six Tests since 2018, and the team defending a total has won five of them, making it a strong bat-first venue. The pitch offers assistance to fast bowlers early on, while spinners become more influential as the match progresses.\n\nAustralia Squad and Playing XI\n\nAustralia have confirmed their XI, which features two debutants: batter Jack Clayton, batting at number three, and off-spinner Corey Rocchiccioli. Josh Hazlewood has been omitted, with Scott Boland returning to the pace attack. Marnus Labuschagne has been dropped, and Nathan Lyon is not in the squad.\n\nAustralia Playing XI: Pat Cummins (captain), Scott Boland, Alex Carey (wicketkeeper), Jack Clayton, Cameron Green, Travis Head, Josh Inglis, Matthew Renshaw, Corey Rocchiccioli, Steve Smith, Mitchell Starc.\n\nNew Zealand Squad and Probable XI\n\nNew Zealand are led by Tom Latham. Their squad includes a mix of experienced players and emerging talent. Mitchell Santner is out with a hand fracture, and Blair Tickner is out with a hamstring injury.\n\nNew Zealand probable XI: Tom Latham (captain), Devon Conway, Rachin Ravindra, Henry Nicholls, Daryl Mitchell, Glenn Phillips, Tom Blundell (wicketkeeper), Nathan Smith, Will O'Rourke, Matt Henry, Kyle Jamieson.\n\nHead-to-Head Record in Tests\n\nAustralia and New Zealand have played 62 Tests against each other. Australia have won 36, New Zealand have won 6, and 18 have been drawn. New Zealand have won just one of their past 33 Tests against Australia, highlighting the historical dominance of the hosts.\n\nContext and Key Storylines\n\nThis series is crucial for both sides in the race for the World Test Championship Final in 2027. Australia sit second in the WTC standings, one spot ahead of New Zealand. Australia are looking to bounce back after a 2 - 1 series loss to South Africa, while New Zealand enter with confidence after a 0 - 0 draw against India at home. New Zealand are also buoyed by recent away series wins in England and India and believe they can challenge an ageing Australian side.\n\nBroadcasters and Live Streaming\n\nAustralia: Channel 7 and Fox Cricket. Live streaming on 7plus, Kayo Sports, and Foxtel Now.\n\nIndia: Eurosport on television and FanCode on streaming.\n\nNew Zealand: Sky Sport and Sky Go.\n\nUnited Kingdom: TNT Sports and discovery+.\n\nUSA and Canada: Willow TV.\n\nRadio coverage in Australia is available via ABC Sport, SEN, and Triple M.\n\nMatch Officials\n\nStanding umpires: Richard Kettleborough and Shahid Saikat. Third umpire: Adrian Holdstock. Fourth umpire: Phil Gillespie. Match referee: Richie Richardson.\n\nSeries Schedule for Remaining Tests\n\nSecond Test: December 17 to December 21, Adelaide Oval, Adelaide.\n\nThird Test: December 26 to December 30, Melbourne Cricket Ground, Melbourne.\n\nFourth Test: January 4 to January 8, 2027, Sydney Cricket Ground, Sydney.",
       "pageHeading": "Australia vs New Zealand",
       "disclaimer": "CnpTV Live Does Not Host, Store Or Upload Any Video Or Content On Its Own Servers.\nWe Only Point People To Links That Are Already Publicly Available On The Internet, So They Can Be Found In One Place.\nEverything Belongs To Its Respective Owners, And We Mean No Harm To Anyone's Work.\nIf You Are An Owner And Would Like Something Removed, Please Tell Us And We Will Take It Down Quickly.",
-      "date": "12 December 2026 - 7:30 AM",
+      "date": "13 December 2026 - 7:30 AM",
       "poster": "https://imgh.in/host/nfj8gf",
       "options": {
         "popunderEnabled": true,
@@ -1157,7 +958,11 @@
         "promoClosable": true,
         "waBg": "#a3e635",
         "waText": "#0c0e12",
-        "waPos": "left",
+        "waLayout": "join-top",
+        "earnEnabled": true,
+        "earnText": "Play Now And Earn Real Cash",
+        "earnLabel": "Get ID Now",
+        "earnLink": "https://whatsapp.com/channel/0029VbBjdsD9Bb63qmSGBY2f",
         "heroColor": "green",
         "heroBg": "",
         "heroText": ""
@@ -1189,32 +994,16 @@
       <span>All Matches</span>
     </a>
 
-    <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="Switch Between Dark And Light Theme">
-      <span class="ts-opt ts-l" aria-hidden="true">Light</span>
-      <span class="ts-opt ts-r" aria-hidden="true">Dark</span>
-      <span class="ts-knob" aria-hidden="true"><span class="material-icons-round" id="tsIcon">dark_mode</span></span>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch Between Dark And Light Theme">
+      <span class="material-icons-round" id="tsIcon" aria-hidden="true">dark_mode</span>
+      <span id="tsLabel">Dark</span>
     </button>
 
   </header>
 
   <main class="page-main">
 
-    <div class="inner-wrap">
-
-      <h1 class="matchup">
-        <span class="mu-team">
-          <span class="mu-badge"><img id="muHomeLogo" alt="" hidden referrerpolicy="no-referrer" decoding="async" /><span class="mu-init" id="muHomeInit" hidden aria-hidden="true"></span></span>
-          <span class="mu-name" id="muHomeName">Australia</span>
-        </span>
-        <span class="mu-vs" aria-hidden="true">Vs</span>
-        <span class="mu-team">
-          <span class="mu-name" id="muAwayName">New Zealand</span>
-          <span class="mu-badge"><img id="muAwayLogo" alt="" hidden referrerpolicy="no-referrer" decoding="async" /><span class="mu-init" id="muAwayInit" hidden aria-hidden="true"></span></span>
-        </span>
-        <span class="sr-only">Australia vs New Zealand. New Zealand tour of Australia, 2026-27 - Live Streaming Free On CnpTV Live | Cricket News Point</span>
-      </h1>
-
-    </div>
+    <h1 class="sr-only">Australia vs New Zealand. New Zealand tour of Australia, 2026-27 - Live Streaming Free On CnpTV Live | Cricket News Point</h1>
 
     <div class="player-zone">
 
@@ -1227,34 +1016,20 @@
           title="Live Match Stream"
           allow="encrypted-media; fullscreen; autoplay"
         ></iframe>
-        <div class="player-loader" id="playerLoader">
-          <img class="pl-poster" id="plPoster" alt="" hidden referrerpolicy="no-referrer" decoding="async" />
-          <div class="pl-shade" aria-hidden="true"></div>
-          <div class="pl-inner">
-            <button type="button" class="pl-play" id="plPlay" aria-label="Play The Live Stream">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.7-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>
-            </button>
-            <p class="pl-title" id="plTitle">Live Streaming Free</p>
-            <p class="pl-sub" id="plSub">Tap Play To Start Watching</p>
-            <div class="pl-ring" id="plRing" hidden aria-hidden="true"></div>
-          </div>
-        </div>
+        <div class="player-empty" id="playerEmpty" hidden>Pick Any Channel Below To Start Watching</div>
       </div>
-
-      <div class="status-line" id="liveRow">
-        <span class="live-pill" id="livePill" hidden><span class="dot" aria-hidden="true"></span><span id="livePillText">Live</span></span>
-        <span class="live-comp">
-          <img id="liveLogo" alt="" hidden referrerpolicy="no-referrer" />
-          <span class="material-icons-round" id="liveCompIcon" aria-hidden="true">emoji_events</span>
-          <span id="liveCompText">New Zealand tour of Australia, 2026-27</span>
-        </span>
-        <span class="status-updated" id="statusUpdated" hidden></span>
-      </div>
-      <div class="status-time" id="liveTime" hidden></div>
 
     </div>
 
     <div class="inner-wrap">
+
+      <div class="earn-row" aria-label="Cash Promo">
+        <span class="earn-text">Play Now And Earn Real Cash</span>
+        <a class="earn-btn" href="https://whatsapp.com/channel/0029VbBjdsD9Bb63qmSGBY2f" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/></svg>
+          <span>Get ID Now</span>
+        </a>
+      </div>
 
       <section class="channels-card" aria-label="Stream Channels">
         <div class="channels-head">
@@ -1341,26 +1116,22 @@
 
   <div id="waOverlay" role="dialog" aria-modal="true" aria-label="Join WhatsApp Channel">
     <div id="waCard">
+      <span class="wa-topbar" aria-hidden="true"></span>
+      <button type="button" class="wa-x" id="btnWaClose" aria-label="Close Popup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
       <div class="wa-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="white">
+        <svg viewBox="0 0 24 24">
           <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/>
         </svg>
       </div>
-      <h2>Join WhatsApp Channel</h2>
-      <p>Get Live Match Links &amp; Sports Updates Directly On Your Phone - Free, Instant.</p>
+      <h2>Join WhatsApp Channel for latest updates and Match Links</h2>
       <div class="wa-btns">
-        <button class="wa-btn" id="btnAlready">Already Joined</button>
-        <button class="wa-btn" id="btnJoin">Join Now &rarr;</button>
+        <button type="button" class="wa-btn is-primary" id="waTopBtn">Join Now</button>
+        <button type="button" class="wa-btn is-quiet" id="waBottomBtn">Continue Watching</button>
       </div>
     </div>
   </div>
-
-  <button type="button" class="wa-fab" id="waFab" aria-label="Join Our WhatsApp Channel">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/>
-    </svg>
-    <span>Join WhatsApp</span>
-  </button>
 
   <div class="sheet-overlay" id="sheetOverlay"></div>
 
@@ -1472,8 +1243,8 @@
         document.documentElement.setAttribute('data-theme', theme);
         var icon = document.getElementById('tsIcon');
         if (icon) icon.textContent = theme === 'light' ? 'light_mode' : 'dark_mode';
-        var btn = document.getElementById('themeToggle');
-        if (btn) btn.setAttribute('aria-checked', theme === 'light' ? 'true' : 'false');
+        var label = document.getElementById('tsLabel');
+        if (label) label.textContent = theme === 'light' ? 'Light' : 'Dark';
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'light' ? '#eef1f6' : '#101216');
       }
@@ -1487,8 +1258,8 @@
         });
       }
 
-      /* ---------- Live Status ---------- */
-      var GENERATED_MS = 1797028239951;
+      /* ---------- Match Info Live Values ---------- */
+      var GENERATED_MS = 1797077760859;
       function fmtHMS(ms) {
         var s = Math.max(0, Math.floor(ms / 1000));
         var h = Math.floor(s / 3600);
@@ -1496,144 +1267,42 @@
         var ss = s % 60;
         return pad2(h) + ':' + pad2(m) + ':' + pad2(ss);
       }
-      function updateLiveStatus() {
-        var pill = document.getElementById('livePill');
-        var pillText = document.getElementById('livePillText');
-        var time = document.getElementById('liveTime');
-        if (startMs === null) {
-          if (pill) pill.hidden = true;
-          if (time) time.hidden = true;
-          return;
-        }
+      function updateFactStatus() {
+        var el = document.getElementById('factStatus');
+        if (!el) return;
+        if (startMs === null) { el.textContent = 'No Start Time Set'; return; }
         var now = Date.now();
-        var isLive = now >= startMs;
-        if (pill && pillText) {
-          pill.hidden = false;
-          pill.classList.toggle('is-live', isLive);
-          pill.classList.toggle('is-upcoming', !isLive);
-          pillText.textContent = isLive ? 'Live' : 'Upcoming';
-        }
-        if (time) {
-          time.hidden = false;
-          time.textContent = isLive ? ('Live For ' + fmtHMS(now - startMs)) : ('Starts In ' + fmtHMS(startMs - now));
-        }
+        el.textContent = now >= startMs
+          ? ('Live Now - Live For ' + fmtHMS(now - startMs))
+          : ('Upcoming - Starts In ' + fmtHMS(startMs - now));
       }
-      updateLiveStatus();
-      window.setInterval(updateLiveStatus, 1000);
-
-      function updateUpdatedAgo() {
-        var el = document.getElementById('statusUpdated');
+      function updateFactUpdated() {
+        var el = document.getElementById('factUpdated');
         if (!el) return;
         var diff = Date.now() - GENERATED_MS;
-        if (!(diff >= 0) || GENERATED_MS < 1000000000000) { el.hidden = true; return; }
+        if (!(diff >= 0) || GENERATED_MS < 1000000000000) { el.textContent = 'Recently'; return; }
         var mins = Math.floor(diff / 60000);
-        var text;
-        if (mins < 1) text = 'Updated Just Now';
-        else if (mins === 1) text = 'Updated 1 Min Ago';
-        else if (mins < 60) text = 'Updated ' + mins + ' Mins Ago';
-        else if (mins < 120) text = 'Updated 1 Hr Ago';
-        else text = 'Updated ' + Math.floor(mins / 60) + ' Hrs Ago';
-        el.textContent = text;
-        el.hidden = false;
-      }
-      updateUpdatedAgo();
-      window.setInterval(updateUpdatedAgo, 30000);
-
-      function initMatchup() {
-        [['Home', home], ['Away', away]].forEach(function (pair) {
-          var side = pair[0];
-          var team = pair[1] || {};
-          var nameEl = document.getElementById('mu' + side + 'Name');
-          if (nameEl) nameEl.textContent = team.name || (side === 'Home' ? 'Home Team' : 'Away Team');
-          var img = document.getElementById('mu' + side + 'Logo');
-          var init = document.getElementById('mu' + side + 'Init');
-          if (!img || !init) return;
-          var src = String(team.logo || '').trim();
-          var code = String(team.code || '').trim().toLowerCase();
-          if (!src && /^[a-z]{2}(-[a-z]{2,4})?$/.test(code)) src = 'https://flagcdn.com/w40/' + code + '.png';
-          var useInit = function () {
-            img.hidden = true;
-            img.removeAttribute('src');
-            init.hidden = false;
-            init.textContent = (String(team.name || '?').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 3).toUpperCase()) || '?';
-          };
-          if (src) {
-            img.onload = function () { img.hidden = false; init.hidden = true; };
-            img.onerror = useInit;
-            img.src = src;
-          } else {
-            useInit();
-          }
-        });
-      }
-
-      function setHeaderInfo() {
-        var compEl = document.getElementById('liveCompText');
-        if (compEl) compEl.textContent = competition;
-        var logo = document.getElementById('liveLogo');
-        var icon = document.getElementById('liveCompIcon');
-        var logoSrc = String(home.logo || away.logo || '').trim();
-        if (logo && icon) {
-          if (logoSrc) {
-            logo.onload = function () { logo.hidden = false; icon.hidden = true; };
-            logo.onerror = function () { logo.hidden = true; logo.removeAttribute('src'); };
-            logo.src = logoSrc;
-          }
-        }
+        if (mins < 1) el.textContent = 'Just Now';
+        else if (mins === 1) el.textContent = '1 Min Ago';
+        else if (mins < 60) el.textContent = mins + ' Mins Ago';
+        else if (mins < 120) el.textContent = '1 Hr Ago';
+        else el.textContent = Math.floor(mins / 60) + ' Hrs Ago';
       }
 
       /* ---------- Stream Channels ---------- */
       var grid = document.getElementById('channelsGrid');
       var countText = document.getElementById('channelCountText');
       var player = document.getElementById('mainPlayer');
-      var loader = document.getElementById('playerLoader');
-      var plTitle = document.getElementById('plTitle');
-      var plSub = document.getElementById('plSub');
-      var plRing = document.getElementById('plRing');
-      var plPlay = document.getElementById('plPlay');
-      var plPoster = document.getElementById('plPoster');
       var overlay = document.getElementById('waOverlay');
       var activeChannelIdx = -1;
-      var loaderTimer = null;
-      var streamStarted = false;
 
-      var KIND_LABEL = { dash: 'DASH', hls: 'HLS', ext: 'EXT', live: 'LIVE' };
+      var KIND_LABEL = { dash: 'DASH', hls: 'HLS', ext: 'EXT' };
       function channelKind(ch) {
         var u = String(ch.url || '').toLowerCase();
         if (ch.external) return 'ext';
         if (u.indexOf('.mpd') !== -1 || u.indexOf('dash') !== -1) return 'dash';
         if (u.indexOf('.m3u8') !== -1 || u.indexOf('hls') !== -1) return 'hls';
         return 'live';
-      }
-
-      function showLoader(name) {
-        if (!loader) return;
-        if (plTitle) plTitle.textContent = name ? ('Loading ' + name) : 'Connecting To The Stream';
-        if (plSub) plSub.textContent = 'If It Does Not Start, Pick Any Channel Below';
-        if (plPlay) plPlay.hidden = true;
-        if (plRing) plRing.hidden = false;
-        loader.classList.remove('is-hidden');
-        if (loaderTimer) window.clearTimeout(loaderTimer);
-        loaderTimer = window.setTimeout(hideLoader, 12000);
-      }
-      function hideLoader() {
-        if (!loader) return;
-        if (loaderTimer) { window.clearTimeout(loaderTimer); loaderTimer = null; }
-        loader.classList.add('is-hidden');
-        if (plRing) plRing.hidden = true;
-      }
-      function showPoster() {
-        if (!plPoster) return;
-        var src = String(matchData.poster || '').trim();
-        if (!src) { plPoster.hidden = true; return; }
-        plPoster.onload = function () { plPoster.hidden = false; };
-        plPoster.onerror = function () { plPoster.hidden = true; plPoster.removeAttribute('src'); };
-        plPoster.src = src;
-      }
-      if (player) {
-        player.addEventListener('load', function () {
-          if (streamStarted) hideLoader();
-        });
       }
       function findFirstChannelIdx() {
         for (var i = 0; i < channels.length; i++) {
@@ -1648,6 +1317,7 @@
         grid.innerHTML = channels.map(function (ch, i) {
           var kind = channelKind(ch);
           var sub = ch.label ? escapeHtml(ch.label) : '';
+          var kindTag = kind === 'live' ? '' : '<span class="ch-kind">' + KIND_LABEL[kind] + '</span>';
           return (
             '<div class="ch-card rise' + (i === activeIdx ? ' is-active' : '') + (kind === 'ext' ? ' is-ext' : '') + '"' +
             ' data-index="' + i + '" role="listitem" tabindex="0"' +
@@ -1657,7 +1327,7 @@
               (sub ? '<span class="ch-sub">' + sub + '</span>' : '') +
               '<span class="ch-foot">' +
                 '<span class="ch-num">' + pad2(i + 1) + '</span>' +
-                '<span class="ch-kind">' + KIND_LABEL[kind] + '</span>' +
+                kindTag +
               '</span>' +
             '</div>'
           );
@@ -1680,6 +1350,13 @@
         });
       }
 
+      function loadChannel(idx) {
+        var ch = channels[idx];
+        if (!ch || ch.external) return;
+        setActiveCard(idx);
+        if (player) player.src = ch.url;
+      }
+
       function switchChannel(idx) {
         var ch = channels[idx];
         if (!ch) return;
@@ -1687,25 +1364,8 @@
           window.open(ch.url, '_blank', 'noopener,noreferrer');
           return;
         }
-        streamStarted = true;
-        setActiveCard(idx);
-        if (player) {
-          showLoader(ch.name);
-          player.src = ch.url;
-        }
-        showPopup();
-      }
-
-      if (plPlay) {
-        plPlay.addEventListener('click', function () {
-          var idx = findFirstChannelIdx();
-          if (idx === -1) {
-            if (plTitle) plTitle.textContent = 'No Stream Channel Available';
-            if (plSub) plSub.textContent = 'Please Check Back Later';
-            return;
-          }
-          switchChannel(idx);
-        });
+        loadChannel(idx);
+        schedulePopup(800);
       }
 
       /* ---------- Bottom Sheets ---------- */
@@ -1729,7 +1389,10 @@
       }
       if (sheetOverlay) sheetOverlay.addEventListener('click', closeSheets);
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeSheets();
+        if (e.key === 'Escape') {
+          closeSheets();
+          if (overlay) overlay.classList.remove('show');
+        }
       });
       [infoSheet, disclaimerSheet].forEach(function (sheet) {
         if (!sheet) return;
@@ -1746,11 +1409,15 @@
         rows.push(['Match', (home.name || 'Home Team') + ' vs ' + (away.name || 'Away Team')]);
         var dateText = displayDate();
         if (dateText) rows.push(['Date & Time', dateText]);
-        if (startMs !== null) rows.push(['Status', Date.now() >= startMs ? 'Live Now' : 'Upcoming']);
         rows.push(['Stream Channels', String(channels.length) + (channels.length === 1 ? ' Channel' : ' Channels')]);
-        gridEl.innerHTML = rows.map(function (row) {
+        var html = rows.map(function (row) {
           return '<div class="fact"><b>' + escapeHtml(row[0]) + '</b><span>' + escapeHtml(row[1]) + '</span></div>';
         }).join('');
+        html += '<div class="fact"><b>Status</b><span id="factStatus">&mdash;</span></div>';
+        html += '<div class="fact"><b>Last Updated</b><span id="factUpdated">&mdash;</span></div>';
+        gridEl.innerHTML = html;
+        updateFactStatus();
+        updateFactUpdated();
       }
 
       var btnInfo = document.getElementById('btnInfo');
@@ -1857,25 +1524,43 @@
       }
 
       /* ---------- WhatsApp Popup ---------- */
-      function showPopup() {
-        window.setTimeout(function () { if (overlay) overlay.classList.add('show'); }, 2000);
+      function openWaPopup() {
+        if (overlay) overlay.classList.add('show');
       }
-      var btnAlready = document.getElementById('btnAlready');
-      var btnJoin = document.getElementById('btnJoin');
-      if (btnAlready) {
-        btnAlready.onclick = function () { if (overlay) overlay.classList.remove('show'); };
+      function schedulePopup(delayMs) {
+        window.setTimeout(openWaPopup, delayMs || 800);
       }
-      if (btnJoin) {
-        btnJoin.onclick = function () {
-          window.open(WHATSAPP, '_blank', 'noopener,noreferrer');
+      var waTopBtn = document.getElementById('waTopBtn');
+      var waBottomBtn = document.getElementById('waBottomBtn');
+      var waCloseBtn = document.getElementById('btnWaClose');
+      (function applyWaLayout() {
+        var joinedTop = options.waLayout === 'joined-top';
+        var joinBtn = joinedTop ? waBottomBtn : waTopBtn;
+        var quietBtn = joinedTop ? waTopBtn : waBottomBtn;
+        if (joinBtn) {
+          joinBtn.classList.remove('is-quiet');
+          joinBtn.classList.add('is-primary');
+          joinBtn.textContent = 'Join Now';
+        }
+        if (quietBtn) {
+          quietBtn.classList.add('is-quiet');
+          quietBtn.classList.remove('is-primary');
+          quietBtn.textContent = quietBtn === waTopBtn ? 'Already Joined' : 'Continue Watching';
+        }
+      })();
+      [waTopBtn, waBottomBtn].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          if (!btn.classList.contains('is-quiet')) window.open(WHATSAPP, '_blank', 'noopener,noreferrer');
           if (overlay) overlay.classList.remove('show');
-        };
+        });
+      });
+      if (waCloseBtn) {
+        waCloseBtn.addEventListener('click', function () { if (overlay) overlay.classList.remove('show'); });
       }
-      var waFab = document.getElementById('waFab');
-      if (waFab) {
-        waFab.classList.add(options.waPos === 'left' ? 'wa-fab-left' : 'wa-fab-right');
-        waFab.addEventListener('click', function () {
-          if (overlay) overlay.classList.add('show');
+      if (overlay) {
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) overlay.classList.remove('show');
         });
       }
 
@@ -1900,14 +1585,20 @@
         update();
       })();
 
-      setHeaderInfo();
-      initMatchup();
       renderDiscFallback();
       buildFacts();
       if (countText) countText.textContent = String(channels.length) + (channels.length === 1 ? ' Channel' : ' Channels');
-      showPoster();
-      renderGrid(findFirstChannelIdx() === -1 ? 0 : findFirstChannelIdx());
-      showPopup();
+      var firstIdx = findFirstChannelIdx();
+      renderGrid(firstIdx === -1 ? 0 : firstIdx);
+      if (firstIdx !== -1) {
+        loadChannel(firstIdx);
+      } else {
+        var emptyBox = document.getElementById('playerEmpty');
+        if (emptyBox) emptyBox.hidden = false;
+      }
+      schedulePopup(2000);
+      window.setInterval(updateFactStatus, 1000);
+      window.setInterval(updateFactUpdated, 30000);
 
       /* ---------- Keep JSON-LD Live Broadcast Fresh ---------- */
       (function () {
