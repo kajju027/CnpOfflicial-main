@@ -275,6 +275,10 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       },
       "poster": "https://imgh.in/host/t4i7rv",
       "date": "12 December 2026, 02:00 PM",
+      "colors": {
+        "bg": "#ff943c",
+        "text": "#111318"
+      },
       "watchUrl": "/home/live/bbl.html"
     },
     {
