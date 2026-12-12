@@ -1,902 +1,2122 @@
-<!doctype html>
-<!-- CnpTV Live | Live Cricket Streaming page. API: https://sonujson-v7.pages.dev/Data/events/cricket.json. Theme: charcoal & pure black — warm orange + cyan neon accents. -->
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
-<title>Live Cricket Streaming — Watch Cricket Matches Live Free in HD | CnpTV Live</title>
-<meta name="description" content="Watch live cricket streaming free in HD on CnpTV Live — IPL, T20, ODI and international matches with multiple HD stream channels, full schedule and live updates. Every match, one home.">
-<meta name="keywords" content="live cricket streaming, watch cricket live free, cricket live, live cricket match today, cricket live stream free, IPL live, T20 live streaming, ODI live, international cricket live, cricket HD stream, today match live, PSL live, BBL live, cnptv live, CnpTV Live, cnp tv live cricket, sports live streaming, live sports free">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CnpTV Live — Live Cricket Streams</title>
+<meta name="description" content="Live and upcoming cricket matches with every available stream in one place.">
 <meta name="author" content="CnpTV Live">
-<meta name="publisher" content="CnpTV Live">
-<meta name="news_keywords" content="live cricket, cricket streaming, IPL, T20, ODI, CnpTV Live">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" id="robots">
-<meta name="googlebot" content="index, follow, max-image-preview:large">
-<meta name="bingbot" content="index, follow">
-<link rel="canonical" href="https://cnptvlive.com/watch/cricket/">
-<link rel="alternate" hreflang="en" href="https://cnptvlive.com/watch/cricket/">
-<link rel="alternate" hreflang="en-IN" href="https://cnptvlive.com/watch/cricket/">
-<link rel="alternate" hreflang="x-default" href="https://cnptvlive.com/watch/cricket/">
-<meta name="theme-color" content="#101216">
-<meta name="color-scheme" content="dark">
-<meta name="apple-mobile-web-app-title" content="CnpTV Live">
-<meta name="application-name" content="CnpTV Live">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://cnptvlive.com/watch/cricket/">
-<meta property="og:title" content="Live Cricket Streaming — Watch Cricket Matches Live Free in HD | CnpTV Live">
-<meta property="og:description" content="Watch live cricket streaming free in HD on CnpTV Live — IPL, T20, ODI and international matches with multiple HD stream channels, full schedule and live updates. Every match, one home.">
-<meta property="og:image" content="https://cnptvlive.com/assets/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Live cricket streaming on CnpTV Live">
-<meta property="og:site_name" content="CnpTV Live">
-<meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://cnptvlive.com/watch/cricket/">
-<meta name="twitter:title" content="Live Cricket Streaming — Watch Cricket Matches Live Free in HD | CnpTV Live">
-<meta name="twitter:description" content="Watch live cricket streaming free in HD on CnpTV Live — IPL, T20, ODI and international matches with multiple HD stream channels, full schedule and live updates. Every match, one home.">
-<meta name="twitter:image" content="https://cnptvlive.com/assets/og-image.jpg">
-<meta name="twitter:image:alt" content="Live cricket streaming on CnpTV Live">
-<meta name="twitter:site" content="@CnpTVLive">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://cnptvlive.com/#organization","name":"CnpTV Live","alternateName":"CnpTV","url":"https://cnptvlive.com/","logo":{"@type":"ImageObject","url":"https://cnptvlive.com/assets/apple-touch-icon.png","width":180,"height":180},"sameAs":["https://t.me/CnpCare_Bot","https://whatsapp.com/channel/0029VaeylYYBPzjVNomWuZ0T"]},{"@type":"WebSite","@id":"https://cnptvlive.com/#website","name":"CnpTV Live","alternateName":"CnpTV","url":"https://cnptvlive.com/","publisher":{"@id":"https://cnptvlive.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://cnptvlive.com/watch/cricket/#webpage","url":"https://cnptvlive.com/watch/cricket/","name":"Live Cricket Streaming \u2014 Watch Cricket Matches Live Free in HD | CnpTV Live","description":"Watch live cricket streaming free in HD on CnpTV Live \u2014 IPL, T20, ODI and international matches with multiple HD stream channels, full schedule and live updates. Every match, one home.","isPartOf":{"@id":"https://cnptvlive.com/#website"},"breadcrumb":{"@id":"https://cnptvlive.com/watch/cricket/#breadcrumb"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://cnptvlive.com/watch/cricket/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cnptvlive.com/"},{"@type":"ListItem","position":2,"name":"Cricket Live Streaming","item":"https://cnptvlive.com/watch/cricket/"}]}]}</script>
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#050912">
+
+<!-- Apply the saved theme before first paint -->
+<script>try{var t=localStorage.getItem("cnptv-theme");if(t!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
+
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="sonujson-v7.pages.dev" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Acme&amp;family=Amaranth:wght@400;700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.3.5/dist/controls.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BSW772KQX6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BSW772KQX6', {anonymize_ip:true});
-</script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://sonujson-v6.pages.dev" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 
 <style>
-/* CnpTV Live — Cricket live page.
-   Charcoal & pure-black theme: dark surfaces, warm orange primary accent,
-   cyan for selection/hover, red for the live dot. Match cards and channel
-   tiles glow in their own neon colour, the way the footer "Join Telegram"
-   button does. Header stays minimal: only a home icon and a 3-dot menu icon. */
+/* ============================================================
+   CnpTV Live v3 — clean studio look
+   Hand-written CSS. No framework. Flat backgrounds only.
+   ============================================================ */
 
-:root{color-scheme:dark;--bg:#101216;--bg-deep:#0a0b0d;--bg-card:#0b0c0f;--surface:#171b21;--accent:#ff943c;--accent-strong:#ff7a1a;--accent-soft:#ffb26b;--cyan:#38dcff;--cyan-soft:#8becff;--live:#ff2d55;--gold:#ffd257;--text:#f2f5f8;--text-2:#9aa4af;--text-3:rgba(255,255,255,.34);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.05);--radius:16px;--ease:cubic-bezier(.22,1,.36,1);--hh:58px;--pad:clamp(14px,3vw,24px);--font:'Inter',system-ui,sans-serif}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(880px 420px at 6% -6%,rgba(255,148,60,.06) 0%,transparent 62%),radial-gradient(760px 430px at 100% 4%,rgba(56,220,255,.05) 0%,transparent 58%),var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;overflow-x:hidden;min-height:100dvh}
-a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-::selection{background:rgba(56,220,255,.28)}
-.material-icons-round{font-size:18px;line-height:1;vertical-align:middle}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  /* Light theme: cool mist, not flat white. Cards sit above the page. */
+  --bg: #dfe6ef;
+  --head-bg: rgba(224, 232, 241, .82);
+  --card: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #edf1f7;
+  --surface-3: #e2e8f1;
+  --text: #0d1626;
+  --muted: #56637a;
+  --line: #d5dde8;
+  --line-strong: #c0cbda;
+  --teal: #0c7a79;
+  --teal-ink: #075a59;
+  --teal-soft: #d7ecea;
+  --on-teal: #ffffff;
+  --yellow: #a9770a;
+  --yellow-soft: #f7ecd0;
+  --live: #d81b47;
+  --gold: #b07d12;
+  --gold-bright: #ffd257;
+  --glow-a: rgba(12, 122, 121, .13);
+  --glow-b: rgba(214, 150, 20, .12);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 12px 26px -18px rgba(16, 24, 40, .35);
+  --shadow-lift: 0 2px 4px rgba(16, 24, 40, .06), 0 26px 40px -26px rgba(16, 24, 40, .45);
+  --radius: 1rem;
+}
 
-/* ---- Scroll progress ------------------------------------------------- */
-.cn-scroll-progress{position:fixed;top:0;left:0;z-index:120;width:0;height:3px;background:linear-gradient(90deg,#ff943c,#38dcff);box-shadow:0 0 12px rgba(255,148,60,.45);transition:width .08s linear;pointer-events:none}
+.dark {
+  color-scheme: dark;
+  --bg: #07090f;
+  --head-bg: rgba(7, 9, 15, .84);
+  --card: #0e1219;
+  --surface: #0e1219;
+  --surface-2: #141a24;
+  --surface-3: #1b2330;
+  --text: #eef2f8;
+  --muted: #98a2b3;
+  --line: #1d2431;
+  --line-strong: #2b3442;
+  --teal: #2ee6d0;
+  --teal-ink: #86f4e6;
+  --teal-soft: rgba(46, 230, 208, .1);
+  --on-teal: #04100e;
+  --yellow: #f5c542;
+  --yellow-soft: rgba(245, 197, 66, .12);
+  --live: #ff2d55;
+  --gold: #f5c542;
+  --gold-bright: #ffe28a;
+  --glow-a: rgba(46, 230, 208, .11);
+  --glow-b: rgba(245, 197, 66, .07);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 16px 30px -20px rgba(0, 0, 0, .9);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, .55), 0 28px 44px -26px rgba(0, 0, 0, 1);
+}
 
-/* ---- Header — minimal: home icon + 3-dot menu icon, nothing else ------ */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(var(--hh) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:var(--pad);padding-right:var(--pad);background:rgba(13,15,19,.86);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border-bottom:1px solid var(--line)}
-.site-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 4%,rgba(255,148,60,.5) 34%,rgba(56,220,255,.45) 66%,transparent 96%);pointer-events:none}
-.hbtn{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.055);color:var(--text);cursor:pointer;flex:0 0 auto;box-shadow:0 2px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
-.hbtn .material-icons-round{font-size:21px;grid-area:1/1;transition:opacity .2s ease,transform .25s var(--ease)}
-.hbtn:hover{color:#fff;background:rgba(255,148,60,.13);border-color:rgba(255,148,60,.42);box-shadow:0 4px 16px rgba(255,148,60,.14),0 0 14px rgba(255,148,60,.12),inset 0 1px 0 rgba(255,255,255,.08)}
-.hbtn:active{transform:scale(.92)}
-.hbtn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.hbtn-home{color:var(--accent-soft)}
-.hbtn-home:hover{color:#ffd9b8}
-/* 3-dot menu button: dots morph into a close cross while the drawer is open */
-.hbtn-menu .mi-menu{opacity:1;transform:none}
-.hbtn-menu .mi-close{position:absolute;inset:0;display:grid;place-items:center;grid-area:1/1}
-.hbtn-menu .mi-close i{position:absolute;left:50%;top:50%;width:19px;height:2.2px;margin:-1.1px 0 0 -9.5px;border-radius:3px;background:currentColor;transform:rotate(0) scaleX(.12);opacity:0;transition:transform .32s var(--ease),opacity .2s ease}
-.hbtn-menu.active .mi-menu{opacity:0;transform:scale(.4) rotate(90deg)}
-.hbtn-menu.active .mi-close i{opacity:1;transform:scaleX(1)}
-.hbtn-menu.active .mi-close i:first-child{transform:rotate(45deg)}
-.hbtn-menu.active .mi-close i:last-child{transform:rotate(-45deg)}
-.hbtn-menu.active{background:rgba(255,45,85,.10);border-color:rgba(255,45,85,.35)}
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; border: 0 solid var(--line); }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(62rem 34rem at 50% -22rem, var(--glow-a), transparent 72%),
+    radial-gradient(48rem 30rem at 110% 4%, var(--glow-b), transparent 68%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background-color .38s ease, color .38s ease;
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { list-style: none; padding: 0; }
+button { font: inherit; color: inherit; background: none; padding: 0; text-align: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img, svg, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: .5rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
+.page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+/* Title Case for every English label, as asked. Chips and badges set their own case. */
+.wrap, .head-inner { text-transform: capitalize; }
+.wrap { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 640px) { .wrap { padding: 0 1.75rem; } }
+.page-watch .wrap { max-width: 78rem; }
 
-/* ---- Slide menu (drawer) ---------------------------------------------- */
-html.lock{overflow:hidden}
-.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.62);opacity:0;visibility:hidden;transition:opacity .38s ease,visibility 0s linear .38s}
-.scrim.open{opacity:1;visibility:visible;transition:opacity .38s ease}
-.drawer{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(86vw,340px);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#15181e,#0b0d11 45%);border-right:1px solid rgba(255,255,255,.07);box-shadow:24px 0 60px -20px rgba(0,0,0,.8);transform:translate3d(-104%,0,0);visibility:hidden;transition:transform .32s cubic-bezier(.4,0,1,1),visibility 0s linear .32s;will-change:transform;touch-action:pan-y;padding-top:calc(var(--hh) + env(safe-area-inset-top,0px) + 6px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.drawer.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.32,.72,0,1)}
-.drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;background:radial-gradient(80% 100% at 0 0,rgba(255,148,60,.14),transparent),radial-gradient(60% 70% at 100% 100%,rgba(56,220,255,.07),transparent);pointer-events:none}
-.drawer::after{content:"";position:absolute;top:0;bottom:0;right:0;width:2px;background:linear-gradient(180deg,transparent,rgba(255,148,60,.5) 18%,rgba(56,220,255,.35) 82%,transparent);pointer-events:none}
-.dr-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px 20px}
-.dr-logo{display:inline-flex;align-items:center;max-width:min(235px,62vw)}
-.dr-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.4))}
-.dr-search{position:relative;display:flex;align-items:center;gap:10px;margin:6px 16px 10px;padding:0 14px;height:44px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:border-color .25s ease,background-color .25s ease,box-shadow .25s ease}
-.dr-search:focus-within{border-color:rgba(255,148,60,.6);background:rgba(255,148,60,.06);box-shadow:0 0 0 3px rgba(255,148,60,.12)}
-.dr-search svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#8b90a0;stroke-width:1.8;stroke-linecap:round}
-.dr-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font-family:inherit;font-size:16px}
-.dr-search input::placeholder{color:#7d8190}
-.dr-scroll{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 10px 12px;scrollbar-width:none;-ms-overflow-style:none}
-.dr-scroll::-webkit-scrollbar{display:none}
-.dr-item,.dr-foot{opacity:0;translate:-16px 0;transition:opacity .2s ease,translate .2s ease,transform .15s ease,background-color .2s,color .2s}
-.drawer.open .dr-item,.drawer.open .dr-foot{opacity:1;translate:0 0;transition:opacity .45s ease calc(var(--i,0)*40ms + 140ms),translate .55s var(--ease) calc(var(--i,0)*40ms + 140ms),transform .15s ease,background-color .2s,color .2s}
-.dr-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 14px;margin:2px 0;border:0;border-radius:10px;background:none;color:#dfe1e7;font-family:inherit;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
-.dr-item .i{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.dr-item:hover{background:rgba(255,148,60,.09)}
-.dr-item:hover .i{stroke:var(--accent-soft);opacity:1}
-.dr-item:active{transform:scale(.98);background:rgba(255,255,255,.07)}
-.dr-item:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
-.dr-item[aria-current="page"]{color:#fff;background:linear-gradient(90deg,rgba(255,148,60,.16),transparent)}
-.dr-item[aria-current="page"]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--accent)}
-.dr-item[aria-current="page"] .i{stroke:var(--accent);opacity:1}
-.dr-new{margin-left:auto;background:rgba(255,148,60,.16);border:1px solid rgba(255,148,60,.35);color:var(--accent-soft);font-size:10px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:99px}
-.chev{margin-left:auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .35s var(--ease)}
-.dr-acc[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.dr-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.4,0,.15,1)}
-.dr-sub.open{grid-template-rows:1fr}
-.dr-sub>div{min-height:0;overflow:hidden;margin-left:25px;padding-left:12px;border-left:1px solid rgba(255,255,255,.08)}
-.dr-sub-item{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:8px;color:#b4b8c5;font-size:14px;transition:background-color .2s ease,color .2s ease}
-.dr-sub-item::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
-.dr-sub-item:hover,.dr-sub-item:active{background:rgba(255,255,255,.05);color:#fff}
-.dr-sub-item[aria-current="page"]{color:#fff;background:rgba(255,148,60,.1)}
-.dr-sep{height:1px;margin:10px 14px;background:rgba(255,255,255,.07)}
-.dr-foot{position:relative;padding:12px 16px 16px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d11}
-.dr-login{display:flex;align-items:center;justify-content:center;gap:9px;height:46px;border-radius:10px;background:rgba(56,220,255,.10);border:1px solid rgba(56,220,255,.30);color:var(--cyan-soft);font-size:13.5px;font-weight:800;letter-spacing:.03em;transition:background-color .2s ease,border-color .2s ease,transform .2s var(--ease)}
-.dr-login:hover{background:rgba(56,220,255,.17);border-color:var(--cyan);transform:translateY(-2px)}
-.dr-login:active{transform:scale(.98)}
-.dr-login:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
-.dr-login svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
-.dr-legal{display:flex;justify-content:center;gap:16px;margin:12px 0 0;font-size:11px;color:#7d8190}
-.dr-legal a{color:inherit}
-.dr-legal a:hover{color:#fff}
+/* ── Header ────────────────────────────────────────────── */
+.site-head {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--head-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+}
+.head-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  width: 100%; max-width: 66rem; margin: 0 auto;
+  padding: .65rem 1rem;
+}
+.page-watch .head-inner { max-width: 78rem; }
+@media (min-width: 640px) { .head-inner { padding: .75rem 1.75rem; } }
+.head-left { display: flex; align-items: center; gap: .5rem; min-width: 0; }
 
-/* ---- Hero + filters ---------------------------------------------------- */
-.page-main{padding-top:calc(var(--hh) + env(safe-area-inset-top,0px));min-height:100dvh;display:flex;flex-direction:column}
-.inner-wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 var(--pad)}
-#list{padding-bottom:44px}
-.hero{position:relative;padding:30px 0 8px}
-.hero-eyebrow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid rgba(255,148,60,.32);box-shadow:0 0 18px rgba(255,148,60,.08);color:var(--accent-soft);font-size:.7rem;font-weight:800;letter-spacing:.05em}
-.hero-eyebrow .material-icons-round{font-size:15px;color:var(--accent)}
-.hero-eyebrow .dot{width:7px;height:7px}
-.hero h1{position:relative;z-index:1;margin-top:14px;font-size:clamp(1.9rem,4.6vw,2.75rem);font-weight:900;letter-spacing:-.035em;line-height:1.05;background:linear-gradient(180deg,#ffffff 30%,#c2cdd8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--accent-soft) 10%,var(--accent) 55%,var(--cyan) 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{position:relative;z-index:1;margin-top:10px;color:var(--text-2);font-size:.88rem;line-height:1.65;max-width:640px}
-.hero-mark{position:absolute;right:-8px;top:-14px;z-index:0;font-size:clamp(96px,18vw,168px)!important;line-height:1;color:transparent;background:linear-gradient(145deg,rgba(255,148,60,.14) 15%,rgba(56,220,255,.09) 60%,rgba(255,255,255,.02) 100%);-webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none;transform:rotate(-8deg)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 2px}
-.pills{display:inline-flex;align-items:center;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-.pill{min-height:30px;padding:0 14px;border:1px solid transparent;background:none;border-radius:999px;font-size:.7rem;font-weight:700;color:var(--text-2);cursor:pointer;transition:all .2s var(--ease)}
-.pill:hover{color:var(--text)}
-.pill:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.pill.on{border-color:rgba(255,148,60,.45);background:linear-gradient(120deg,rgba(255,148,60,.24),rgba(255,148,60,.10));color:var(--accent-soft);box-shadow:0 0 12px rgba(255,148,60,.14)}
-.pill b{opacity:.65;margin-left:5px;font-weight:800}
-.upd{margin-left:auto;font-size:.64rem;color:var(--text-3);font-variant-numeric:tabular-nums}
-.note{margin:14px 0 0;padding:13px 15px;border:1px solid rgba(255,210,87,.26);background:linear-gradient(135deg,rgba(255,196,43,.10),rgba(255,196,43,.03));border-radius:14px;color:var(--gold);font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:12px}
-.note .clock{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:rgba(255,210,87,.12);color:var(--gold)}
-.note .clock .material-icons-round{font-size:19px}
-.note .txt{display:block;color:#f5f7f8;font-size:.78rem}
-.note strong{display:block;margin-top:2px;color:var(--gold);font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+.brand {
+  display: inline-flex; align-items: baseline; gap: .3rem;
+  font-size: 1.16rem; font-weight: 800; letter-spacing: -.02em; line-height: 1;
+}
+.brand span { color: var(--teal); }
+.brand:hover span { color: var(--teal-ink); }
 
-/* ---- Section dividers --------------------------------------------------- */
-.sec{margin-top:28px}
-.section-divider{display:flex;align-items:center;gap:12px}
-.section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent)}
-.section-label{display:flex;align-items:center;gap:9px;padding:0 4px;white-space:nowrap}
-.section-label .material-icons-round{font-size:15px;width:27px;height:27px;display:grid;place-items:center;border-radius:8px;color:var(--cyan);background:rgba(56,220,255,.10);border:1px solid rgba(56,220,255,.22)}
-.section-label-text{font-size:.84rem;font-weight:800;letter-spacing:.01em;color:#e6ecf2}
-.section-label-count{font-size:.66rem;font-weight:800;padding:2px 9px;border-radius:999px;color:var(--cyan);background:rgba(56,220,255,.10);border:1px solid rgba(56,220,255,.25)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite;flex-shrink:0}
+.back-btn {
+  display: inline-flex; align-items: center; gap: .45rem;
+  height: 2.3rem; padding: 0 .85rem 0 .6rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface);
+  font-size: .82rem; font-weight: 700;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+.back-btn:hover { border-color: var(--teal); color: var(--teal-ink); background: var(--teal-soft); }
+.back-btn svg { width: 1rem; height: 1rem; }
 
-/* ---- Match cards (neon event cards, per-card accent) -------------------- */
-.grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));padding-top:16px}
-.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid var(--card-accent-line,var(--line));background:linear-gradient(160deg,var(--card-accent-mid),rgba(255,255,255,.05) 42%,var(--bg-card) 78%);box-shadow:0 10px 32px rgba(0,0,0,.3);transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease)}
-.card::after{content:'';position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,var(--card-accent),transparent);opacity:.85;pointer-events:none}
-.card:hover{transform:translateY(-4px);border-color:var(--card-accent);box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 22px var(--card-accent-soft)}
-.card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.card-art{position:relative;overflow:hidden;padding:12px 14px 16px;background:radial-gradient(130% 105% at 50% -22%,var(--card-accent-mid) 0%,transparent 55%),radial-gradient(95% 95% at 108% 118%,var(--card-accent-soft) 0%,transparent 58%),radial-gradient(85% 85% at -10% 118%,var(--card-accent-soft) 0%,transparent 55%),linear-gradient(168deg,#15181e 0%,var(--bg-card) 72%)}
-.card-art::before,.card-art::after{content:'';position:absolute;pointer-events:none;border-radius:50%}
-.card-art::before{width:150%;height:83%;bottom:-57%;left:-26%;border:1px solid var(--card-accent-line);transform:rotate(6deg);opacity:.6}
-.card-art::after{width:120px;height:120px;top:-70px;right:-44px;border:20px solid var(--card-accent-soft);opacity:.55}
-.top,.ca-teams{position:relative;z-index:1}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chip{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:7px;font-size:.56rem;font-weight:700;letter-spacing:.02em;border:1px solid var(--card-accent-line);color:#eef2f6;background:rgba(255,255,255,.07);white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
-.chip img{width:13px;height:13px;object-fit:contain;vertical-align:-2px;margin-right:6px;flex:0 0 13px}
-.chip.st{border:0;flex-shrink:0}
-.chip.st.live{color:#fff;background:var(--live);box-shadow:0 0 16px rgba(255,45,85,.34)}
-.chip.st.live::before{content:'';width:5px;height:5px;margin-right:5px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
-.chip.st.up{border:1px solid rgba(255,210,87,.35);color:var(--gold);background:rgba(91,71,6,.5)}
-.chip.st.ended{color:#a6b6c2;background:rgba(55,67,79,.8)}
-.ca-teams{margin-top:16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:5px}
-.tm{display:grid;justify-items:center;gap:7px;min-width:0}
-.tm .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.74rem;font-weight:800;color:#f4f7fa;letter-spacing:.01em}
-.orb{position:relative;width:var(--o,66px);height:var(--o,66px);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 32% 26%,#2a313c,#10131a 72%);border:1.5px solid var(--card-accent-line);box-shadow:0 8px 20px rgba(0,0,0,.35),0 0 14px var(--card-accent-soft)}
-.orb::after{content:'';position:absolute;inset:0;z-index:2;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
-.orb b{font-size:.82rem;font-weight:900;color:#ffe9d6}
-.orb img{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;object-fit:cover;padding:0}
-.vs-b{align-self:center;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(120% 120% at 28% 22%,rgba(255,148,60,.22) 0%,transparent 52%),radial-gradient(120% 120% at 74% 80%,rgba(56,220,255,.2) 0%,transparent 52%),#0a0c10;border:1px solid rgba(255,255,255,.16);font-size:.58rem;font-weight:900;flex-shrink:0;box-shadow:0 6px 14px rgba(0,0,0,.4)}
-.vs-b span{background:linear-gradient(120deg,#ffb26b 20%,#38dcff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card-info{display:flex;flex-direction:column;gap:10px;padding:12px 14px 13px;flex:1;background:linear-gradient(155deg,rgba(23,27,33,.92),var(--bg-card))}
-.lg{margin:0;color:var(--accent-soft);font-size:.74rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:9px;margin-top:auto}
-.meta{min-width:0;display:grid;gap:3px;color:var(--text-2);font-size:.56rem;font-weight:600;letter-spacing:.035em}
-.meta time{overflow:hidden;color:#ced8df;font-size:.66rem;font-weight:700;letter-spacing:0;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.meta time.dur{color:var(--accent-soft)}
-.ts{color:var(--text-2);display:inline-flex;align-items:center;gap:5px}
-.ts.up{color:var(--gold)}
-.ts.up b{color:var(--gold);font-weight:800}
-.ts.live{color:var(--accent-soft)}
-.ts.live .dot{width:6px;height:6px}
-.go{flex:none;min-height:33px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:9px;background:#ffffff;color:#0c0e12;font-size:.72rem;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.go .material-icons-round{font-size:15px}
-.go.soon{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text-2);box-shadow:none}
+/* Theme switch: a sliding knob, like the switch on a phone.
+   Dark is on: knob sits right with the moon, label reads Dark.
+   Light is off: knob slides left, the moon turns into the sun,
+   and the Light label moves to the other side. */
+.theme-switch {
+  position: relative; flex-shrink: 0;
+  display: inline-flex; align-items: center;
+  width: 5.15rem; height: 2.15rem;
+  padding: 0 .24rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface-2);
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.theme-switch:hover { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+.theme-switch[data-on="true"] { background: var(--teal-soft); border-color: var(--teal); }
+.theme-switch .ts-knob {
+  position: absolute; top: 50%; left: .22rem;
+  display: grid; place-items: center;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--surface); color: var(--yellow);
+  box-shadow: 0 1px 4px rgba(16, 24, 40, .28);
+  transform: translateY(-50%);
+  transition: left .3s cubic-bezier(.34, .01, .22, 1), background-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+.theme-switch[data-on="true"] .ts-knob { left: calc(100% - 1.84rem); color: var(--teal); }
+.theme-switch .ts-knob svg { width: .95rem; height: .95rem; }
+.theme-switch .ts-label {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: .68rem; font-weight: 800; letter-spacing: .02em;
+  color: var(--text);
+  transition: left .3s cubic-bezier(.34, .01, .22, 1), right .3s cubic-bezier(.34, .01, .22, 1), color .3s ease;
+}
+.theme-switch .ts-label { left: 2.1rem; right: .4rem; text-align: left; }
+.theme-switch[data-on="true"] .ts-label { left: .4rem; right: 2.1rem; text-align: right; }
 
-/* ---- Skeletons + empty --------------------------------------------------- */
-.sk{height:250px;border-radius:16px;background:linear-gradient(90deg,#15181e,#1c2027,#15181e);background-size:200%;animation:sk 1.4s linear infinite}
-@keyframes sk{to{background-position:-200%}}
-.empty{padding:40px 20px;text-align:center;color:var(--text-2);border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);margin-top:20px;line-height:1.7}
-.empty .material-icons-round{display:block;margin:0 auto 10px;font-size:30px;color:var(--text-3)}
-.mini{min-height:34px;padding:0 18px;margin-top:12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:.72rem;font-weight:700;color:var(--text-2);cursor:pointer;transition:color .2s,background .2s}
-.mini:hover{color:var(--text);background:rgba(255,255,255,.09)}
+/* ── Home head ─────────────────────────────────────────── */
+.page-head { padding: 1.5rem 0 .25rem; }
+.page-head h1 {
+  font-size: clamp(1.6rem, 4.6vw, 2.1rem);
+  font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+}
+.page-head p { margin-top: .4rem; max-width: 44ch; font-size: .875rem; color: var(--muted); }
 
-/* ---- Player --------------------------------------------------------------- */
-.player-shell{width:100%;margin:0;background:#000;position:relative;overflow:hidden;border-bottom:1px solid var(--line);box-shadow:0 16px 64px rgba(0,0,0,.95);aspect-ratio:3/2;max-height:72vh;max-height:72dvh}
-@media (min-width:860px){.player-shell{aspect-ratio:auto;max-height:none;height:min(62vw,88vh);min-height:500px}}
-.player-shell video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
-.player-shell video.mode-fill{object-fit:fill}
-.player-shell video.mode-cover{object-fit:cover}
-.player-glowline{position:absolute;top:0;left:0;right:0;height:2px;z-index:5;background:linear-gradient(90deg,rgba(255,148,60,.9) 0%,rgba(255,148,60,.35) 32%,rgba(56,220,255,.5) 64%,rgba(56,220,255,.1) 100%);box-shadow:0 1px 14px rgba(255,148,60,.35);pointer-events:none}
-.ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:18px;background:#0a0b0d;pointer-events:none}
-.ov .spin{width:40px;height:40px;border-radius:50%;border:3px solid rgba(56,220,255,.18);border-top-color:var(--cyan);animation:spin .8s linear infinite;box-shadow:0 0 22px rgba(56,220,255,.16)}
-.ov p{margin:0;color:var(--text-2);font-size:.72rem;font-weight:600;letter-spacing:.03em}
-.ov.error .spin{display:none}
-.ov.error p{color:#ff9aaa;max-width:420px;line-height:1.6}
-@keyframes spin{to{transform:rotate(360deg)}}
-.shaka-spinner-container{display:none!important}
-/* Shaka controls — charcoal theme, orange progress, cyan hover */
-.shaka-video-container{--shaka-thumb-color:#ff943c;--shaka-track-color:#101216;--shaka-font-family:'Inter',system-ui,sans-serif;background-color:#000!important}
-.shaka-controls-container button{color:#fff!important}
-.shaka-controls-button-panel button:hover{color:var(--accent)!important}
-.shaka-big-buttons-container button:hover{color:var(--accent)}
-.shaka-range-element{accent-color:#ff943c}
-.shaka-current-time{color:#ff943c}
-.sp-btn{background:transparent!important;border:none!important;cursor:pointer!important;padding:0 8px!important;opacity:.78;display:flex;align-items:center;justify-content:center;height:100%;min-width:36px;color:#fff!important;transition:opacity .15s,color .15s}
-.sp-btn:hover{opacity:1}
-.sp-btn:active{transform:scale(.9)}
-.sp-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
-.sp-fit-btn{padding:0 7px!important;min-width:auto!important}
-.fit-pill{font-size:10px;font-weight:700;letter-spacing:.2px;padding:3px 7px;border-radius:4px;line-height:1;border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.84);pointer-events:none;white-space:nowrap}
-.sp-fit-btn.mode-fill .fit-pill{border-color:var(--accent);color:var(--accent-soft)}
-.sp-fit-btn.mode-cover .fit-pill{border-color:var(--live);color:#ff8aa0}
-@media(max-width:380px){.fit-pill{font-size:9px;padding:2px 5px}.sp-btn{padding:0 5px!important}}
+/* ── Filters ───────────────────────────────────────────── */
+.filters {
+  display: flex; gap: .4rem;
+  margin: 1rem -1rem 0; padding: .2rem 1rem;
+  overflow-x: auto; scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+@media (min-width: 640px) { .filters { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } }
+.filter {
+  display: inline-flex; align-items: center; gap: .4rem;
+  height: 2.2rem; padding: 0 .85rem; flex-shrink: 0;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface);
+  font-size: .8rem; font-weight: 700;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+.filter:hover { background: var(--surface-2); }
+.filter[aria-pressed="true"] {
+  background: var(--text); border-color: var(--text); color: var(--bg);
+}
+.filter small { font-size: .7rem; font-weight: 800; opacity: .6; }
+.filter-dot { width: .38rem; height: .38rem; border-radius: 50%; background: var(--live); }
+.filter[aria-pressed="true"] .filter-dot { background: var(--live); }
 
-/* ---- Now playing strip ------------------------------------------------------ */
-.now-playing{background:#0d0f13;border-bottom:1px solid var(--line-2)}
-.np-inner{max-width:1040px;margin:0 auto;padding:10px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.np-left{display:flex;align-items:center;gap:9px;min-width:0}
-.np-dot{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 7px rgba(255,45,85,.8);animation:pulse 1.4s ease-in-out infinite;flex-shrink:0}
-.np-label{font-size:.66rem;font-weight:800;color:var(--text-3);letter-spacing:.02em;white-space:nowrap}
-.np-channel{font-size:.88rem;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
-.np-comp{font-size:.7rem;font-weight:600;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:620px){.np-comp{display:none}}
+/* ── Grid ──────────────────────────────────────────────── */
+.match-grid {
+  display: grid; gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.1rem;
+}
+@media (min-width: 560px) { .match-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .match-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; } }
 
-/* ---- Channel tiles (compact neon, name + config chip) ------------------------ */
-.channels-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:16px 0 6px}
-@media (min-width:560px){.channels-grid{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:900px){.channels-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
-.ch-card{position:relative;border-radius:var(--radius);padding:2px;background:rgba(255,255,255,.05);border:1px solid var(--card-accent-line,var(--line));cursor:pointer;overflow:hidden;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease);font-family:inherit}
-.ch-card::before{content:'';position:absolute;top:-55%;left:-55%;width:210%;height:210%;background:conic-gradient(from 0deg,transparent 0%,var(--card-accent,#38dcff) 26%,#ffffff 50%,var(--card-accent,#38dcff) 74%,transparent 100%);opacity:0;will-change:transform;backface-visibility:hidden;transform:translateZ(0);z-index:1}
-.ch-card.is-active::before{opacity:1;animation:spin 3s linear infinite}
-.ch-card:hover{transform:translateY(-4px);border-color:var(--card-accent,rgba(255,255,255,.4));box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 20px var(--card-accent-soft,rgba(56,220,255,.16))}
-.ch-card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.ch-card.bad{border-color:var(--live)}
-.ch-inner{position:relative;z-index:2;border-radius:calc(var(--radius) - 2px);background:radial-gradient(120% 92% at 50% -18%,var(--card-accent-mid,rgba(255,148,60,.3)) 0%,transparent 54%),linear-gradient(168deg,#15181e 0%,var(--bg-card) 62%);min-height:104px;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-@media (min-width:560px){.ch-inner{min-height:118px;padding:15px 12px 13px}}
-.ch-name{font-size:.92rem;font-weight:800;letter-spacing:.01em;color:#eef2f6;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (min-width:560px){.ch-name{font-size:1rem}}
-.ch-card.is-active .ch-name{color:#ffffff;text-shadow:0 0 12px var(--card-accent-soft,rgba(56,220,255,.5))}
-.ch-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.6rem;font-weight:800;letter-spacing:.01em;line-height:1.4;white-space:nowrap}
-.ch-chip-default{color:var(--card-accent,var(--cyan));background:var(--card-accent-soft,rgba(56,220,255,.12));border:1px solid var(--card-accent-line,rgba(56,220,255,.3))}
-.ch-chip-live{display:none;color:#16181d;background:#ffffff;box-shadow:0 3px 12px rgba(0,0,0,.4)}
-.ch-card.is-active .ch-chip-default{display:none}
-.ch-card.is-active .ch-chip-live{display:inline-flex}
-.ch-chip-live .np-dot{width:6px;height:6px}
+/* ── Match card ────────────────────────────────────────── */
+.match-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  width: 100%; overflow: hidden; text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.match-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lift);
+}
 
-/* ---- Match info card (typographic matchup) ----------------------------------- */
-.match-info-section{padding:6px 0 12px}
-.match-card{position:relative;border-radius:18px;overflow:hidden;background:var(--bg-card);border:1px solid rgba(255,148,60,.3);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 34px rgba(255,148,60,.08);margin:16px 0 8px}
-.match-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;z-index:2;background:linear-gradient(90deg,rgba(255,148,60,.9) 0%,rgba(255,148,60,.3) 36%,rgba(56,220,255,.45) 70%,rgba(56,220,255,.1) 100%);box-shadow:0 1px 12px rgba(255,148,60,.3);pointer-events:none}
-.mc-body{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:18px}
-.mc-headrow{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
-.mc-competition{display:inline-flex;align-items:center;gap:9px;color:var(--accent-soft);font-size:.8rem;font-weight:800;letter-spacing:.01em;line-height:1.3}
-.mc-league-logo{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.22);background:radial-gradient(circle at 32% 26%,#2a313c,#10131a 72%);flex-shrink:0}
-img.mc-league-logo[hidden]{display:none}
-.mc-status-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;background:#ffffff;color:#16181d;font-size:.62rem;font-weight:800;letter-spacing:.01em;box-shadow:0 3px 14px rgba(0,0,0,.45);flex-shrink:0}
-.mc-status-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 7px rgba(255,45,85,.8);animation:pulse 1.4s ease-in-out infinite}
-.mc-status-chip.st-up{background:rgba(255,210,87,.16);color:var(--gold);border:1px solid rgba(255,210,87,.4);box-shadow:none}
-.mc-status-chip.st-up .dot{background:var(--gold);box-shadow:0 0 7px rgba(255,210,87,.6);animation:none}
-.mc-status-chip.st-ended{background:rgba(55,67,79,.7);color:#a6b6c2;border:1px solid rgba(255,255,255,.12);box-shadow:none}
-.mc-status-chip.st-ended .dot{background:#a6b6c2;box-shadow:none;animation:none}
-/* Typographic matchup stage: big team names facing each other across a
-   glowing VS badge — warm orange on the home side, cyan on the away side. */
-.mc-teams{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,2.5vw,20px);padding:clamp(24px,4.5vw,38px) clamp(10px,2.5vw,18px);border-radius:16px;background:radial-gradient(55% 130% at 16% 8%,rgba(255,148,60,.12) 0%,transparent 58%),radial-gradient(55% 130% at 84% 92%,rgba(56,220,255,.11) 0%,transparent 58%),rgba(255,255,255,.03);border:1px solid var(--line-2);overflow:hidden}
-.mc-teams::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
-.mc-team{min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.mc-team-name{font-size:clamp(1.12rem,4.6vw,1.55rem);font-weight:900;letter-spacing:-.01em;line-height:1.18;text-align:center;max-width:100%;overflow-wrap:break-word;background:linear-gradient(180deg,#ffffff 30%,#c3cdd8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mc-team::after{content:'';width:clamp(34px,7vw,52px);height:3px;border-radius:999px}
-.mc-team-home::after{background:linear-gradient(90deg,rgba(255,148,60,.1),var(--accent),rgba(255,148,60,.1));box-shadow:0 0 12px rgba(255,148,60,.55)}
-.mc-team-away::after{background:linear-gradient(90deg,rgba(56,220,255,.1),var(--cyan),rgba(56,220,255,.1));box-shadow:0 0 12px rgba(56,220,255,.5)}
-.mc-vs{width:clamp(44px,9vw,56px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex-shrink:0;position:relative;z-index:1;background:radial-gradient(120% 120% at 28% 22%,rgba(255,148,60,.22) 0%,transparent 52%),radial-gradient(120% 120% at 74% 80%,rgba(56,220,255,.2) 0%,transparent 52%),#0a0c10;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 20px rgba(255,148,60,.14),0 0 24px rgba(56,220,255,.12),inset 0 0 14px rgba(0,0,0,.5)}
-.mc-vs span{font-size:clamp(.72rem,2vw,.85rem);font-weight:900;letter-spacing:.08em;background:linear-gradient(120deg,#ffb26b 20%,#38dcff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mc-meta{display:flex;flex-wrap:wrap;gap:8px}
-.mc-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:#b9c4cf;font-size:.7rem;font-weight:650;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-.mc-pill .material-icons-round{font-size:14px;color:var(--cyan)}
-.mc-desc{position:relative;color:#aeb9c4;font-size:.9rem;line-height:1.85;font-weight:400;max-width:680px;padding:2px 0 2px 18px}
-.mc-desc::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:2.5px;border-radius:999px;background:linear-gradient(180deg,var(--accent),rgba(56,220,255,.55));box-shadow:0 0 10px rgba(255,148,60,.25)}
-.mc-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:18px}
-.mc-tag{font-size:.78rem;font-weight:600;color:var(--text-2)}
-.mc-tag span{color:var(--accent-soft);font-weight:800}
-.mc-share{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 22px;border:0;border-radius:11px;background:#ffffff;color:#0c0e12;font-size:.85rem;font-weight:800;letter-spacing:.01em;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .2s var(--ease),background .2s var(--ease)}
-.mc-share:hover{background:#e9edf1;transform:translateY(-2px)}
-.mc-share:active{transform:translateY(0)}
-.mc-share:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.mc-share .material-icons-round{font-size:17px}
-.back{display:inline-flex;align-items:center;gap:6px;margin:22px 0 8px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-size:.76rem;font-weight:700;color:var(--text-2);transition:color .2s,border-color .2s,background .2s}
-.back:hover{color:var(--text);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
-.back .material-icons-round{font-size:15px}
+/* Status pill */
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .24rem .55rem;
+  border-radius: 999px;
+  font-size: .64rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.chip-live { background: var(--live); color: #fff; }
+.chip-up { background: var(--yellow-soft); color: var(--yellow); border-color: currentColor; }
+.chip-end { background: var(--surface-2); color: var(--muted); border-color: var(--line-strong); }
+.chip .dot { width: .34rem; height: .34rem; border-radius: 50%; background: currentColor; }
+.chip-live .dot { background: #fff; animation: pulse 1.8s ease-in-out infinite; }
+/* On poster art the pill is always light, so it reads on any team colour. */
+.chip-art { padding: .34rem .72rem; font-size: .72rem; letter-spacing: .05em; }
+.chip-art .dot { width: .44rem; height: .44rem; }
+.chip-art.chip-live { background: #fff; color: #0b0f16; box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .6); }
+.chip-art.chip-live .dot { background: #e11d48; }
+.chip-art.chip-up { background: #fff; color: #0b0f16; border-color: transparent; box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .6); }
+.chip-art.chip-end { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .4); }
 
-/* ---- Footer -------------------------------------------------------------- */
-.site-footer{margin-top:auto;background:rgba(0,0,0,.28);border-top:1px solid var(--line-2)}
-.footer-body{max-width:1040px;margin:0 auto;padding:clamp(30px,4.5vw,44px) var(--pad) clamp(20px,3vw,30px);display:grid;grid-template-columns:1fr;gap:28px}
-@media (min-width:680px){.footer-body{grid-template-columns:1.4fr 1fr 1fr;gap:34px}}
-.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.footer-logo{display:inline-flex;max-width:300px}
-.footer-logo img{width:100%;height:auto;display:block}
-.footer-tagline{font-size:.8rem;font-weight:700;color:#cfd7df}
-.footer-about{font-size:.78rem;color:var(--text-2);line-height:1.6;max-width:340px}
-.tg-btn{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:12px 18px;min-height:44px;border-radius:10px;background:rgba(56,220,255,.10);border:1px solid rgba(56,220,255,.30);color:var(--cyan-soft);font-size:.76rem;font-weight:700;letter-spacing:.04em;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
-.tg-btn:hover{background:rgba(56,220,255,.17);border-color:var(--cyan);transform:translateY(-2px)}
-.tg-btn svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
-.footer-col h3{display:flex;align-items:center;gap:8px;margin:6px 0 16px;font-size:.72rem;font-weight:800;letter-spacing:.02em;color:#cfd7df}
-.footer-col h3::before{content:'';width:14px;height:2px;border-radius:999px;background:linear-gradient(90deg,var(--accent),rgba(255,148,60,.15))}
-.footer-col ul{list-style:none;display:grid;gap:8px}
-.footer-col a{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--text-2);transition:color .2s,transform .2s}
-.footer-col a:hover{color:var(--text);transform:translateX(3px)}
-.footer-col a .material-icons-round{font-size:14px;color:var(--text-3);transition:color .2s}
-.footer-col a:hover .material-icons-round{color:var(--cyan)}
-.footer-note{max-width:880px;margin:0 auto;padding:0 var(--pad) 22px;color:var(--text-3);font-size:.72rem;line-height:1.75;text-align:center}
-.footer-bottom{background:rgba(0,0,0,.3);border-top:1px solid var(--line-2)}
-.footer-bottom-inner{max-width:1040px;margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.footer-copy{font-size:.74rem;color:var(--text-3);font-weight:500}
-.footer-legal{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.footer-legal a{font-size:.74rem;color:var(--text-3);font-weight:500;transition:color .2s}
-.footer-legal a:hover{color:var(--text-2)}
-.footer-backtop{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--text-2);transition:color .2s}
-.footer-backtop:hover{color:var(--accent-soft)}
-.footer-backtop .material-icons-round{font-size:14px}
+/* Card info */
+.card-info { display: block; padding: .6rem .75rem .7rem; }
+.card-top {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  font-size: .72rem; color: var(--muted);
+}
+.card-league { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; }
+.card-league img {
+  width: .9rem; height: .9rem; border-radius: 50%; object-fit: contain; flex-shrink: 0;
+  background: var(--surface-2);
+}
+.card-league span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.card-time {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: .25rem;
+  height: 1.5rem; padding: 0 .5rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: .68rem; font-weight: 800; letter-spacing: .01em;
+  color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.card-time.live { color: var(--live); }
+.card-time.live .dot { width: .3rem; height: .3rem; border-radius: 50%; background: currentColor; }
 
-/* ---- WhatsApp popup (shown on every load) ---------------------------------- */
-.popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;padding:12px;z-index:99999;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}
-.popup-overlay.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s ease}
-.popup-box{width:100%;max-width:340px;margin:auto;background:linear-gradient(160deg,#14161e,#0b0d11);border:2px solid rgba(56,220,255,.5);border-radius:24px;padding:29px 20px 20px;text-align:center;position:relative;box-shadow:0 0 12px rgba(56,220,255,.3),0 0 32px rgba(56,220,255,.12),inset 0 0 10px rgba(56,220,255,.08),0 24px 60px rgba(0,0,0,.6);animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) both}
-.popup-box::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,220,255,.6),transparent)}
-@keyframes popIn{0%{opacity:0;transform:scale(.8) translateY(30px)}60%{opacity:1;transform:scale(1.03) translateY(-4px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-.popup-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:1px solid rgba(255,204,0,.52);border-radius:50%;background:rgba(255,204,0,.10);color:#ffcc00;cursor:pointer;display:grid;place-items:center;transition:background .2s,box-shadow .2s,transform .2s}
-.popup-close b{position:absolute;left:50%;top:50%;width:15px;height:2px;margin:-1px 0 0 -7.5px;border-radius:4px;background:currentColor;box-shadow:0 0 8px rgba(255,204,0,.28)}
-.popup-close b:first-child{transform:rotate(45deg)}
-.popup-close b:last-child{transform:rotate(-45deg)}
-.popup-close:hover{background:rgba(255,204,0,.2);box-shadow:0 0 16px rgba(255,204,0,.24);transform:scale(1.06)}
-.popup-close:focus-visible{outline:2px solid #ffcc00;outline-offset:3px}
-.popup-title{color:#ffcc00;font-family:'Acme',sans-serif;font-size:clamp(21px,6.4vw,27px);margin-bottom:9px}
-.popup-text{color:var(--text-2);font-size:clamp(12.5px,3.8vw,14px);line-height:1.58;margin-bottom:20px}
-.popup-text b{color:#fff;font-family:'Amaranth',sans-serif;font-size:clamp(15px,4.6vw,17px);display:block;margin-top:6px}
-.btn-popup{width:100%;padding:13px;border:none;border-radius:12px;font-family:'Amaranth',sans-serif;font-size:clamp(16px,4.8vw,18px);font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;transition:transform .18s}
-.btn-popup:active{transform:scale(.95)}
-@media (max-width:480px){.popup-box{padding:24px 16px 16px}}
+.card-bottom {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  min-height: 2.6rem;
+  margin-top: .3rem;
+}
+.card-names {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .38rem;
+  min-width: 0;
+}
+.card-names b {
+  font-size: .95rem; font-weight: 800; letter-spacing: -.015em; line-height: 1.28;
+}
+.card-names i {
+  font-style: normal; font-size: .62rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .07em; color: var(--muted);
+}
+.card-names.one b { font-size: 1.02rem; }
+.card-cta {
+  display: inline-flex; align-items: center; gap: .3rem;
+  flex-shrink: 0;
+  height: 2rem; padding: 0 .7rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--on-teal);
+  font-size: .74rem; font-weight: 800; white-space: nowrap;
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+.match-card:hover .card-cta { box-shadow: 0 8px 22px -10px var(--teal); }
+.card-cta svg { width: .8rem; height: .8rem; }
+/* Upcoming matches: the button says Coming Soon, the whole card still opens the player. */
+.card-cta.soon {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  padding: 0 .62rem;
+}
+.card-cta.soon svg { width: .78rem; height: .78rem; color: var(--muted); }
+.match-card:hover .card-cta.soon { border-color: var(--teal); color: var(--teal-ink); background: var(--teal-soft); }
+.match-card:hover .card-cta.soon svg { color: var(--teal-ink); }
 
-/* ---- Motion ---------------------------------------------------------------- */
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.rise{animation:rise .55s var(--ease) both}
-@media(max-width:620px){.hero{padding-top:22px}.hero-mark{right:-4px;top:-8px}.upd{display:none}}
-@media(max-width:420px){.hbtn{width:37px;height:37px;border-radius:11px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.ch-card.is-active::before{animation:none}}
+/* ── Empty + loading ───────────────────────────────────── */
+.empty {
+  margin-top: 1.1rem;
+  padding: 3rem 1.25rem;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.empty h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+.empty p { margin: .4rem auto 0; max-width: 30rem; font-size: .84rem; color: var(--muted); }
+
+.boot { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; }
+.boot .brand { font-size: 1.5rem; }
+.skeleton-grid { display: grid; gap: 1rem; margin-top: 1.1rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .skeleton-grid { grid-template-columns: 1fr 1fr; } }
+.skeleton {
+  height: 15rem; border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(100deg, var(--surface-2) 20%, var(--surface-3) 40%, var(--surface-2) 60%);
+  background-size: 220% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* ── Watch page ────────────────────────────────────────── */
+.watch-title {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: .35rem .55rem;
+  overflow-wrap: anywhere;
+  padding: 1rem 0 .75rem;
+  text-align: center;
+  font-size: clamp(1.02rem, 3.4vw, 1.3rem);
+  font-weight: 800; letter-spacing: -.02em; line-height: 1.25;
+}
+.watch-title b { font-weight: 800; }
+.watch-title i {
+  font-style: normal; font-size: .62em; font-weight: 700;
+  color: var(--muted); text-transform: uppercase; letter-spacing: .1em;
+}
+.wt-logo {
+  display: grid; place-items: center;
+  width: 1.55rem; height: 1.55rem; flex-shrink: 0;
+}
+.wt-logo img { width: 100%; height: 100%; object-fit: contain; }
+.wt-logo b { font-size: .6rem; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+
+.player-shell {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 559px) {
+  .player-shell { margin: 0 -1rem; border-radius: 0; border-left: 0; border-right: 0; }
+}
+.player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.player-frame video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.player-frame[data-fit="fill"] video { object-fit: fill; }
+/* No stream yet: same frame, softer fill, so it does not read as a dead player. */
+.player-frame.empty {
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(46, 230, 208, .09), transparent 62%),
+    #05080e;
+}
+.player-frame[data-fit="zoom"] video { object-fit: cover; }
+.player-frame .shaka-video-container { width: 100%; height: 100%; font-family: 'Manrope', sans-serif; }
+.player-frame .shaka-controls-container { font-family: 'Manrope', sans-serif; }
+.player-frame .shaka-controls-button-panel {
+  font-size: 17px; gap: 2px;
+  padding: 0 .3rem .25rem;
+}
+.player-frame .shaka-controls-button-panel > button {
+  width: 2.15rem; height: 2.15rem; border-radius: .55rem;
+  transition: background-color .15s ease;
+}
+.player-frame .shaka-controls-button-panel > button:hover {
+  background: rgba(255, 255, 255, .14);
+}
+/* Play button has its own colour: teal glass, so play, buffer and base all differ. */
+.player-frame .shaka-play-button {
+  width: 3.7rem; height: 3.7rem; padding: 0;
+  background: rgba(12, 122, 121, .62);
+  border: 1.5px solid rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .9), 0 0 30px -6px rgba(46, 230, 208, .45);
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+.player-frame .shaka-play-button:hover { background: rgba(12, 122, 121, .92); box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .9), 0 0 40px -4px rgba(46, 230, 208, .7); }
+.player-frame .shaka-scrim-container {
+  background: linear-gradient(0deg, rgba(3, 6, 11, .92) 0%, rgba(3, 6, 11, .55) 28%, rgba(3, 6, 11, 0) 72%);
+}
+.player-frame .shaka-seek-bar-container { padding: 0 .3rem; margin-bottom: .15rem; }
+.player-frame .shaka-range-element {
+  height: 6px; border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
+}
+/* Player clock: wider spacing and fixed-width digits, so it does not jump. */
+/* Player clock: one line, even width, so the digits do not jump or wrap. */
+.player-frame .shaka-current-time {
+  flex: 0 0 auto; width: auto; min-width: 4.6rem;
+  white-space: nowrap; text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: .78rem; font-weight: 700; letter-spacing: .05em;
+  font-variant-numeric: tabular-nums;
+  padding: .18rem .5rem; margin: 0 .2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  color: rgba(255, 255, 255, .95);
+  opacity: 1;
+}
+.player-frame .shaka-overflow-menu,
+.player-frame .shaka-settings-menu { font-family: 'Manrope', sans-serif; }
+@media (max-width: 639px) {
+  .player-frame .shaka-controls-button-panel { font-size: 15px; }
+  .player-frame .shaka-play-button { width: 3.1rem; height: 3.1rem; }
+}
+
+.fit-button { display: inline-flex !important; align-items: center; justify-content: center; }
+.fit-button .fit-label {
+  font: 700 10px/1 'Manrope', sans-serif; letter-spacing: .06em;
+  padding: 4px 7px; border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  color: rgba(255, 255, 255, .92);
+  pointer-events: none; min-width: 34px; text-align: center;
+}
+.fit-button[data-mode="fill"] .fit-label,
+.fit-button[data-mode="zoom"] .fit-label {
+  border-color: var(--teal); color: var(--teal);
+}
+
+.player-message {
+  position: absolute; inset: 0; z-index: 10;
+  display: grid; place-items: center;
+  padding: 1.1rem 1.1rem 3.4rem; text-align: center; pointer-events: none;
+  background: rgba(3, 6, 11, .88);
+}
+.player-message .pm-inner { max-width: 22rem; }
+.player-message p { font-size: .84rem; font-weight: 600; color: rgba(255, 255, 255, .92); line-height: 1.5; }
+.player-message .pm-mark {
+  display: grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; margin: 0 auto .65rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+}
+.player-message .pm-mark svg { width: 1.1rem; height: 1.1rem; }
+
+.watch-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .7rem;
+  padding: .75rem .1rem 0;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.watch-meta .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+@media (max-width: 639px) { .watch-meta .sep { display: none; } }
+.watch-meta strong { color: var(--text); font-weight: 700; }
+.watch-league {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-width: 0; font-weight: 700; color: var(--text);
+}
+.watch-league img {
+  width: 1.15rem; height: 1.15rem; flex-shrink: 0;
+  border-radius: 50%; object-fit: contain;
+  background: var(--surface-2);
+}
+.watch-league span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Channels */
+.channels {
+  margin-top: 1.1rem;
+  padding: .9rem .9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.channels-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: .5rem .9rem; flex-wrap: wrap;
+}
+.channels-head h2 {
+  font-size: 1rem; font-weight: 800; letter-spacing: -.01em;
+  display: inline-flex; align-items: center; gap: .35rem;
+}
+.channels-head h2 svg { width: 1.05rem; height: 1.05rem; color: var(--teal); }
+.channels-head p { font-size: .73rem; color: var(--muted); }
+
+.channel-grid {
+  display: grid; gap: .5rem; margin-top: .75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 640px) { .channel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .channel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.ch {
+  display: flex; flex-direction: column; justify-content: space-between; gap: .35rem;
+  min-width: 0;
+  padding: .55rem .6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .7rem;
+  background: var(--surface-2);
+  font-size: .78rem; font-weight: 700;
+  transition: background-color .16s, border-color .16s, color .16s, box-shadow .16s;
+}
+.ch-foot { display: flex; align-items: center; gap: .35rem; }
+.ch:hover { border-color: var(--teal); background: var(--surface-3); }
+.ch[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.ch[data-down="true"]:not([aria-pressed="true"]) { opacity: .5; }
+.ch-no {
+  display: grid; place-items: center;
+  width: 1.25rem; height: 1.25rem; flex-shrink: 0;
+  border-radius: .35rem;
+  background: var(--surface-3);
+  font-size: .62rem; font-weight: 800; color: var(--muted);
+}
+.ch[aria-pressed="true"] .ch-no { background: var(--teal); color: var(--on-teal); }
+.ch-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
+.ch-kind {
+  flex-shrink: 0; margin-left: auto;
+  font-size: .55rem; font-weight: 800; letter-spacing: .05em;
+  padding: .12rem .28rem; border-radius: .3rem;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+.ch[aria-pressed="true"] .ch-kind { border-color: var(--teal); color: var(--teal-ink); }
+.ch-live { flex-shrink: 0; width: .34rem; height: .34rem; border-radius: 50%; background: var(--live); animation: pulse 1.8s ease-in-out infinite; }
+
+.no-streams {
+  margin-top: .75rem;
+  padding: .9rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: .7rem;
+  background: var(--surface-2);
+  font-size: .82rem;
+  color: var(--muted);
+}
+.no-streams b { display: block; margin-bottom: .2rem; color: var(--text); font-size: .85rem; }
+
+/* Info + disclaimer */
+.watch-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.info-btn {
+  display: inline-flex; align-items: center; gap: .45rem;
+  height: 2.3rem; padding: 0 .9rem 0 .35rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface);
+  font-size: .79rem; font-weight: 800;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+.info-btn:hover, .info-btn[aria-expanded="true"] {
+  border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink);
+}
+.info-btn .info-mark {
+  display: grid; place-items: center;
+  width: 1.55rem; height: 1.55rem; border-radius: 50%;
+  background: var(--surface-2); color: var(--text);
+  font-size: .72rem; font-weight: 800; line-height: 1; font-style: italic;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.info-btn:hover .info-mark, .info-btn[aria-expanded="true"] .info-mark { background: var(--teal); color: var(--on-teal); }
+.info-btn .share-mark {
+  display: grid; place-items: center;
+  width: 1.55rem; height: 1.55rem; border-radius: 50%;
+  background: var(--surface-2); color: var(--text);
+  transition: background-color .16s, color .16s;
+}
+.info-btn .share-mark svg { width: .85rem; height: .85rem; }
+.info-btn:hover .share-mark { background: var(--teal); color: var(--on-teal); }
+.share-btn.copied { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink); }
+.share-btn.copied .share-mark { background: var(--teal); color: var(--on-teal); }
+
+/* Disclaimer: a quiet sheet with a golden top rule and numbered lines. */
+.panel {
+  position: relative;
+  margin-top: .7rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, var(--surface-2), var(--card) 46%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: panelIn .22s ease both;
+}
+.panel::before {
+  content: "";
+  position: absolute; inset: 0 0 auto; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold) 26%, var(--gold-bright) 50%, var(--gold) 74%, transparent);
+}
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: 1rem 1rem .35rem;
+  background: none;
+  border-bottom: 0;
+}
+.panel-head h2 {
+  font-size: .95rem; font-weight: 800; letter-spacing: -.01em;
+  display: inline-flex; align-items: center; gap: .45rem;
+}
+.panel-head h2 svg { width: 1rem; height: 1rem; color: var(--gold); }
+.panel-close {
+  display: grid; place-items: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: var(--card);
+  transition: background-color .16s, border-color .16s, transform .16s;
+}
+.panel-close:hover { background: var(--surface-3); border-color: var(--gold); transform: rotate(90deg); }
+.panel-close svg { width: .85rem; height: .85rem; }
+.panel ul { counter-reset: dc; padding: .1rem 1rem .25rem; display: grid; }
+.panel li {
+  counter-increment: dc;
+  display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .6rem;
+  padding: .62rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: .795rem; line-height: 1.55; color: var(--muted);
+}
+.panel li:last-child { border-bottom: 0; }
+.panel li::before {
+  content: counter(dc, decimal-leading-zero);
+  font-size: .64rem; font-weight: 800; letter-spacing: .05em;
+  color: var(--gold); padding-top: .16rem;
+}
+.panel li:first-child { color: var(--text); font-weight: 700; }
+@media (min-width: 760px) {
+  .panel ul { grid-template-columns: 1fr 1fr; column-gap: 1.6rem; }
+}
+.panel-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  flex-wrap: wrap;
+  padding: .8rem 1rem 1rem;
+  border-top: 1px solid var(--line);
+}
+.wa-link {
+  display: inline-flex; align-items: center; gap: .45rem;
+  height: 2.2rem; padding: 0 .8rem;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface-2);
+  font-size: .77rem; font-weight: 800;
+  transition: border-color .16s, background-color .16s;
+}
+.wa-link:hover { border-color: #25d366; background: rgba(37, 211, 102, .12); }
+.wa-link svg { width: 1rem; height: 1rem; color: #25d366; }
+.panel-foot small { font-size: .72rem; color: var(--muted); }
+
+/* ── Misc ──────────────────────────────────────────────── */
+.missing { display: grid; place-items: center; min-height: 70vh; text-align: center; padding: 2rem 1rem; }
+.missing h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.missing p { margin-top: .4rem; font-size: .85rem; color: var(--muted); }
+.missing .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 2.4rem; margin-top: 1.2rem; padding: 0 1.1rem;
+  border-radius: 999px; background: var(--teal); color: var(--on-teal);
+  font-size: .85rem; font-weight: 800;
+}
+
+@keyframes panelIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes shimmer { from { background-position: 140% 0; } to { background-position: -60% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Updated reference poster */
+:root {
+  --poster-charcoal: oklch(.252 0 0);
+  --poster-orange: oklch(.705 .187 48);
+  --poster-blue: oklch(.652 .191 255);
+  --poster-white: oklch(.98 0 0);
+  --poster-ash: oklch(.75 .007 260);
+}
+.poster { position: relative; display: block; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; isolation: isolate; background: var(--poster-charcoal); --poster-light: var(--poster-white); }
+.poster.tone-orange { --poster-energy: var(--poster-orange); }
+.poster.tone-blue { --poster-energy: var(--poster-blue); --poster-light: var(--poster-ash); }
+.poster-ribbon { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.ribbon-shadow { transform: translateX(7px); }
+.ribbon-light { stroke-dasharray: 5 95; stroke-dashoffset: 100; opacity: .38; animation: ribbon-flow 6s linear infinite; filter: drop-shadow(0 0 5px var(--poster-energy)); }
+.poster-logo { position: absolute; z-index: 2; top: 46.5%; display: grid; place-items: center; width: 25%; height: 44%; transform: translateY(-50%); }
+.poster-logo.a { left: 12.3%; }
+.poster-logo.b { right: 12.3%; }
+.poster-logo img { width: 100%; height: 100%; object-fit: contain; }
+.poster-logo b { color: var(--poster-white); font-weight: 800; font-size: clamp(1.5rem, 5vw, 3rem); letter-spacing: -.05em; }
+.poster.single .poster-logo.a { left: 50%; transform: translate(-50%, -50%); width: 29%; height: 52%; top: 50%; }
+.poster-tournament { position: absolute; z-index: 3; top: 4%; left: 2.4%; width: 6.5%; height: 15%; color: var(--poster-white); display: grid; place-items: center; }
+.tournament-crest { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.tournament-crest img { width: 100%; height: 100%; object-fit: contain; }
+.tournament-crest b { font-size: .6rem; }
+.poster-tournament > svg { width: 100%; height: 100%; }
+.poster-chip { position: absolute; z-index: 4; top: .6rem; right: .6rem; }
+@keyframes ribbon-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ribbon-light { animation: none; stroke-dasharray: none; opacity: .07; } }
+
+.poster-logo b { display: grid; place-items: center; width: 100%; height: 100%; }
 </style>
 </head>
-<body id="top">
-
-<div class="cn-scroll-progress" id="cnScrollProgress" aria-hidden="true"></div>
-
-<!-- Minimal header: only a home icon and a 3-dot menu icon — nothing else. -->
-<header class="site-header">
-  <a class="hbtn hbtn-home" href="/" aria-label="CnpTV Live — Home"><span class="material-icons-round" aria-hidden="true">home</span></a>
-  <button class="hbtn hbtn-menu" id="hamburger" type="button" aria-label="Open Menu" aria-expanded="false" aria-controls="drawer">
-    <span class="material-icons-round mi-menu" aria-hidden="true">more_vert</span>
-    <span class="mi-close" aria-hidden="true"><i></i><i></i></span>
-  </button>
-</header>
-
-<!-- Slide menu (drawer) -->
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Main Menu" inert>
-  <div class="dr-head">
-    <a class="dr-logo" href="/" aria-label="CnpTV Live Home"><img src="/assets/logo.png?v=3" alt="CnpTV Live"></a>
-  </div>
-  <label class="dr-search">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-    <input type="search" id="drSearch" placeholder="Search Matches &amp; Sports" autocomplete="off" enterkeyhint="search" aria-label="Search">
-  </label>
-  <div class="dr-scroll">
-    <nav class="dr-nav" id="drNav" aria-label="Sections">
-      <a class="dr-item" style="--i:0" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-      <a class="dr-item" style="--i:1" href="/watch/football/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.5 2.5-1.3 4.1H9.8L8.5 10.5z"/><path d="M12 3v5M15.5 10.5 20 9M14.2 14.6l2.6 3.7M9.8 14.6l-2.6 3.7M8.5 10.5 4 9"/></svg><span>Football 24×7</span></a>
-      <a class="dr-item" style="--i:2" href="/watch/cricket/" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-9.5 9.5a2 2 0 0 1-2.8 0l-3.2-3.2a2 2 0 0 1 0-2.8z"/><path d="m5 19-2 2"/></svg><span>Cricket 24×7</span></a>
-      <a class="dr-item" style="--i:3" href="/watch/willow/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.7 7.7a6 6 0 0 0 0 8.6M16.3 7.7a6 6 0 0 1 0 8.6M4.8 4.8a10 10 0 0 0 0 14.4M19.2 4.8a10 10 0 0 1 0 14.4"/></svg><span>Willow Cricbuzz</span></a>
-      <a class="dr-item" style="--i:4" href="/watch/fancode/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12.5" rx="2"/><path d="m8 3 4 3.5L16 3"/></svg><span>FanCode</span></a>
-      <button class="dr-item dr-acc" style="--i:5" type="button" aria-expanded="false" aria-controls="drSub"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>All Sports</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="dr-sub" id="drSub"><div>
-        <a class="dr-sub-item" href="/watch/others/">Other Sports</a>
-        <a class="dr-sub-item" href="/watch/sliv/">Sony LIV Events</a>
-      </div></div>
-      <div class="dr-sep"></div>
-      <a class="dr-item" style="--i:6" href="https://t.me/+tVzn02WqQG80OWQ1" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span>Offers</span><span class="dr-new">New</span></a>
-      <a class="dr-item" style="--i:7" href="https://t.me/CnpCare_Bot" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><span>Help &amp; Support</span></a>
-    </nav>
-  </div>
-  <div class="dr-foot" style="--i:9">
-    <a class="dr-login" href="https://t.me/CnpCare_Bot" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.4 18.2 20c-.2 1.2-.9 1.5-1.9.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L17.6 6c.4-.4-.1-.6-.6-.3L5.5 13 .6 11.5c-1.1-.4-1.2-1.1.3-1.7L20 2.5c.9-.3 1.7.2 1.5.9Z"/></svg><span>Join Telegram</span></a>
-    <p class="dr-legal"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a></p>
-  </div>
-</aside>
-
-<main class="page-main">
-
-  <!-- Matches list -->
-  <section id="list" class="inner-wrap">
-    <div class="hero">
-      <span class="hero-mark material-icons-round" aria-hidden="true">sports_cricket</span>
-      <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span><span class="material-icons-round" aria-hidden="true">sports_cricket</span>CnpTV Live &middot; Cricket</span>
-      <h1>Live <em>Cricket</em></h1>
-      <p class="hero-sub">IPL, T20s, ODIs and international fixtures — every big match, live in HD and always free.</p>
-    </div>
-    <div class="bar" id="bar"></div>
-    <div class="note" id="note" hidden></div>
-    <div id="out"><div class="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
-  </section>
-
-  <!-- Player -->
-  <section id="play" hidden>
-    <div class="player-shell" id="shell">
-      <div class="player-glowline" aria-hidden="true"></div>
-      <video id="v" playsinline webkit-playsinline preload="none" autoplay muted x5-video-player-type="h5" x5-video-player-fullscreen="true"></video>
-      <div class="ov" id="ov">
-        <span class="spin" aria-hidden="true"></span>
-        <p id="ovText">Loading Stream</p>
-      </div>
-    </div>
-
-    <div class="now-playing">
-      <div class="np-inner">
-        <div class="np-left">
-          <span class="np-dot" aria-hidden="true"></span>
-          <span class="np-label">Now Playing</span>
-          <span class="np-channel" id="npChannel" aria-live="polite">Select a channel</span>
-        </div>
-        <span class="np-comp" id="npComp">Cricket</span>
-      </div>
-    </div>
-
-    <div class="inner-wrap">
-
-      <div class="section-divider" style="margin-top:26px" role="separator">
-        <div class="section-label">
-          <span class="material-icons-round" aria-hidden="true">sensors</span>
-          <span class="section-label-text">Stream Channels</span>
-          <span class="section-label-count" id="cn2"></span>
-        </div>
-      </div>
-      <div class="channels-grid" id="srcs" role="list"></div>
-
-      <div class="section-divider" role="separator">
-        <div class="section-label">
-          <span class="material-icons-round" aria-hidden="true">info</span>
-          <span class="section-label-text">Match Information</span>
-        </div>
-      </div>
-
-      <div class="match-info-section">
-        <section class="match-card rise" aria-label="Match Information">
-          <div class="mc-body">
-
-            <div class="mc-headrow">
-              <p class="mc-competition"><img class="mc-league-logo" id="mcLeagueLogo" alt="" hidden referrerpolicy="no-referrer"><span id="mcComp">Cricket</span></p>
-              <span class="mc-status-chip" id="mcStatus"><span class="dot" aria-hidden="true"></span><span id="mcStatusText">Live Now</span></span>
-            </div>
-
-            <div class="mc-teams" role="group" aria-label="Teams Playing">
-              <div class="mc-team mc-team-home"><span class="mc-team-name" id="mcHomeName">Home Team</span></div>
-              <div class="mc-vs" aria-hidden="true"><span>VS</span></div>
-              <div class="mc-team mc-team-away"><span class="mc-team-name" id="mcAwayName">Away Team</span></div>
-            </div>
-
-            <div class="mc-meta">
-              <span class="mc-pill"><span class="material-icons-round" aria-hidden="true">event</span><span id="mcDate">Time TBC</span></span>
-            </div>
-
-            <p class="mc-desc" id="mcDesc"></p>
-
-            <div class="mc-footer">
-              <p class="mc-tag">Every match. <span>One home.</span></p>
-              <button class="mc-share" id="miShareNow" type="button" aria-label="Share This Match — Copies The Link And Opens The Share Menu">
-                <span class="material-icons-round" aria-hidden="true">share</span>
-                <span class="ms-label">Share Now</span>
-              </button>
-            </div>
-
-          </div>
-        </section>
-      </div>
-
-      <a class="back" id="bk" href="./"><span class="material-icons-round" aria-hidden="true">arrow_back</span>All Matches</a>
-
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="footer-body">
-
-      <div class="footer-brand">
-        <a class="footer-logo" href="/" aria-label="CnpTV Live Home"><img src="/assets/logo.png?v=3" alt="CnpTV Live"></a>
-        <p class="footer-tagline">Every match. One home.</p>
-        <p class="footer-about">Live cricket, football and every other sport — free 24×7 HD streams, full schedules and live updates, all in one place.</p>
-        <a class="tg-btn" href="https://t.me/CnpCare_Bot" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.4 18.2 20c-.2 1.2-.9 1.5-1.9.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L17.6 6c.4-.4-.1-.6-.6-.3L5.5 13 .6 11.5c-1.1-.4-1.2-1.1.3-1.7L20 2.5c.9-.3 1.7.2 1.5.9Z"/></svg>
-          <span>Join Telegram</span>
-        </a>
-      </div>
-
-      <nav class="footer-col" aria-label="Watch Sections">
-        <h3>Watch</h3>
-        <ul>
-          <li><a href="/"><span class="material-icons-round" aria-hidden="true">home</span>Home</a></li>
-          <li><a href="/watch/cricket/"><span class="material-icons-round" aria-hidden="true">sports_cricket</span>Cricket 24×7</a></li>
-          <li><a href="/watch/football/"><span class="material-icons-round" aria-hidden="true">sports_soccer</span>Football 24×7</a></li>
-          <li><a href="/watch/others/"><span class="material-icons-round" aria-hidden="true">sports_handball</span>Other Sports</a></li>
-          <li><a href="/watch/willow/"><span class="material-icons-round" aria-hidden="true">live_tv</span>Willow Cricbuzz</a></li>
-          <li><a href="/watch/fancode/"><span class="material-icons-round" aria-hidden="true">tv</span>FanCode</a></li>
-        </ul>
-      </nav>
-
-      <nav class="footer-col" aria-label="Site Information">
-        <h3>Information</h3>
-        <ul>
-          <li><a href="/privacy.html"><span class="material-icons-round" aria-hidden="true">shield</span>Privacy Policy</a></li>
-          <li><a href="/terms.html"><span class="material-icons-round" aria-hidden="true">description</span>Terms of Use</a></li>
-          <li><a href="/disclaimer.html"><span class="material-icons-round" aria-hidden="true">info</span>Disclaimer</a></li>
-          <li><a href="https://t.me/CnpCare_Bot" target="_blank" rel="noopener noreferrer"><span class="material-icons-round" aria-hidden="true">support_agent</span>Telegram Support</a></li>
-          <li><a href="#top" class="footer-backtop"><span class="material-icons-round" aria-hidden="true">arrow_upward</span>Back to Top</a></li>
-        </ul>
-      </nav>
-
-    </div>
-
-    <p class="footer-note">CnpTV Live does not host, store or upload any video or content on its own servers. We only point people to links that are already publicly available on the internet, so they can be found in one place. Everything belongs to its respective owners, and we mean no harm to anyone&rsquo;s work. If you are an owner and would like something removed, please tell us and we will take it down quickly.</p>
-
-    <div class="footer-bottom">
-      <div class="footer-bottom-inner">
-        <p class="footer-copy">&copy; <span id="yr"></span> CnpTV Live &middot; Every match. One home.</p>
-        <div class="footer-legal">
-          <a href="/privacy.html">Privacy</a>
-          <a href="/terms.html">Terms</a>
-          <a href="/disclaimer.html">Disclaimer</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-</main>
-
-<!-- WhatsApp popup — shown on every load/refresh; X closes it -->
-<div class="popup-overlay" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle">
-  <div class="popup-box">
-    <button class="popup-close" id="waClose" type="button" aria-label="Close Popup"><b></b><b></b></button>
-    <div class="popup-title" id="waTitle">Follow Us</div>
-    <div class="popup-text">
-      Join our WhatsApp channel
-      <b>CnpTV Live</b>
-    </div>
-    <button class="btn-popup btn-join-main" id="waJoin" type="button">Join Now</button>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/mux.js@7/dist/mux.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/shaka-player@5.3.5/dist/shaka-player.ui.min.js"></script>
+<body><div id="root"></div>
 <script>
-(()=>{'use strict';
-/* ---- settings ---- */
-const SPORT='cricket',API='https://sonujson-v7.pages.dev/Data/events/cricket.json',
-PROXY='https://stream-sprout-proxy.lovable.app/api/proxy?u=',PROXY_ENCODE=false,
-WA='https://whatsapp.com/channel/0029VaeylYYBPzjVNomWuZ0T',
-POPUNDER_AD_URL='https://capitalhospitals.org/1/90047726b3380c7d92acb8b8d78d864e',LIVE_MAX=432e5,EVERY=6e4,
-PAGE_TITLE='Live Cricket Streaming — Watch Cricket Matches Live Free in HD | CnpTV Live',BRAND='CnpTV Live';
-const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),pad=n=>String(n).padStart(2,'0');
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safe=u=>{try{const p=new URL(String(u||'').trim());return/^https?:$/.test(p.protocol)?p.href:''}catch(e){return''}};
-const pretty=v=>{let x=String(v==null?'':v).trim();if(!x||/[a-z]/.test(x))return x;x=x.toLowerCase().replace(/(^|[\s/·–—-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());const keep={Icc:'ICC',Ipl:'IPL',Odi:'ODI',T20:'T20',T10:'T10',U19:'U19',Usa:'USA',Uae:'UAE',Bcci:'BCCI',Wi:'WI',Ucl:'UCL',Uel:'UEL',Uefa:'UEFA',Fifa:'FIFA',Mls:'MLS',Epl:'EPL',Efl:'EFL',Nba:'NBA',Nfl:'NFL',Nhl:'NHL',Mlb:'MLB',Wwe:'WWE',Ufc:'UFC',Atp:'ATP',Wta:'WTA',F1:'F1',Afc:'AFC',Caf:'CAF',Isl:'ISL',Psl:'PSL',Bbl:'BBL',Wbbl:'WBBL',Cpl:'CPL',Lpl:'LPL',Mlc:'MLC',Wtc:'WTC',Cwc:'CWC',Pk:'PK',Sl:'SL',Ban:'BAN',Ind:'IND',Aus:'AUS',Nz:'NZ',Zim:'ZIM',Afg:'AFG',Ire:'IRE',Sco:'SCO',Ned:'NED',Nam:'NAM',Oman:'OMAN',Nep:'NEP'};return x.replace(/\b(Icc|Ipl|Odi|T20|T10|U19|Usa|Uae|Bcci|Wi|Ucl|Uel|Uefa|Fifa|Mls|Epl|Efl|Nba|Nfl|Nhl|Mlb|Wwe|Ufc|Atp|Wta|F1|Afc|Caf|Isl|Psl|Bbl|Wbbl|Cpl|Lpl|Mlc|Wtc|Cwc|Pk|Sl|Ban|Ind|Aus|Nz|Zim|Afg|Ire|Sco|Ned|Nam|Oman|Nep)\b/g,m=>keep[m]||m)};
-const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
-const dur=ms=>{const s=Math.max(0,Math.floor(ms/1e3));return pad(Math.floor(s/3600))+'h '+pad(Math.floor(s%3600/60))+'m '+pad(s%60)+'s'};
-const cd=ms=>ms>=864e5?Math.floor(ms/864e5)+'d '+Math.floor(ms%864e5/36e5)+'h':dur(ms);
-const parse=(v,z)=>{const t=String(v||'').trim().replace(/\s*IST$/i,'').replace(' ','T');if(!t)return null;const d=new Date(/Z$|[+-]\d\d:?\d\d$/i.test(t)?t:t+z);return isNaN(d)?null:d};
-const day=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(d);
-const fmt=d=>{if(!d)return'Time TBC';const t=day(d),l=t===day(new Date())?'Today':t===day(new Date(Date.now()+864e5))?'Tomorrow':d.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'});return l+' · '+d.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase()+' IST'};
+(() => {
+  "use strict";
 
-/* ---- per-card neon accents (same palette as the ILT20 event page) ---- */
-const ACCENTS=['#38dcff','#ff943c','#34d399','#a78bfa','#f472b6','#60a5fa','#fbbf24','#2dd4bf','#f87171','#a3e635'];
-const hexToRgba=(hex,alpha)=>{const clean=String(hex||'').replace('#','').trim();if(!/^[0-9a-fA-F]{6}$/.test(clean))return '';return 'rgba('+parseInt(clean.slice(0,2),16)+','+parseInt(clean.slice(2,4),16)+','+parseInt(clean.slice(4,6),16)+','+alpha+')'};
-const av=i=>{const a=ACCENTS[(Number(i)||0)%ACCENTS.length];return '--card-accent:'+a+';--card-accent-soft:'+hexToRgba(a,.13)+';--card-accent-mid:'+hexToRgba(a,.32)+';--card-accent-glow:'+hexToRgba(a,.5)+';--card-accent-line:'+hexToRgba(a,.3)+';'};
+  /* ============================================================
+     CnpTV Live — vanilla JavaScript, no framework.
+     Sections (they mirror the stylesheet order):
+       1. Config            5. Icons + DOM helpers
+       2. Text helpers      6. Theme switch
+       3. Clock (IST)       7. Header, poster, match card
+       4. Schedule model    8. Views: loading / home / watch / missing
+                            9. Shaka player
+                           10. App state + boot
+     ============================================================ */
 
-/* ---- data ---- */
-const hex=v=>{const h=String(v||'').replace(/[^0-9a-f]/gi,'').toLowerCase();return h.length===32?h:''};
+  /* ── 1. Config ──────────────────────────────────────────── */
 
-const parseS=(s,i)=>{
-    if(typeof s==='string')s={link:s};if(!s)return null;
-    let u=String(s.link||s.url||s.src||s.stream||s.mpd||s.m3u8||'').trim();if(!u)return null;
-    let pr='';if(u.includes('|')){const p=u.split('|');u=p.shift().trim();pr=p.join('|')}
+  const SCHEDULE_URL = "https://sonujson-v6.pages.dev/Data/events/allinone.json";
+  const STREAM_PROXY = "https://stream-sprout-proxy.lovable.app/api/proxy?u=";
+  const WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VaeylYYBPzjVNomWuZ0T";
+  const MAX_LIVE_MS = 43200000;   // a match without an end time stays "live" for 12h
+  const REFRESH_MS = 60000;       // schedule poll interval
+  const TIME_ZONE = "Asia/Kolkata"; // every clock on this page is IST
 
-    let kid='', key='';
-    let isMpd = false;
-    let typeStr = String(s.type || '').trim();
+  const SHAKA_VERSION = "4.16.59";
+  const SHAKA_DIST = "https://cdn.jsdelivr.net/npm/shaka-player@" + SHAKA_VERSION + "/dist";
+  const MUX_JS = "https://cdn.jsdelivr.net/npm/mux.js@7.1.0/dist/mux.min.js";
 
-    if (typeStr === '7' || /\.mpd/i.test(u)) {
-        isMpd = true;
-        let apiStr = String(s.api || '').trim();
-        if (apiStr.includes(':')) {
-            const parts = apiStr.split(':');
-            kid = hex(parts[0]);
-            key = hex(parts[1]);
-        }
+  const FILTERS = [
+    { id: "all", label: "All" },
+    { id: "live", label: "Live" },
+    { id: "upcoming", label: "Upcoming" }
+  ];
+
+  const DISCLAIMER_LINES = [
+    "CnpTV Live does not host, upload or store any video.",
+    "We only list links that are already public on the internet, so they are easier to find in one place.",
+    "All content belongs to its respective owners. We mean no harm to anyone's work.",
+    "Streams come from outside servers. They can stop, change or be unavailable at any time.",
+    "If you own something listed here and want it removed, message us and we will take it down quickly."
+  ];
+
+  /* ── 2. Text helpers ────────────────────────────────────── */
+
+  function clean(value) {
+    return value == null ? "" : String(value).trim();
+  }
+
+  function firstDefined(object, keys) {
+    for (const key of keys) {
+      if (object[key] != null) return object[key];
     }
+    return undefined;
+  }
 
+  /* Title Case every display name, keeping cricket acronyms upper case. */
+  const ACRONYMS = /\b(icc|ipl|odi|t20|t10|u19|psl|bbl|wbbl|cpl|lpl|ilt|sa20|usa|uae|ind|aus|nz|eng|pak|sl|ban|wi|afg|hd|fhd|sd|aq|alt|in)\b/gi;
+
+  function titleCase(value) {
+    if (!value) return value || "";
+    const hasLower = /[a-z]/.test(value);
+    const base = hasLower ? value : value.toLowerCase();
+    const spaced = base.replace(/(^|[\s/·(–—-])([a-z])/g, (match, prefix, letter) => prefix + letter.toUpperCase());
+    return hasLower ? spaced : spaced.replace(ACRONYMS, (match) => match.toUpperCase());
+  }
+
+  function initials(name) {
+    return clean(name)
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((word) => word[0] || "")
+      .join("")
+      .toUpperCase() || "?";
+  }
+
+  function normalizeKeyId(value) {
+    const key = clean(value).replace(/[^0-9a-f]/gi, "").toLowerCase();
+    return key.length === 32 ? key : "";
+  }
+
+  function safeUrl(value) {
+    const raw = clean(value);
+    if (!raw) return "";
+    try {
+      const url = new URL(raw);
+      return /^https?:$/.test(url.protocol) ? url.href : "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  /* ── 3. Clock (IST) ─────────────────────────────────────── */
+
+  const dayFormatter = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE });
+
+  /* Parse "2026-12-12 05:30:00 IST" (or a UTC string) into epoch ms. */
+  function parseScheduleTime(value, suffix) {
+    let raw = clean(value).replace(/\s*IST$/i, "").replace(" ", "T");
+    if (!raw) return null;
+    const hasZone = /Z$|[+-]\d\d:?\d\d$/i.test(raw);
+    const ms = Date.parse(hasZone ? raw : raw + suffix);
+    return Number.isNaN(ms) ? null : ms;
+  }
+
+  function dayKey(timestamp) {
+    return dayFormatter.format(timestamp);
+  }
+
+  function clockLabel(timestamp) {
+    if (!timestamp) return "TBC";
+    return new Date(timestamp)
+      .toLocaleTimeString("en-IN", { timeZone: TIME_ZONE, hour: "numeric", minute: "2-digit", hour12: true })
+      .toUpperCase();
+  }
+
+  function dateLabel(timestamp, now) {
+    if (!timestamp) return "Date to be confirmed";
+    if (dayKey(timestamp) === dayKey(now)) return "Today";
+    if (dayKey(timestamp) === dayKey(now + 86400000)) return "Tomorrow";
+    return new Date(timestamp).toLocaleDateString("en-IN", {
+      timeZone: TIME_ZONE, weekday: "short", day: "numeric", month: "short"
+    });
+  }
+
+  function durationLabel(ms) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const days = Math.floor(total / 86400);
+    const hours = Math.floor((total % 86400) / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    if (days) return days + "d " + hours + "h";
+    if (hours) return hours + "h " + String(minutes).padStart(2, "0") + "m";
+    return minutes + "m " + String(total % 60).padStart(2, "0") + "s";
+  }
+
+  /* ── 4. Schedule model (feed JSON → UI objects) ─────────── */
+
+  function normalizeStream(input, index) {
+    const raw = typeof input === "string" ? { link: input } : (input && typeof input === "object" ? input : null);
+    if (!raw) return null;
+
+    let url = clean(firstDefined(raw, ["link", "url", "src", "mpd", "m3u8"]));
+    if (!url) return null;
+
+    let embeddedKeys = "";
+    if (url.indexOf("|") !== -1) {
+      const parts = url.split("|");
+      url = clean(parts[0]);
+      embeddedKeys = parts.slice(1).join("|");
+    }
+    if (!url) return null;
+
+    const type = clean(raw.type).toLowerCase();
+    const isDash = type === "7" || type === "mpd" || type === "dash" || /\.mpd/i.test(url);
+
+    const api = clean(raw.api) || clean(raw.keys) || (embeddedKeys.indexOf(":") !== -1 ? embeddedKeys : "");
+    let kid = "";
+    let key = "";
+    if (api.indexOf(":") !== -1) {
+      const parts = api.split(":");
+      kid = normalizeKeyId(parts[0]);
+      key = normalizeKeyId(parts[1]);
+    }
     if (!kid || !key) {
-        const k=s.keys&&typeof s.keys==='object'?s.keys:{};
-        kid = hex(s.keyId||s.kid||k.keyId||k.kid) || kid;
-        key = hex(s.key||s.clearKey||k.key) || key;
-        if(!kid || !key){
-            const kp=typeof s.keys==='string'?s.keys:typeof s.key==='string'&&s.key.includes(':')?s.key:pr.includes(':')&&hex(pr.split(':')[0])?pr:'';
-            if(kp){const x=kp.split(':');kid=hex(x[0]);key=hex(x[1])}
-        }
+      kid = normalizeKeyId(firstDefined(raw, ["kid", "keyId"]));
+      key = normalizeKeyId(firstDefined(raw, ["key", "clearKey"]));
     }
+    if (!kid || !key) { kid = ""; key = ""; }
 
-    const h=Object.assign({},s.headers&&typeof s.headers==='object'?s.headers:{});if(s.referer||s.referrer)h.Referer=s.referer||s.referrer;
+    const headers = {};
+    if (raw.headers && typeof raw.headers === "object") {
+      for (const name of Object.keys(raw.headers)) headers[name] = clean(raw.headers[name]);
+    }
+    const referer = clean(firstDefined(raw, ["referer", "referrer"]));
+    if (referer) headers.Referer = referer;
 
     return {
-        id: String(s.id||i+1),
-        title: s.title||s.name||'',
-        type: isMpd ? (kid ? 'DASH · DRM' : 'DASH') : 'HLS',
-        url: u,
-        kid: kid,
-        key: key,
-        h: Object.keys(h).length?h:null
+      id: clean(raw.id) || String(index + 1),
+      title: clean(firstDefined(raw, ["title", "name"])) || "Channel " + (index + 1),
+      kind: isDash ? "DASH" : "HLS",
+      url: url,
+      kid: kid,
+      key: key,
+      headers: Object.keys(headers).length ? headers : null
+    };
+  }
+
+  function normalizeMatch(input) {
+    if (!input || typeof input !== "object") return null;
+    const raw = input;
+
+    const id = clean(firstDefined(raw, ["id", "matchId", "slug"]));
+    if (!id) return null;
+
+    const event = raw.event && typeof raw.event === "object" ? raw.event : {};
+
+    const streams = [];
+    for (const source of [raw.streams, raw.dashStreams, raw.sources, event.streams]) {
+      if (!Array.isArray(source)) continue;
+      for (const entry of source) {
+        const stream = normalizeStream(entry, streams.length);
+        if (stream) streams.push(stream);
+      }
     }
-};
 
-const streamsOf=m=>{const r=m.raw,e=r.event||{},out=[];[r.streams,r.dashStreams,r.sources,r.links,e.streams].forEach(g=>Array.isArray(g)&&g.forEach(x=>{const s=parseS(x,out.length);if(s)out.push(s)}));return out};
-const norm=i=>{const e=i.event||{};return{raw:i,id:String(i.id||i.matchId||i.match_id||''),title:i.title||'',name:i.title||'Live Match',lg:e.type||e.league||'',ll:safe(e.logo),cat:e.category||'Cricket',
- a:e.teamA||'Team A',b:e.teamB||'Team B',fa:safe(e.teamAFlag||e.teamALogo||e.teamAImage),fb:safe(e.teamBFlag||e.teamBLogo||e.teamBImage),
- st:parse(e.startTimeIST||i.startTime||i.start_time,'+05:30')||parse(e.startTimeUTC,'Z'),en:parse(e.endTimeIST,'+05:30')||parse(e.endTimeUTC,'Z'),js:String(i.status||e.status||'').toLowerCase()}};
-const status=(m,n=Date.now())=>{const s=m.st&&+m.st,e=m.en&&+m.en;if(/end|finish|complete/.test(m.js))return'ended';if(e&&n>=e)return'ended';
- if(s&&n>=s)return!e&&n-s>LIVE_MAX?'ended':'live';return/live|progress/.test(m.js)?'live':'upcoming'};
-let EV=[],CUR=null,S=[],CI=0,F='all';
-const getRaw=()=>{try{return JSON.parse(localStorage.getItem('cnptv:'+SPORT)||'[]')}catch(e){return[]}};
-const setEv=a=>{EV=a.filter(x=>x&&typeof x==='object').map(norm).filter(m=>m.id)};
-const fetchEv=async()=>{try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),a=Array.isArray(d)?d:d.events||d.matches||(d.data&&d.data.events)||[];
- setEv(a);try{localStorage.setItem('cnptv:'+SPORT,JSON.stringify(a))}catch(e){}return true}catch(e){return false}};
+    return {
+      id: id,
+      title: clean(raw.title),
+      league: clean(event.name) || clean(event.type) || clean(event.league) ||
+              clean(raw.league) || clean(raw.title) || clean(event.category),
+      leagueLogo: safeUrl(firstDefined(event, ["logo"]) ?? firstDefined(raw, ["logo"])),
+      category: clean(event.category ?? raw.cat) || "Cricket",
+      teamA: clean(event.teamA),
+      teamB: clean(event.teamB),
+      logoA: safeUrl(event.teamAFlag ?? event.teamALogo),
+      logoB: safeUrl(event.teamBFlag ?? event.teamBLogo),
+      start: parseScheduleTime(event.startTimeIST, "+05:30") ?? parseScheduleTime(event.startTimeUTC, "Z"),
+      end: parseScheduleTime(event.endTimeIST, "+05:30") ?? parseScheduleTime(event.endTimeUTC, "Z"),
+      feedStatus: clean(raw.status ?? event.status).toLowerCase(),
+      streams: streams
+    };
+  }
 
-/* ---- markup ---- */
-const orb=(u,n)=>`<div class="orb"><b>${esc(ini(n))}</b>${u?`<img src="${esc(u)}" alt="${esc(pretty(n))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;
-const stChip=s=>s==='live'?'<span class="chip st live">Live</span>':s==='upcoming'?'<span class="chip st up">Upcoming</span>':'<span class="chip st ended">Finished</span>';
-const art=(m,s)=>`<div class="card-art"><div class="top"><span class="chip lgc">${m.ll?`<img src="${esc(m.ll)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(pretty(m.lg||m.cat))}</span>${stChip(s)}</div><div class="ca-teams"><div class="tm">${orb(m.fa,m.a)}<span class="nm">${esc(pretty(m.a))}</span></div><span class="vs-b" aria-hidden="true"><span>VS</span></span><div class="tm">${orb(m.fb,m.b)}<span class="nm">${esc(pretty(m.b))}</span></div></div></div>`;
-const meta=(m,s)=>{const t=m.st?+m.st:'';return s==='live'?`<span class="ts live"><i class="dot" aria-hidden="true"></i>Live For</span><time class="dur" data-k="l" data-t="${t}">${t?dur(Date.now()-t):'Now'}</time>`
- :s==='upcoming'?`<span class="ts up">Starts <b data-k="u" data-t="${t}"></b></span><time>${fmt(m.st)}</time>`
- :`<span class="ts">Finished</span><time>${m.en?fmt(m.en):'Ended'}</time>`};
-const card=(m,i,s)=>{m.s0=s;return`<a class="card rise" style="${av(i)}animation-delay:${(i%8)*60}ms" href="?id=${encodeURIComponent(m.id)}" aria-label="${esc(pretty(m.a))} vs ${esc(pretty(m.b))} — watch live">${art(m,s)}<div class="card-info"><p class="lg">${esc(pretty(m.title)||pretty(m.lg||m.cat))}</p><div class="foot"><div class="meta">${meta(m,s)}</div>${s==='live'?'<span class="go"><span class="material-icons-round" aria-hidden="true">play_arrow</span>Watch Now</span>':s==='upcoming'?'<span class="go soon">Coming Soon</span>':''}</div></div></a>`};
-const tick=()=>{const n=Date.now();document.querySelectorAll('[data-k]').forEach(e=>{const t=+e.dataset.t;if(!t)return;e.textContent=e.dataset.k==='l'?dur(n-t):t>n?'in '+cd(t-n):'Starting now'});document.querySelectorAll('[data-next-countdown]').forEach(e=>{const t=+e.dataset.t;if(t)e.textContent=t>n?'Starts in '+cd(t-n):'Starting now'})};
+  function parseSchedule(payload) {
+    if (!payload || typeof payload !== "object") return [];
+    const list = Array.isArray(payload) ? payload : (payload.events || payload.matches);
+    if (!Array.isArray(list)) return [];
+    const matches = [];
+    for (const raw of list) {
+      const match = normalizeMatch(raw);
+      if (match) matches.push(match);
+    }
+    return matches;
+  }
 
-/* ---- list ---- */
-const LBL={live:'Live Now',upcoming:'Upcoming',ended:'Finished'};
-const group=(list)=>{const n=Date.now(),g={live:[],upcoming:[],ended:[]},k=m=>m.st?+m.st:9e15;list.forEach(m=>g[status(m,n)].push(m));
- g.live.sort((a,b)=>k(a)-k(b));g.upcoming.sort((a,b)=>k(a)-k(b));g.ended.sort((a,b)=>k(b)-k(a));return g};
-const draw=()=>{if(CUR)return paint();const g=group(EV),c=x=>g[x].length;
- // Only Live + Upcoming are listed. Finished/recent matches are intentionally not rendered.
- const total=c('live')+c('upcoming');
- $('bar').innerHTML=`<div class="pills">${[['all','All',total],['live','Live',c('live')],['upcoming','Upcoming',c('upcoming')]].map(x=>`<button type="button" class="pill${F===x[0]?' on':''}" data-f="${x[0]}">${x[1]}<b>${x[2]}</b></button>`).join('')}</div><span class="upd">Updated ${new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase()} IST</span>`;
- const nx=g.upcoming[0],nt=$('note');nt.hidden=!!c('live');if(!nt.hidden){nt.className='note next-event';nt.innerHTML=nx?`<span class="clock"><span class="material-icons-round" aria-hidden="true">schedule</span></span><span class="txt">Next Live Event: ${esc(pretty(nx.a))} vs ${esc(pretty(nx.b))}<strong data-next-countdown data-t="${nx.st?+nx.st:''}">${nx.st?'Starts in '+cd(nx.st-Date.now()):'Start time will be announced soon'}</strong></span>`:`<span class="clock"><span class="material-icons-round" aria-hidden="true">schedule</span></span><span class="txt">No live event right now<strong>Please check back soon</strong></span>`}
- const h=['live','upcoming'].filter(k=>(F==='all'||F===k)&&c(k)).map(k=>`<div class="sec"><div class="section-divider" role="separator"><div class="section-label">${k==='live'?'<i class="dot" aria-hidden="true"></i>':''}<span class="material-icons-round" aria-hidden="true">${k==='live'?'sensors':'schedule'}</span><span class="section-label-text">${LBL[k]}</span><span class="section-label-count">${c(k)} Match${c(k)>1?'es':''}</span></div></div><div class="grid">${g[k].map((m,idx)=>card(m,idx,k)).join('')}</div></div>`).join('');
- $('out').innerHTML=h||'<div class="empty"><span class="material-icons-round" aria-hidden="true">sports_cricket</span>No live or upcoming matches right now.<br>Please check back soon.</div>';tick()};
+  /* Live / upcoming / ended — feed status first, clock as fallback. */
+  function matchStatus(match, now) {
+    if (/end|finish|complete/.test(match.feedStatus)) return "ended";
+    if (match.end && now >= match.end) return "ended";
+    if (match.start && now >= match.start) {
+      return !match.end && now - match.start > MAX_LIVE_MS ? "ended" : "live";
+    }
+    return /live|progress/.test(match.feedStatus) ? "live" : "upcoming";
+  }
 
-/* ---- player ---- */
-let P=null,tok=0,hdr=null,org='';
-const msg=t=>{const o=$('ov'),x=$('ovText');if(x)x.textContent=t||'';o.hidden=!t;o.classList.toggle('error',!!t&&!/loading|retrying|shortly/i.test(t))};
-const ratioLabel=(w,h)=>{if(!w||!h)return'—';const r=w/h,named={'16:9':16/9,'4:3':4/3,'21:9':21/9,'1:1':1,'9:16':9/16,'3:2':3/2};let best='—',d=.025;Object.keys(named).forEach(k=>{const n=Math.abs(named[k]-r);if(n<d){d=n;best=k}});return best==='—'?r.toFixed(2)+':1':best};
-const injectFitControl=(container,video)=>{const panel=container.querySelector('.shaka-controls-button-panel');if(!panel||panel.querySelector('.sp-fit-btn'))return!!panel;const fits=['contain','fill','cover'],labels={contain:'Fit',fill:'Fill',cover:'Zoom'},btn=document.createElement('button');let idx=0,current='—';btn.className='sp-btn sp-fit-btn';btn.type='button';btn.setAttribute('aria-label','Cycle Video Fit Mode');btn.innerHTML='<span class="fit-pill">—</span>';const anchor=panel.querySelector('.shaka-fullscreen-button');anchor?panel.insertBefore(btn,anchor):panel.appendChild(btn);const apply=i=>{idx=i;const mode=fits[i];video.classList.remove('mode-fill','mode-cover');btn.classList.remove('mode-fill','mode-cover');if(mode!=='contain'){video.classList.add('mode-'+mode);btn.classList.add('mode-'+mode)}btn.title='Video Fit: '+labels[mode];btn.querySelector('.fit-pill').textContent=mode==='contain'?current:labels[mode]};const update=()=>{if(video.videoWidth){current=ratioLabel(video.videoWidth,video.videoHeight);if(idx===0)btn.querySelector('.fit-pill').textContent=current}};btn.onclick=e=>{e.stopPropagation();apply((idx+1)%fits.length)};video.addEventListener('loadedmetadata',update);video.addEventListener('resize',update);apply(0);return true};
-const ensure=async()=>{if(P)return P;await new Promise(r=>{let n=0;(function c(){$('shell').clientWidth||n++>40?r():requestAnimationFrame(c)})()});
- shaka.polyfill.installAll();if(!shaka.Player.isBrowserSupported())throw new Error('unsupported');
- P=new shaka.Player();await P.attach($('v'));P.addEventListener('error',e=>{const d=e.detail||{};if(d.severity===2&&A)fail(A.t)});
- P.getNetworkingEngine().registerRequestFilter((t,r)=>{if(hdr&&org&&(r.uris[0]||'').indexOf(org)===0)Object.assign(r.headers,hdr)});
- try{
-  const ui=new shaka.ui.Overlay(P,$('shell'),$('v'));
-  ui.configure({
-   controlPanelElements:['play_pause','mute','volume','time_and_duration','spacer','quality','picture_in_picture','fullscreen'],
-   seekBarColors:{base:'#1a1e24',buffered:'#3d4754',played:'#ff943c'},
-   volumeBarColors:{base:'#1a1e24',level:'#ff943c'},
-   playbackRateBarColors:{base:'#1a1e24',level:'#ff943c'}
-  });
-  let tries=0;(function addFit(){if(injectFitControl($('shell'),$('v')))return;if(++tries<8)setTimeout(addFit,120)})();
- }catch(e){$('v').controls=true}return P};
-const mark=c=>{const b=$('srcs').children[CI];if(b)b.classList.add(c)};
-let A=null;
-const attempts=s=>{const a=[[0,0]];if(s.kid)a.push([0,1]);a.push([1,0]);if(s.kid)a.push([1,1]);return a};
-const fail=t=>{if(!A||A.t!==t||A.f)return;A.f=1;if(A.n+1<attempts(A.s).length)return play(A.s,A.n+1);mark('bad');
- msg(CUR&&status(CUR)==='upcoming'?'Match has not started yet — the stream may go live shortly. Please check back soon.':'Channel '+A.s.id+' could not be played. Please try another channel.')};
+  function groupMatches(matches, now) {
+    const groups = { live: [], upcoming: [], ended: [] };
+    for (const match of matches) groups[matchStatus(match, now)].push(match);
+    const byStart = (a, b) => (a.start ?? 9007199254740991) - (b.start ?? 9007199254740991);
+    groups.live.sort(byStart);
+    groups.upcoming.sort(byStart);
+    return groups;
+  }
 
-const play=async(s,n)=>{
-    const t=++tok,at=attempts(s),px=at[n][0],sw=at[n][1];A={s,n,t,f:0};
-    const url=px?PROXY+(PROXY_ENCODE||/[&#]/.test(s.url)?encodeURIComponent(s.url):s.url):s.url;
-    msg(px?'Connecting to backup…':n?'Reconnecting…':'Loading Stream');
+  /* Decide duel vs single-team poster and which side gets which name/logo. */
+  const TEAM_PLACEHOLDER = /^team [ab]$/i;
 
-    hdr=s.h;try{org=hdr?new URL(url,location.href).origin:''}catch(e){org=''}
+  function teamInfo(match) {
+    const nameA = clean(match.teamA);
+    const nameB = clean(match.teamB);
+    const validA = !TEAM_PLACEHOLDER.test(nameA) || !!match.logoA;
+    const validB = !TEAM_PLACEHOLDER.test(nameB) || !!match.logoB;
+    const sameName = !TEAM_PLACEHOLDER.test(nameA) && !TEAM_PLACEHOLDER.test(nameB) &&
+      nameA.toLowerCase() === nameB.toLowerCase();
+    const sameLogo = !!match.logoA && match.logoA === match.logoB &&
+      (TEAM_PLACEHOLDER.test(nameA) || TEAM_PLACEHOLDER.test(nameB));
 
-    try{
-        const p=await ensure();if(t!==tok)return;
-        const rp={maxAttempts:2,baseDelay:500,backoffFactor:2,fuzzFactor:.5,timeout:20000};
-        const kid=sw?s.key:s.kid, key=sw?s.kid:s.key;
+    const single = !validA || !validB || sameName || sameLogo;
+    const a = validA
+      ? { name: nameA || "Team", logo: match.logoA || (sameName ? match.logoB : "") }
+      : { name: nameB || "Team", logo: match.logoB };
 
-        let drmConfig = { servers: {} };
-        if (kid && key) {
-            drmConfig.clearKeys = { [kid]: key };
+    return {
+      single: single,
+      a: a,
+      b: single ? null : { name: nameB || "Team", logo: match.logoB }
+    };
+  }
+
+  /* A stable orange/blue ribbon tone per match. */
+  function toneFor(id) {
+    let hash = 0;
+    for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+    return hash % 2 === 0 ? "orange" : "blue";
+  }
+
+  function streamKey(stream) {
+    return stream ? [stream.url, stream.kind, stream.kid, stream.key].join("|") : "";
+  }
+
+  /* ── 5. Icons + DOM helpers ─────────────────────────────── */
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const key of Object.keys(attrs)) {
+        const value = attrs[key];
+        if (value == null || value === false) continue;
+        node.setAttribute(key, value === true ? "" : String(value));
+      }
+    }
+    return node;
+  }
+
+  /* Builds <div class="x" data-y="z">children</div> without any framework. */
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const key of Object.keys(attrs)) {
+        const value = attrs[key];
+        if (value == null || value === false) continue;
+        if (key === "text") node.textContent = value;
+        else if (key === "class") node.className = value;
+        else if (key.length > 2 && key.slice(0, 2) === "on" && typeof value === "function") {
+          node.addEventListener(key.slice(2).toLowerCase(), value);
+        } else {
+          node.setAttribute(key, value === true ? "" : String(value));
         }
+      }
+    }
+    if (children) {
+      for (const child of children) {
+        if (child != null) node.append(child);
+      }
+    }
+    return node;
+  }
 
-        p.configure({
-            drm: drmConfig,
-            manifest: {
-                defaultPresentationDelay: 4,
-                dash: { ignoreMinBufferTime: true },
-                retryParameters: rp
-            },
-            streaming: {
-                bufferingGoal: 10,
-                rebufferingGoal: 2,
-                bufferBehind: 20,
-                ignoreTextStreamFailures: true,
-                retryParameters: rp
-            },
-            abr: { enabled: true }
+  const ICONS = {
+    back: { paths: ["m12 19-7-7 7-7", "M19 12H5"] },
+    out: { paths: ["M7 7h10v10", "M7 17 17 7"] },
+    sun: {
+      shapes: [{ tag: "circle", attrs: { cx: "12", cy: "12", r: "4" } }],
+      paths: ["M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"]
+    },
+    moon: { paths: ["M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"] },
+    info: {
+      shapes: [{ tag: "circle", attrs: { cx: "12", cy: "12", r: "9.2" } }],
+      paths: ["M12 16.5v-4.2", "M12 8.3h.01"]
+    },
+    close: { paths: ["M18 6 6 18", "m6 6 12 12"] },
+    share: { paths: ["M12 16V4", "m8 8 4-4 4 4", "M5 15v3.4A1.6 1.6 0 0 0 6.6 20h10.8a1.6 1.6 0 0 0 1.6-1.6V15"] },
+    bars: { paths: ["M4 19V11", "M9 19V7", "M14 19v-5", "M19 19V4"] },
+    clock: {
+      shapes: [{ tag: "circle", attrs: { cx: "12", cy: "12", r: "9" } }],
+      paths: ["M12 7.5V12l3 1.8"]
+    },
+    layers: { paths: ["m12 3 8.5 4.4L12 11.8 3.5 7.4 12 3Z", "m3.5 12 8.5 4.4 8.5-4.4", "m3.5 16.6 8.5 4.4 8.5-4.4"] },
+    trophy: {
+      stroke: 2,
+      paths: ["M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978",
+        "M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978",
+        "M18 9h1.5a1 1 0 0 0 0-5H18",
+        "M4 22h16",
+        "M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z",
+        "M6 9H4.5a1 1 0 0 1 0-5H6"]
+    },
+    whatsapp: {
+      fill: true,
+      paths: ["M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"]
+    }
+  };
+
+  function icon(name) {
+    const def = ICONS[name];
+    const svg = svgEl("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
+    if (def.fill) {
+      svg.setAttribute("fill", "currentColor");
+    } else {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", String(def.stroke || 1.9));
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+    }
+    for (const shape of def.shapes || []) svg.append(svgEl(shape.tag, shape.attrs));
+    for (const d of def.paths || []) svg.append(svgEl("path", { d: d }));
+    return svg;
+  }
+
+  function withLabel(svg, label) {
+    svg.removeAttribute("aria-hidden");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", label);
+    return svg;
+  }
+
+  /* ── 6. Theme switch ────────────────────────────────────── */
+
+  let themeDark = true;
+
+  function readTheme() {
+    try {
+      themeDark = localStorage.getItem("cnptv-theme") !== "light";
+    } catch (error) {
+      themeDark = true;
+    }
+    document.documentElement.classList.toggle("dark", themeDark);
+  }
+
+  function themeLabel() {
+    return themeDark
+      ? "Dark theme is on. Switch to light theme."
+      : "Light theme is on. Switch to dark theme.";
+  }
+
+  function buildThemeSwitch() {
+    const label = el("span", { class: "ts-label", "aria-hidden": "true", text: themeDark ? "Dark" : "Light" });
+    const knob = el("span", { class: "ts-knob", "aria-hidden": "true" }, [icon(themeDark ? "moon" : "sun")]);
+    const btn = el("button", {
+      type: "button",
+      class: "theme-switch",
+      "data-on": String(themeDark),
+      role: "switch",
+      "aria-checked": String(themeDark),
+      "aria-label": themeLabel(),
+      title: themeLabel()
+    }, [label, knob]);
+
+    btn.addEventListener("click", () => {
+      themeDark = !themeDark;
+      document.documentElement.classList.toggle("dark", themeDark);
+      try {
+        localStorage.setItem("cnptv-theme", themeDark ? "dark" : "light");
+      } catch (error) { /* storage can be unavailable; the theme still switches */ }
+      btn.dataset.on = String(themeDark);
+      btn.setAttribute("aria-checked", String(themeDark));
+      btn.setAttribute("aria-label", themeLabel());
+      btn.title = themeLabel();
+      label.textContent = themeDark ? "Dark" : "Light";
+      knob.replaceChildren(icon(themeDark ? "moon" : "sun"));
+    });
+
+    return btn;
+  }
+
+  /* ── 7. Header, chips, poster, match card ───────────────── */
+
+  function buildHeader(variant) {
+    const inner = el("div", { class: "head-inner" });
+    if (variant === "home") {
+      const brand = el("button", { type: "button", class: "brand", "aria-label": "CnpTV Live home" }, ["CnpTV ", el("span", { text: "Live" })]);
+      brand.addEventListener("click", () => { location.hash = ""; });
+      inner.append(el("div", { class: "head-left" }, [brand]));
+    } else {
+      const back = el("button", { type: "button", class: "back-btn" }, [icon("back"), "All matches"]);
+      back.addEventListener("click", () => { location.hash = ""; });
+      inner.append(back);
+    }
+    inner.append(buildThemeSwitch());
+    return el("header", { class: "site-head" }, [inner]);
+  }
+
+  function chipEl(status, art) {
+    const tone = status === "live" ? "live" : status === "upcoming" ? "up" : "end";
+    const chip = el("span", { class: "chip chip-" + tone + (art ? " chip-art poster-chip" : "") });
+    if (status === "live") chip.append(el("i", { class: "dot" }));
+    chip.append(status === "live" ? "Live" : status === "upcoming" ? "Upcoming" : "Finished");
+    return chip;
+  }
+
+  /* Team/tournament logo with a initials fallback when the image fails. */
+  function logo(src, name, className, priority, decorative) {
+    const wrap = el("span", { class: className });
+    if (src) {
+      const img = el("img", {
+        src: src,
+        alt: decorative ? "" : name,
+        width: 340,
+        height: 340,
+        loading: priority ? "eager" : "lazy",
+        fetchpriority: priority ? "high" : "auto",
+        decoding: "async",
+        referrerpolicy: "no-referrer"
+      });
+      img.addEventListener("error", () => {
+        img.remove();
+        wrap.append(el("b", { "aria-hidden": "true", text: initials(name) }));
+      });
+      wrap.append(img);
+    } else {
+      wrap.append(el("b", { "aria-hidden": "true", text: initials(name) }));
+    }
+    return wrap;
+  }
+
+  let gradientCounter = 0;
+  const RIBBON_PATH = "M 80 752 H 510 Q 553 752 570 702 L 787 68 Q 805 14 855 14 H 1306";
+
+  function linearGradient(id, stops) {
+    const gradient = svgEl("linearGradient", {
+      id: id, x1: "80", y1: "752", x2: "1306", y2: "14", gradientUnits: "userSpaceOnUse"
+    });
+    for (const stop of stops) {
+      const attrs = { "stop-color": stop[1], "stop-opacity": stop[2] };
+      if (stop[0] != null) attrs.offset = stop[0];
+      gradient.append(svgEl("stop", attrs));
+    }
+    return gradient;
+  }
+
+  /* The 16:9 card artwork: charcoal background, two logos, ribbon sweep. */
+  function buildPoster(match, status, priority) {
+    const teams = teamInfo(match);
+    const poster = el("span", {
+      class: "poster " + (teams.single ? "single" : "duel") + " tone-" + toneFor(match.id),
+      "data-testid": "match-poster",
+      "data-single": String(teams.single)
+    });
+
+    if (!teams.single) {
+      const uid = "cnptv-g" + (++gradientCounter);
+      const svg = svgEl("svg", {
+        class: "poster-ribbon", viewBox: "0 0 1366 768", fill: "none",
+        "aria-hidden": "true", "data-testid": "poster-ribbon"
+      });
+      const defs = svgEl("defs");
+      defs.append(
+        linearGradient(uid + "-edge", [
+          [null, "var(--poster-light)", "0"],
+          [".3", "var(--poster-energy)", ".66"],
+          [".55", "var(--poster-energy)", "1"],
+          [".8", "var(--poster-energy)", ".8"],
+          ["1", "var(--poster-energy)", "0"]
+        ]),
+        linearGradient(uid + "-shadow", [
+          [null, "var(--poster-energy)", "0"],
+          [".5", "var(--poster-energy)", ".26"],
+          ["1", "var(--poster-energy)", "0"]
+        ])
+      );
+      svg.append(
+        defs,
+        svgEl("path", { d: RIBBON_PATH, stroke: "url(#" + uid + "-shadow)", "stroke-width": "78", class: "ribbon-shadow" }),
+        svgEl("path", { d: RIBBON_PATH, stroke: "url(#" + uid + "-edge)", "stroke-width": "29" }),
+        svgEl("path", { d: RIBBON_PATH, stroke: "var(--poster-light)", "stroke-width": "3", pathLength: "100", class: "ribbon-light" })
+      );
+      poster.append(svg);
+    }
+
+    poster.append(logo(teams.a.logo, teams.a.name, "poster-logo a", priority));
+    if (teams.b) poster.append(logo(teams.b.logo, teams.b.name, "poster-logo b"));
+
+    const tournament = el("span", { class: "poster-tournament", title: match.league || null });
+    tournament.append(
+      match.leagueLogo
+        ? logo(match.leagueLogo, match.league || "Tournament", "tournament-crest")
+        : withLabel(icon("trophy"), "Tournament")
+    );
+    poster.append(tournament);
+
+    poster.append(chipEl(status, true));
+    return poster;
+  }
+
+  function buildCard(match, status, now, priority) {
+    const teams = teamInfo(match);
+    const single = teams.single;
+    const nameA = titleCase(teams.a.name);
+    const nameB = titleCase(teams.b ? teams.b.name : "");
+    const league = titleCase(match.league || match.category || "Cricket");
+
+    let timeEl;
+    if (status === "live") {
+      const elapsed = el("span", {
+        "data-live-elapsed": "1",
+        "data-start": match.start ? String(match.start) : null,
+        text: match.start ? durationLabel(now - match.start) : ""
+      });
+      timeEl = el("span", { class: "card-time live" }, [el("i", { class: "dot", "aria-hidden": "true" }), elapsed]);
+    } else {
+      timeEl = el("span", { class: "card-time", text: dateLabel(match.start, now) + " · " + clockLabel(match.start) });
+    }
+
+    const leagueImg = match.leagueLogo
+      ? el("img", { src: match.leagueLogo, alt: "", loading: "lazy", referrerpolicy: "no-referrer" })
+      : null;
+
+    const cta = status === "upcoming"
+      ? el("span", { class: "card-cta soon" }, [icon("clock"), "Coming Soon"])
+      : el("span", { class: "card-cta" }, ["Watch Now", icon("out")]);
+
+    const card = el("button", {
+      type: "button",
+      class: "match-card",
+      "aria-label": (single ? nameA : nameA + " versus " + nameB) + " — " + status
+    }, [
+      buildPoster(match, status, priority),
+      el("span", { class: "card-info" }, [
+        el("span", { class: "card-top" }, [
+          el("span", { class: "card-league" }, [leagueImg, el("span", { text: league })]),
+          timeEl
+        ]),
+        el("span", { class: "card-bottom" }, [
+          el("span", { class: "card-names" + (single ? " one" : "") }, [
+            el("b", { text: nameA }),
+            single ? null : el("i", { text: "vs" }),
+            single ? null : el("b", { text: nameB })
+          ]),
+          cta
+        ])
+      ])
+    ]);
+
+    card.addEventListener("click", () => { location.hash = match.id; });
+    return card;
+  }
+
+  /* ── 8. Views ───────────────────────────────────────────── */
+
+  const root = document.getElementById("root");
+  const state = {
+    matches: null,                 // null = first load not finished yet
+    route: readRoute(),            // "#matchId&src=n" → { id, src }
+    filter: "all",
+    now: Date.now(),
+    watchMatch: null
+  };
+  let view = { type: "boot" };
+  let lastHomeSignature = "";
+  let watchRefs = null;
+  let activeIndex = 0;
+  let failedChannels = new Set();
+  let playerState = "loading";
+  let disclaimerOpen = false;
+  let lastWatchStatus = null;
+  let lastStreamKey = "";
+  let playerCtrl = null;
+
+  function readRoute() {
+    const parts = location.hash.slice(1).split("&");
+    const query = new URLSearchParams(parts[1] || "");
+    return { id: parts[0] || "", src: Math.max(0, Number(query.get("src")) || 0) };
+  }
+
+  function findMatch(id) {
+    return (state.matches || []).find((match) => match.id === id) || null;
+  }
+
+  function visibleMatches(groups) {
+    const out = [];
+    if (state.filter !== "upcoming") {
+      for (const match of groups.live) out.push({ match: match, status: "live" });
+    }
+    if (state.filter !== "live") {
+      for (const match of groups.upcoming) out.push({ match: match, status: "upcoming" });
+    }
+    return out;
+  }
+
+  /* Only rebuild the grid when its content actually changed, so images
+     and the one-second clock never fight each other. */
+  function homeSignature(groups) {
+    let signature = dayKey(state.now) + "|" + state.filter;
+    for (const entry of visibleMatches(groups)) {
+      signature += "|" + entry.match.id + ":" + entry.status + ":" + entry.match.streams.length;
+    }
+    return signature;
+  }
+
+  function buildLoading() {
+    const page = el("div", { class: "page" }, [
+      buildHeader("home"),
+      el("main", { class: "wrap" }, [
+        el("section", { class: "page-head" }, [
+          el("h1", { text: "Loading Matches…" }),
+          el("p", { text: "This Takes A Moment." })
+        ]),
+        el("div", { class: "skeleton-grid", "aria-hidden": "true" }, [
+          el("div", { class: "skeleton" }),
+          el("div", { class: "skeleton" }),
+          el("div", { class: "skeleton" })
+        ])
+      ])
+    ]);
+    root.replaceChildren(page);
+  }
+
+  function buildFilters(groups) {
+    const counts = {
+      live: groups.live.length,
+      upcoming: groups.upcoming.length,
+      all: groups.live.length + groups.upcoming.length
+    };
+    const nav = el("nav", { class: "filters", "aria-label": "Filter matches" });
+    for (const filter of FILTERS) {
+      const btn = el("button", {
+        type: "button",
+        class: "filter",
+        "aria-pressed": String(state.filter === filter.id)
+      });
+      if (filter.id === "live") btn.append(el("i", { class: "filter-dot", "aria-hidden": "true" }));
+      btn.append(filter.label, el("small", { text: String(counts[filter.id]) }));
+      btn.addEventListener("click", () => {
+        if (state.filter === filter.id) return;
+        state.filter = filter.id;
+        buildHome();
+      });
+      nav.append(btn);
+    }
+    return nav;
+  }
+
+  function buildHome() {
+    const groups = groupMatches(state.matches || [], state.now);
+    lastHomeSignature = homeSignature(groups);
+
+    const entries = visibleMatches(groups);
+    let grid;
+    if (entries.length) {
+      grid = el("section", { class: "match-grid", "aria-label": "Matches" });
+      entries.forEach((entry, index) => {
+        grid.append(buildCard(entry.match, entry.status, state.now, index === 0));
+      });
+    } else {
+      grid = el("div", { class: "empty" }, [
+        el("h2", { text: state.filter === "live" ? "Nothing Live Right Now" : "No Matches Scheduled" }),
+        el("p", {
+          text: state.filter === "live" && groups.upcoming.length
+            ? "The Next Match Is On The Upcoming Tab. This Page Refreshes By Itself."
+            : "Fixtures Show Up Here As Soon As They Are Announced. This Page Refreshes By Itself."
+        })
+      ]);
+    }
+
+    const page = el("div", { class: "page page-home" }, [
+      buildHeader("home"),
+      (() => {
+        const main = el("main", { class: "wrap" });
+        main.style.flex = "1";
+        main.append(
+          el("h1", { class: "sr-only", text: "CnpTV Live — live cricket streams" }),
+          el("section", { class: "page-head" }, [
+            el("h1", { text: "Live Cricket" }),
+            el("p", { text: "Every Match In One Place. Pick A Match, Then Pick The Channel That Works Best For You." })
+          ]),
+          buildFilters(groups),
+          grid
+        );
+        return main;
+      })()
+    ]);
+    root.replaceChildren(page);
+  }
+
+  function tickHome() {
+    const groups = groupMatches(state.matches || [], state.now);
+    if (homeSignature(groups) !== lastHomeSignature) {
+      buildHome();
+      return;
+    }
+    for (const node of root.querySelectorAll("[data-live-elapsed]")) {
+      const start = Number(node.dataset.start);
+      if (start) node.textContent = durationLabel(state.now - start);
+    }
+  }
+
+  function buildMissing() {
+    const button = el("button", { type: "button", class: "btn", text: "See Today's Matches" });
+    button.addEventListener("click", () => { location.hash = ""; });
+    const page = el("div", { class: "page" }, [
+      buildHeader("home"),
+      el("main", { class: "wrap missing" }, [
+        el("div", {}, [
+          el("h1", { text: "Match Not Found" }),
+          el("p", { text: "It May Have Finished And Dropped Off The Schedule." }),
+          button
+        ])
+      ])
+    ]);
+    root.replaceChildren(page);
+  }
+
+  /* ── Watch page ─────────────────────────────────────────── */
+
+  function watchTimeText(match, status) {
+    let text = dateLabel(match.start, state.now) + " · " + clockLabel(match.start) + " IST";
+    if (match.start && status === "live") {
+      text = "Live for " + durationLabel(state.now - match.start);
+    }
+    if (match.start && status === "upcoming" && match.start > state.now) {
+      text = "Starts in " + durationLabel(match.start - state.now) + " · " + clockLabel(match.start) + " IST";
+    }
+    return text;
+  }
+
+  function buildShareButton(title) {
+    let timer = null;
+    const label = el("span", { text: "Share" });
+    const btn = el("button", { type: "button", class: "info-btn share-btn", "aria-live": "polite" }, [
+      el("span", { class: "share-mark", "aria-hidden": "true" }, [icon("share")]),
+      label
+    ]);
+    btn.addEventListener("click", async () => {
+      const url = location.href;
+      if (await copyText(url)) {
+        btn.classList.add("copied");
+        label.textContent = "Link Copied";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.classList.remove("copied");
+          label.textContent = "Share";
+        }, 2200);
+      }
+      if (navigator.share) {
+        try { await navigator.share({ title: title, text: title, url: url }); } catch (error) { /* dismissed */ }
+        return;
+      }
+      window.open("https://wa.me/?text=" + encodeURIComponent(title + " " + url), "_blank", "noopener,noreferrer,width=640,height=720");
+    });
+    return btn;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true, () => copyFallback(text));
+    }
+    return Promise.resolve(copyFallback(text));
+  }
+
+  function copyFallback(text) {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(area);
+      return copied;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function buildDisclaimerPanel(onClose) {
+    const head = el("div", { class: "panel-head" }, [
+      el("h2", {}, [icon("info"), " Disclaimer"])
+    ]);
+    const close = el("button", { type: "button", class: "panel-close", "aria-label": "Close disclaimer" }, [icon("close")]);
+    close.addEventListener("click", onClose);
+    head.append(close);
+
+    const list = el("ul");
+    for (const line of DISCLAIMER_LINES) list.append(el("li", { text: line }));
+
+    const foot = el("div", { class: "panel-foot" }, [
+      el("a", { class: "wa-link", href: WHATSAPP_CHANNEL, target: "_blank", rel: "noopener noreferrer" },
+        [icon("whatsapp"), "WhatsApp channel"]),
+      el("small", { text: "Removal Requests And Questions Go To The Same Channel." })
+    ]);
+
+    return el("section", { class: "panel", id: "disclaimer-panel", "aria-label": "Disclaimer" }, [head, list, foot]);
+  }
+
+  function buildEmptyFrame(match) {
+    const status = matchStatus(match, state.now);
+    const text = el("p", {
+      text: status === "upcoming"
+        ? "No Channel Yet. Streams Usually Go Up A Few Minutes Before The Start."
+        : "No Streams Are Listed For This Match Yet."
+    });
+    const frame = el("div", { class: "player-frame empty" }, [
+      el("div", { class: "player-message", role: "status" }, [
+        el("div", { class: "pm-inner" }, [el("span", { class: "pm-mark" }, [icon("bars")]), text])
+      ])
+    ]);
+    return { frame: frame, text: text };
+  }
+
+  function buildWatch(match) {
+    state.watchMatch = match;
+    failedChannels = new Set();
+    playerState = "loading";
+    disclaimerOpen = false;
+    lastWatchStatus = null;
+    activeIndex = Math.min(Math.max(state.route.src, 0), Math.max(0, match.streams.length - 1));
+
+    const teams = teamInfo(match);
+    const nameA = titleCase(teams.a.name);
+    const nameB = titleCase(teams.b ? teams.b.name : "");
+    const showLogos = !teams.single && nameA.length + nameB.length <= 26;
+
+    const page = el("div", { class: "page page-watch" });
+    page.append(buildHeader("watch"));
+
+    const main = el("main", { class: "wrap" });
+    main.style.flex = "1";
+
+    main.append(el("h1", {
+      class: "sr-only",
+      text: teams.single ? titleCase(match.teamA) : titleCase(match.teamA) + " versus " + titleCase(match.teamB)
+    }));
+
+    const title = el("p", { class: "watch-title" });
+    if (showLogos) title.append(logo(match.logoA, match.teamA, "wt-logo", false, true));
+    title.append(el("b", { text: nameA }));
+    if (!teams.single) title.append(el("i", { text: "vs" }), el("b", { text: nameB }));
+    if (showLogos) title.append(logo(match.logoB, match.teamB, "wt-logo", false, true));
+    main.append(title);
+
+    const shell = el("div", { class: "player-shell" });
+    main.append(shell);
+
+    const meta = el("div", { class: "watch-meta" });
+    const statusChip = chipEl(matchStatus(match, state.now));
+    meta.append(statusChip);
+    const leagueEl = el("span", { class: "watch-league" });
+    if (match.leagueLogo) leagueEl.append(el("img", { src: match.leagueLogo, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }));
+    leagueEl.append(el("span", { text: titleCase(match.league || match.category) }));
+    meta.append(leagueEl, el("i", { class: "sep", "aria-hidden": "true" }));
+    const metaTime = el("strong");
+    meta.append(metaTime);
+    main.append(meta);
+
+    const channels = el("section", { class: "channels", "aria-label": "Stream channels" });
+    const channelsHead = el("div", { class: "channels-head" }, [
+      el("h2", {}, [icon("layers"), " Stream Channels"]),
+      el("p")
+    ]);
+    const channelsBody = el("div");
+    channels.append(channelsHead, channelsBody);
+    main.append(channels);
+
+    const actions = el("div", { class: "watch-actions" });
+    const disclaimerBtn = el("button", {
+      type: "button", class: "info-btn",
+      "aria-expanded": "false", "aria-controls": "disclaimer-panel"
+    }, [el("span", { class: "info-mark", "aria-hidden": "true", text: "i" }), "Disclaimer"]);
+    const shareBtn = buildShareButton(teams.single ? nameA : nameA + " vs " + nameB);
+    actions.append(disclaimerBtn, shareBtn);
+    main.append(actions);
+
+    const panel = buildDisclaimerPanel(() => setDisclaimer(false));
+    panel.hidden = true;
+    main.append(panel);
+
+    page.append(main);
+    root.replaceChildren(page);
+
+    watchRefs = {
+      shell: shell,
+      statusChip: statusChip,
+      metaTime: metaTime,
+      channelsCount: channelsHead.querySelector("p"),
+      channelsBody: channelsBody,
+      disclaimerBtn: disclaimerBtn,
+      panel: panel,
+      emptyText: null
+    };
+
+    disclaimerBtn.addEventListener("click", () => setDisclaimer(!disclaimerOpen));
+
+    mountPlayerOrEmpty();
+    renderChannelsContent();
+    updateWatchMeta(true);
+  }
+
+  function setDisclaimer(open) {
+    disclaimerOpen = open;
+    if (!watchRefs) return;
+    watchRefs.disclaimerBtn.setAttribute("aria-expanded", String(open));
+    watchRefs.panel.hidden = !open;
+  }
+
+  /* Channel list + the "no streams yet" note. Safe to rebuild: no images. */
+  function renderChannelsContent() {
+    const match = state.watchMatch;
+    if (!match || !watchRefs) return;
+    const streams = match.streams;
+
+    watchRefs.channelsCount.textContent = streams.length
+      ? streams.length + " " + (streams.length === 1 ? "Channel" : "Channels")
+      : "Channels Appear Here When They Are Available";
+
+    if (!streams.length) {
+      const status = matchStatus(match, state.now);
+      watchRefs.channelsBody.replaceChildren(el("div", { class: "no-streams" }, [
+        el("b", { text: "Nothing To Play Yet." }),
+        status === "upcoming"
+          ? "This Match Has Not Started. Reload Closer To The Start Time."
+          : "No Channel Is Available For This Match Right Now."
+      ]));
+      return;
+    }
+
+    const grid = el("div", { class: "channel-grid" });
+    streams.forEach((stream, index) => {
+      const selected = index === activeIndex;
+      const down = failedChannels.has(index) && !selected;
+      const btn = el("button", {
+        type: "button",
+        class: "ch",
+        "aria-pressed": String(selected),
+        "data-down": down ? "true" : "false",
+        "aria-label": titleCase(stream.title) + " — " + (down ? "did not play" : stream.kind)
+      }, [
+        el("span", { class: "ch-name", text: titleCase(stream.title) }),
+        el("span", { class: "ch-foot" }, [
+          el("span", { class: "ch-no", text: String(index + 1).padStart(2, "0") }),
+          el("span", { class: "ch-kind", text: down ? "Down" : stream.kind }),
+          selected && playerState === "playing" ? el("i", { class: "ch-live", "aria-hidden": "true" }) : null
+        ])
+      ]);
+      btn.addEventListener("click", () => chooseChannel(index));
+      grid.append(btn);
+    });
+    watchRefs.channelsBody.replaceChildren(grid);
+  }
+
+  function chooseChannel(index) {
+    const match = state.watchMatch;
+    activeIndex = index;
+    failedChannels.delete(index);
+    playerState = "loading";
+    history.replaceState(null, "", "#" + match.id + "&src=" + index);
+    renderChannelsContent();
+    const stream = match.streams[index];
+    if (stream && playerCtrl) {
+      lastStreamKey = streamKey(stream);
+      playStream(playerCtrl, stream);
+    }
+  }
+
+  function onPlayerState(next) {
+    playerState = next;
+    if (next === "failed") failedChannels.add(activeIndex);
+    renderChannelsContent();
+  }
+
+  function updateWatchMeta(force) {
+    const match = state.watchMatch;
+    if (!match || !watchRefs) return;
+    const status = matchStatus(match, state.now);
+    if (force || status !== lastWatchStatus) {
+      lastWatchStatus = status;
+      const chip = chipEl(status);
+      watchRefs.statusChip.replaceWith(chip);
+      watchRefs.statusChip = chip;
+      if (!match.streams.length && watchRefs.emptyText) {
+        watchRefs.emptyText.textContent = status === "upcoming"
+          ? "No Channel Yet. Streams Usually Go Up A Few Minutes Before The Start."
+          : "No Streams Are Listed For This Match Yet.";
+      }
+    }
+    watchRefs.metaTime.textContent = watchTimeText(match, status);
+  }
+
+  /* ── 9. Shaka player ────────────────────────────────────── */
+
+  const loadedScripts = new Map();
+  let shakaPromise = null;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = false;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Failed to load " + src));
+      document.head.appendChild(script);
+    });
+  }
+
+  /* Fit / Fill / Zoom button added to Shaka's control bar. */
+  function registerFitControl(shaka) {
+    const modes = [
+      { id: "fit", label: "Fit" },
+      { id: "fill", label: "Fill" },
+      { id: "zoom", label: "Zoom" }
+    ];
+
+    class FitControl extends shaka.ui.Element {
+      constructor(parent, controls) {
+        super(parent, controls);
+        let index = 0;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fit-button shaka-tooltip";
+        const label = document.createElement("span");
+        label.className = "fit-label";
+        button.appendChild(label);
+
+        const apply = () => {
+          const mode = modes[index] || modes[0];
+          const frame = this.video && this.video.closest(".player-frame");
+          if (frame) frame.setAttribute("data-fit", mode.id);
+          button.dataset.mode = mode.id;
+          label.textContent = mode.label;
+          const hint = "Picture: " + mode.label + " (tap to change)";
+          button.setAttribute("aria-label", hint);
+          button.title = hint;
+        };
+
+        this.eventManager.listen(button, "click", () => {
+          index = (index + 1) % modes.length;
+          apply();
         });
 
-        const mime = /\.mpd(?:[?#]|$)/i.test(s.url) ? 'application/dash+xml' :
-                     /\.m3u8(?:[?#]|$)/i.test(s.url) ? 'application/x-mpegURL' : null;
-
-        await p.load(url, null, mime);
-        if(t!==tok)return;
-        msg('');
-        const r=$('v').play();r&&r.catch&&r.catch(()=>{})
-    }catch(e){
-        if(t!==tok||(e&&e.code===7000))return;
-        console.error("Playback error:", e);
-        fail(t);
+        parent.appendChild(button);
+        apply();
+      }
     }
-};
 
-const pick=(i,push)=>{const s=S[i];if(!s)return;CI=i;[...$('srcs').children].forEach((b,k)=>{b.classList.toggle('is-active',k===i);b.classList.remove('bad')});
- $('npChannel').textContent=pretty(s.title||'Channel '+s.id);
- if(push&&CUR.id)history.replaceState(null,'','?id='+encodeURIComponent(CUR.id)+'&src='+encodeURIComponent(s.id));play(s,0)};
-const chipFor=s=>s.type==='HLS'?'HD Stream':s.type;
-const build=()=>{$('srcs').innerHTML=S.map((s,i)=>`<button class="ch-card rise" type="button" data-i="${i}" style="${av(i+2)}animation-delay:${i*70}ms" title="${esc(pretty(s.title||'Channel '+s.id))}" aria-label="${esc(pretty(s.title||'Channel '+s.id))} — play this stream"><span class="ch-inner"><span class="ch-name">${esc(pretty(s.title||'Channel '+s.id))}</span><span class="ch-chip ch-chip-default">${esc(chipFor(s))}</span><span class="ch-chip ch-chip-live"><i class="np-dot" aria-hidden="true"></i>Now Playing</span></span></button>`).join('');
- $('cn2').textContent=S.length+(S.length===1?' Channel':' Channels');
- if(!S.length)msg(status(CUR)==='upcoming'?'Match has not started yet — the stream may go live shortly. Please check back soon.':'No stream sources are listed for this match.')};
+    shaka.ui.Controls.registerElement("fit", {
+      create: (parent, controls) => new FitControl(parent, controls)
+    });
+  }
 
-/* ---- match info card ---- */
-const DESCS={
- cricket:(a,b,l)=>`Watch ${a} take on ${b}${l?` in this ${l} fixture`:''}, streaming live in HD on CnpTV Live. Multiple HD channels stay online from the first ball to the last, so every wicket, boundary and big review lands straight in your browser — free, instant and without any sign-up. Share the link with friends and enjoy the match together.`,
- football:(a,b,l)=>`Follow ${a} versus ${b}${l?` in the ${l}`:''} live from kick-off to the final whistle. Several HD streams keep every goal, tackle and turning point in view for the full ninety minutes and beyond — free on CnpTV Live, with no sign-up and no waiting. Share the link and watch the game together.`,
- others:(a,b,l)=>`${a} meet ${b}${l?` in this ${l} event`:''}, with every moment live in HD on CnpTV Live. From the opening seconds to the final result, multiple HD channels keep you covered — free, instant and straight in your browser. Share the link and enjoy the action together.`};
-const buildDesc=m=>{const a=pretty(m.a),b=pretty(m.b),l=pretty(m.lg||'');return DESCS['cricket'](a,b,l)};
+  function ensureShaka() {
+    if (shakaPromise) return shakaPromise;
+    shakaPromise = (async () => {
+      if (!document.querySelector('link[href^="' + SHAKA_DIST + '/controls.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = SHAKA_DIST + "/controls.css";
+        document.head.appendChild(link);
+      }
+      await loadScript(MUX_JS).catch(() => { /* mux.js is optional */ });
+      await loadScript(SHAKA_DIST + "/shaka-player.ui.js");
+      const shaka = window.shaka;
+      if (!shaka) throw new Error("Shaka failed to initialise");
+      shaka.polyfill.installAll();
+      registerFitControl(shaka);
+      return shaka;
+    })();
+    shakaPromise.catch(() => { shakaPromise = null; });
+    return shakaPromise;
+  }
 
-const paint=()=>{const s=status(CUR);CUR.s0=s;
- const comp=pretty(CUR.lg||CUR.cat)||'Cricket';
- $('mcComp').textContent=comp;$('npComp').textContent=comp;
- const ll=$('mcLeagueLogo');
- if(CUR.ll){ll.hidden=false;ll.onerror=()=>{ll.hidden=true};ll.src=CUR.ll}else{ll.removeAttribute('src');ll.hidden=true}
- $('mcHomeName').textContent=pretty(CUR.a);$('mcAwayName').textContent=pretty(CUR.b);
- $('mcDate').textContent=fmt(CUR.st);
- const chip=$('mcStatus');
- chip.className='mc-status-chip'+(s==='live'?'':s==='upcoming'?' st-up':' st-ended');
- $('mcStatusText').textContent=s==='live'?'Live Now':s==='upcoming'?'Upcoming':'Finished';
- $('mcDesc').textContent=buildDesc(CUR);
- tick()};
+  function setMessage(ctrl, text) {
+    ctrl.textEl.textContent = text;
+    ctrl.messageEl.style.display = text ? "" : "none";
+  }
 
-const open=()=>{$('list').hidden=true;$('play').hidden=false;$('bk').href=location.pathname;
- document.title=(pretty(CUR.title)||'Live Match')+' — Live Stream | CnpTV Live';$('robots').content='noindex, follow';
- build();paint();
- // Only the match being played is shown on this screen — no other/recent matches.
- // Auto-play: with only ?id= (no server/src chosen) the FIRST stream starts automatically.
- const w=(Q.get('src')||'').trim();
- let i=w?S.findIndex(s=>s.id===w):-1;
- if(i<0)i=0;
- if(S.length)pick(i,false);
- window.scrollTo(0,0)};
+  /* Direct first, then the same URL through the public proxy; DRM keys are
+     tried in both orders because some feeds swap kid and key. */
+  function playbackRoutes(stream) {
+    const routes = [{ proxy: false, swapKeys: false }];
+    if (stream.kid) routes.push({ proxy: false, swapKeys: true });
+    routes.push({ proxy: true, swapKeys: false });
+    if (stream.kid) routes.push({ proxy: true, swapKeys: true });
+    return routes;
+  }
 
-/* ---- Share Now: opens the device share options and copies the page link in the same tap ---- */
-const legacyCopy=text=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(err){ok=false}document.body.removeChild(ta);return ok};
-const copyPageLink=url=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).catch(()=>legacyCopy(url));return}legacyCopy(url)};
-$('miShareNow').addEventListener('click',()=>{
- const url=window.location.href;
- const shareText=CUR?`Watch ${pretty(CUR.a)} vs ${pretty(CUR.b)} live free on CnpTV Live`:'Watch live sports free on CnpTV Live — every match, one home.';
- copyPageLink(url);
- const btn=$('miShareNow'),label=btn.querySelector('.ms-label'),icon=btn.querySelector('.material-icons-round');
- if(label&&!btn.dataset.busy){btn.dataset.busy='1';label.textContent='Link Copied';if(icon)icon.textContent='check';
-  window.setTimeout(()=>{label.textContent='Share Now';if(icon)icon.textContent='share';delete btn.dataset.busy},1800)}
- if(navigator.share)navigator.share({title:document.title,text:shareText,url:url}).catch(()=>{})});
+  function teardownPlayer() {
+    if (!playerCtrl) return;
+    playerCtrl.destroyed = true;
+    try { if (playerCtrl.overlay) playerCtrl.overlay.destroy(); } catch (error) { /* already gone */ }
+    try { if (playerCtrl.player) playerCtrl.player.destroy(); } catch (error) { /* already gone */ }
+    playerCtrl = null;
+  }
 
-/* ---- boot ---- */
-const refresh=async()=>{if(!await fetchEv())return;if(CUR&&CUR.id){const n=EV.find(m=>m.id===CUR.id);if(n){const had=S.length;CUR=n;S=streamsOf(n);if(!had&&S.length){msg('');build();pick(0,true)}}}draw()};
-document.addEventListener('DOMContentLoaded',async()=>{
- $('yr').textContent=new Date().getFullYear();
+  function createPlayer() {
+    const frame = el("div", { class: "player-frame", "data-fit": "fit", "data-shaka-player-container": "" });
+    const video = el("video", { playsinline: true, autoplay: true, "data-shaka-player": "" });
+    const textEl = el("p", { text: "Connecting…" });
+    const messageEl = el("div", { class: "player-message", role: "status" }, [
+      el("div", { class: "pm-inner" }, [el("span", { class: "pm-mark" }, [icon("bars")]), textEl])
+    ]);
+    frame.append(video, messageEl);
 
- // WhatsApp popup — appears on every refresh. The ad script is preloaded,
- // but it is injected only after the popup has completely closed.
- const waModal=$('waModal');
- let popunderState='idle',popunderRetryCount=0,popunderRetryTimer=null,initialPopupClosed=false,popupClosing=false;
- const popunderRetryDelays=[500,1500];
- const startPopunder=()=>{if(!POPUNDER_AD_URL||!initialPopupClosed||waModal.classList.contains('open')||popunderState==='loading'||popunderState==='ready'||navigator.onLine===false)return;clearTimeout(popunderRetryTimer);popunderRetryTimer=null;popunderState='loading';const adScript=document.createElement('script');adScript.setAttribute('data-cfasync','false');adScript.setAttribute('fetchpriority','high');adScript.async=true;adScript.onload=()=>{popunderState='ready';adScript.onload=adScript.onerror=null};adScript.onerror=()=>{adScript.onload=adScript.onerror=null;if(adScript.parentNode)adScript.remove();popunderState='failed';if(popunderRetryCount<popunderRetryDelays.length)popunderRetryTimer=setTimeout(startPopunder,popunderRetryDelays[popunderRetryCount++])};adScript.src=POPUNDER_AD_URL;document.body.appendChild(adScript)};
- window.addEventListener('online',()=>{if(popunderState==='loading'||popunderState==='ready')return;popunderRetryCount=0;startPopunder()});
- const closeWa=after=>{if(!waModal||popupClosing||!waModal.classList.contains('open'))return;popupClosing=true;waModal.classList.remove('open');setTimeout(()=>{popupClosing=false;initialPopupClosed=true;startPopunder();if(typeof after==='function')after()},220)};
- const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- $('waClose').onclick=()=>closeWa();
- $('waJoin').onclick=()=>{if(isMobile){closeWa(()=>{window.location.href=WA})}else{window.open(WA,'_blank','noopener,noreferrer');closeWa()}};
- // Random JOIN button colour scheme, exactly like the reference popup.
- const JOIN_SCHEMES=[
-  {bg:'linear-gradient(135deg,#43a047,#2e7d32)',color:'#fff'},
-  {bg:'linear-gradient(90deg,#1bcc26,#17b823)',color:'#fff'},
-  {bg:'linear-gradient(90deg,#11f7e0,#0dcaba)',color:'#003d36'},
-  {bg:'linear-gradient(90deg,#ffd60a,#ffb703)',color:'#3d2b00'},
-  {bg:'linear-gradient(90deg,#ff5fa2,#ff2d78)',color:'#fff'},
-  {bg:'linear-gradient(90deg,#8e5bff,#6a35ff)',color:'#fff'}
- ];
- const sch=JOIN_SCHEMES[Math.floor(Math.random()*JOIN_SCHEMES.length)],jb=$('waJoin');
- if(jb){jb.style.background=sch.bg;jb.style.color=sch.color}
- if(waModal)waModal.classList.add('open'); // show on every refresh
+    const ctrl = {
+      frame: frame, video: video, textEl: textEl, messageEl: messageEl,
+      player: null, overlay: null, scope: null, token: 0, destroyed: false, ready: null
+    };
 
- // Slide menu (drawer) — opened from the header's 3-dot icon.
- const drawer=$('drawer'),scrim=$('scrim'),hamburger=$('hamburger'),drSearch=$('drSearch');
- let dOpen=false,lastFocus=null;
- const openDrawer=()=>{if(dOpen)return;dOpen=true;lastFocus=document.activeElement;try{drawer.inert=false}catch(e){}drawer.setAttribute('aria-hidden','false');hamburger.setAttribute('aria-expanded','true');drawer.classList.add('open');scrim.classList.add('open');hamburger.classList.add('active');document.documentElement.classList.add('lock');setTimeout(()=>{const f=drawer.querySelector('a[href],button,input');if(f)f.focus({preventScroll:true})},60)};
- const closeDrawer=()=>{if(!dOpen)return;dOpen=false;drawer.classList.remove('open');scrim.classList.remove('open');hamburger.classList.remove('active');try{drawer.inert=true}catch(e){}drawer.setAttribute('aria-hidden','true');hamburger.setAttribute('aria-expanded','false');document.documentElement.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
- hamburger.onclick=e=>{e.stopPropagation();dOpen?closeDrawer():openDrawer()};
- scrim.onclick=closeDrawer;
- drawer.addEventListener('click',e=>{const acc=e.target.closest('.dr-acc');if(acc){const o=acc.getAttribute('aria-expanded')!=='true';acc.setAttribute('aria-expanded',String(o));const sub=$('drSub');if(sub)sub.classList.toggle('open',o);return}if(e.target.closest('a'))closeDrawer()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeWa()}});
- drawer.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...drawer.querySelectorAll('a[href],button,input')].filter(el=>el.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
- if(drSearch)drSearch.addEventListener('input',()=>{const q=drSearch.value.trim().toLowerCase();drawer.querySelectorAll('.dr-item').forEach(it=>{if(it.classList.contains('dr-acc'))return;it.style.display=(!q||it.textContent.toLowerCase().includes(q))?'':'none'});drawer.querySelectorAll('.dr-sub-item').forEach(it=>{it.style.display=(!q||it.textContent.toLowerCase().includes(q))?'':'none'});const sub=$('drSub'),sep=drawer.querySelector('.dr-sep'),acc=drawer.querySelector('.dr-acc');if(sub)sub.classList.toggle('open',!!q);if(acc)acc.style.display=q?'none':'';if(sep)sep.style.display=q?'none':''});
+    ctrl.ready = ensureShaka().then((shaka) => {
+      if (ctrl.destroyed) return null;
+      if (!shaka.Player.isBrowserSupported()) throw new Error("This browser cannot run Shaka Player");
+      const player = new shaka.Player();
+      return player.attach(video).then(() => {
+        if (ctrl.destroyed) { player.destroy(); return null; }
+        player.getNetworkingEngine().registerRequestFilter((type, request) => {
+          const scope = ctrl.scope;
+          if (scope && request.headers &&
+              String((request.uris && request.uris[0]) || "").indexOf(scope.origin) === 0) {
+            Object.assign(request.headers, scope.headers);
+          }
+        });
+        const overlay = new shaka.ui.Overlay(player, frame, video);
+        overlay.configure({
+          controlPanelElements: ["play_pause", "mute", "volume", "time_and_duration", "spacer", "fit", "overflow_menu", "fullscreen"],
+          overflowMenuButtons: ["captions", "language", "quality", "playback_rate", "picture_in_picture", "statistics"],
+          addBigPlayButton: true,
+          enableTooltips: true,
+          seekBarColors: { base: "rgba(7,11,19,0.72)", buffered: "rgba(140,170,255,0.62)", played: "#2ee6d0" },
+          volumeBarColors: { base: "rgba(7,11,19,0.72)", level: "#2ee6d0" }
+        });
+        ctrl.player = player;
+        ctrl.overlay = overlay;
+        return player;
+      });
+    });
 
- // Scroll progress (same as the event pages).
- const bar=$('cnScrollProgress');let tickQ=false;
- const updBar=()=>{const st=window.pageYOffset||document.documentElement.scrollTop||0,max=(document.documentElement.scrollHeight-window.innerHeight)||1;bar.style.width=(Math.min(1,st/max)*100)+'%';tickQ=false};
- window.addEventListener('scroll',()=>{if(tickQ)return;tickQ=true;window.requestAnimationFrame(updBar)},{passive:true});updBar();
+    ctrl.ready.catch(() => {
+      if (!ctrl.destroyed) {
+        setMessage(ctrl, "Your Browser Can't Run The Video Player. Try Chrome, Edge Or Safari.");
+        onPlayerState("failed");
+      }
+    });
 
- const um=e=>{if(e.target.closest&&e.target.closest('.shaka-controls-container'))return;$('v').muted=false;['pointerdown','touchstart','keydown'].forEach(n=>document.removeEventListener(n,um,true))};['pointerdown','touchstart','keydown'].forEach(n=>document.addEventListener(n,um,true));
- $('bar').onclick=e=>{const b=e.target.closest('[data-f]');if(b){F=b.dataset.f;draw()}};
- $('srcs').onclick=e=>{const b=e.target.closest('.ch-card');if(b)pick(+b.dataset.i,true)};
- setInterval(tick,1e3);setInterval(()=>{if(EV.some(m=>m.s0&&m.s0!==status(m))||(CUR&&CUR.s0!==status(CUR)))draw()},15e3);
- if(Q.get('url')){CUR={id:'',title:'Direct stream',name:'Direct stream',cat:'Stream',a:'Direct',b:'Stream',fa:'',fb:'',st:null,en:null,js:'live'};
-  S=[parseS({url:Q.get('url'),keys:Q.get('keys')||'',keyId:Q.get('keyId')||'',key:Q.get('key')||''},0)].filter(Boolean);open();return}
- setEv(getRaw());const id=(Q.get('id')||'').trim();if(EV.length&&!id)draw();
- const ok=await fetchEv();
- if(!ok&&!EV.length){$('out').innerHTML='<div class="empty"><span class="material-icons-round" aria-hidden="true">wifi_off</span><p>Unable to load matches right now.</p><button class="mini" type="button" onclick="location.reload()">Retry</button></div>';return}
- if(id){const m=EV.find(x=>x.id===id);if(m){CUR=m;S=streamsOf(m);open()}else{$('note').hidden=false;$('note').textContent='Match not found — showing all matches.';draw()}}else draw();
- setInterval(refresh,EVERY)});
+    return ctrl;
+  }
+
+  function playStream(ctrl, stream) {
+    const token = ++ctrl.token;
+    const routes = playbackRoutes(stream);
+
+    const attempt = async (index) => {
+      if (ctrl.destroyed || token !== ctrl.token) return;
+      const route = routes[index];
+      if (!route) {
+        setMessage(ctrl, "This Channel Did Not Respond. Try Another Channel Below.");
+        onPlayerState("failed");
+        return;
+      }
+
+      setMessage(ctrl, index === 0 ? "Connecting…" : route.proxy ? "Trying A Backup Route…" : "Reconnecting…");
+      onPlayerState("loading");
+
+      const url = route.proxy ? STREAM_PROXY + encodeURIComponent(stream.url) : stream.url;
+      try {
+        ctrl.scope = stream.headers ? { origin: new URL(url).origin, headers: stream.headers } : null;
+      } catch (error) {
+        ctrl.scope = null;
+      }
+
+      try {
+        const player = await ctrl.ready;
+        if (ctrl.destroyed || token !== ctrl.token || !player) return;
+        await player.unload();
+
+        const kid = route.swapKeys ? stream.key : stream.kid;
+        const key = route.swapKeys ? stream.kid : stream.key;
+        const retry = { maxAttempts: 2, baseDelay: 500, backoffFactor: 2, fuzzFactor: 0.5, timeout: 20000 };
+        player.resetConfiguration();
+        player.configure({
+          drm: kid && key ? { clearKeys: { [kid]: key } } : {},
+          manifest: { defaultPresentationDelay: 4, dash: { ignoreMinBufferTime: true }, retryParameters: retry },
+          streaming: {
+            bufferingGoal: 12, rebufferingGoal: 2, bufferBehind: 20,
+            ignoreTextStreamFailures: true, retryParameters: retry
+          },
+          abr: { enabled: true }
+        });
+
+        const mimeType = stream.kind === "DASH" ? "application/dash+xml" : "application/x-mpegurl";
+        await player.load(url, null, mimeType);
+        if (ctrl.destroyed || token !== ctrl.token) return;
+
+        setMessage(ctrl, "");
+        onPlayerState("playing");
+        ctrl.video.play().catch(() => { /* autoplay can be blocked; the button stays */ });
+      } catch (error) {
+        if (ctrl.destroyed || token !== ctrl.token) return;
+        if (error && error.code === 7000) return; // interrupted by the next attempt
+        attempt(index + 1);
+      }
+    };
+
+    attempt(0);
+  }
+
+  /* Keep the player mounted across schedule refreshes; only reload it when
+     the selected stream's URL/keys actually changed. */
+  function mountPlayerOrEmpty() {
+    const match = state.watchMatch;
+    const streams = match.streams;
+
+    if (streams.length) {
+      const stream = streams[activeIndex] || null;
+      const key = streamKey(stream);
+      if (!playerCtrl) {
+        playerCtrl = createPlayer();
+        watchRefs.shell.replaceChildren(playerCtrl.frame);
+        lastStreamKey = key;
+        if (stream) playStream(playerCtrl, stream);
+        return;
+      }
+      if (stream && key !== lastStreamKey) {
+        lastStreamKey = key;
+        playStream(playerCtrl, stream);
+      }
+      return;
+    }
+
+    teardownPlayer();
+    lastStreamKey = "";
+    const empty = buildEmptyFrame(match);
+    watchRefs.emptyText = empty.text;
+    watchRefs.shell.replaceChildren(empty.frame);
+  }
+
+  function refreshWatch(match) {
+    state.watchMatch = match;
+    const maxIndex = Math.max(0, match.streams.length - 1);
+    if (activeIndex > maxIndex) activeIndex = maxIndex;
+    mountPlayerOrEmpty();
+    renderChannelsContent();
+    updateWatchMeta(true);
+  }
+
+  /* ── 10. App state + boot ───────────────────────────────── */
+
+  function render() {
+    if (state.matches === null) {
+      if (view.type !== "loading") {
+        teardownPlayer();
+        buildLoading();
+        view = { type: "loading" };
+      }
+      return;
+    }
+
+    if (!state.route.id) {
+      if (view.type !== "home") {
+        teardownPlayer();
+        buildHome();
+      }
+      view = { type: "home" };
+      return;
+    }
+
+    const match = findMatch(state.route.id);
+    if (!match) {
+      teardownPlayer();
+      buildMissing();
+      view = { type: "missing" };
+      return;
+    }
+
+    if (view.type === "watch" && view.matchId === match.id) {
+      refreshWatch(match);
+      return;
+    }
+    teardownPlayer();
+    buildWatch(match);
+    view = { type: "watch", matchId: match.id };
+  }
+
+  async function loadSchedule() {
+    let list = null;
+    try {
+      const response = await fetch(SCHEDULE_URL, { cache: "no-store" });
+      if (response.ok) list = parseSchedule(await response.json());
+    } catch (error) {
+      list = null;
+    }
+    if (list && list.length) state.matches = list;
+    else if (!state.matches) state.matches = [];
+    render();
+    setTimeout(loadSchedule, REFRESH_MS);
+  }
+
+  function tick() {
+    state.now = Date.now();
+    if (view.type === "home") tickHome();
+    else if (view.type === "watch") updateWatchMeta(false);
+  }
+
+  readTheme();
+  render();
+  loadSchedule();
+  setInterval(tick, 1000);
+
+  window.addEventListener("hashchange", () => {
+    state.route = readRoute();
+    window.scrollTo(0, 0);
+    render();
+  });
 })();
+
 </script>
 </body>
 </html>
