@@ -79,8 +79,8 @@
           "thumbnailUrl": [
             "https://imgh.in/host/nfj8gf"
           ],
-          "uploadDate": "2026-12-12T12:16:00.858Z",
-          "dateModified": "2026-12-12T12:16:00.858Z",
+          "uploadDate": "2026-12-13T05:43:32.171Z",
+          "dateModified": "2026-12-13T05:43:32.171Z",
           "duration": "PT6H",
           "contentUrl": "https://cnptvlive.com/home/live/aus-vs-nz.html",
           "embedUrl": "https://cnptvlive.com/home/live/aus-vs-nz.html",
@@ -885,47 +885,6 @@
       }
       html { scroll-behavior: auto; }
     }
-    .earn-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .earn-text {
-      min-width: 0;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-    .earn-btn {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 34px;
-      padding: 0 13px;
-      border-radius: 10px;
-      background: var(--wa-bg);
-      color: var(--wa-text);
-      font-family: var(--font);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      text-decoration: none;
-      box-shadow: 0 0 0 0 rgba(37,211,102,0.5);
-      animation: earnPulse 2.2s ease-in-out infinite;
-      transition: transform .18s var(--ease);
-    }
-    .earn-btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
-    .earn-btn:active { transform: scale(0.97); }
-    @keyframes earnPulse {
-      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--wa-bg) 52%, transparent); }
-      55%      { box-shadow: 0 0 0 11px color-mix(in srgb, var(--wa-bg) 0%, transparent); }
-    }
   </style>
 
   <script>
@@ -959,7 +918,7 @@
         "waBg": "#a3e635",
         "waText": "#0c0e12",
         "waLayout": "join-top",
-        "earnEnabled": true,
+        "earnEnabled": false,
         "earnText": "Play Now And Earn Real Cash",
         "earnLabel": "Get ID Now",
         "earnLink": "https://whatsapp.com/channel/0029VbBjdsD9Bb63qmSGBY2f",
@@ -1022,14 +981,6 @@
     </div>
 
     <div class="inner-wrap">
-
-      <div class="earn-row" aria-label="Cash Promo">
-        <span class="earn-text">Play Now And Earn Real Cash</span>
-        <a class="earn-btn" href="https://whatsapp.com/channel/0029VbBjdsD9Bb63qmSGBY2f" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/></svg>
-          <span>Get ID Now</span>
-        </a>
-      </div>
 
       <section class="channels-card" aria-label="Stream Channels">
         <div class="channels-head">
@@ -1259,7 +1210,7 @@
       }
 
       /* ---------- Match Info Live Values ---------- */
-      var GENERATED_MS = 1797077760859;
+      var GENERATED_MS = 1797140612172;
       function fmtHMS(ms) {
         var s = Math.max(0, Math.floor(ms / 1000));
         var h = Math.floor(s / 3600);
