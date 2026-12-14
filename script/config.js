@@ -297,24 +297,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "watchUrl": "/home/live/ind-vs-sl.html"
     },
     {
-      "tournament": "Bangladesh Tour Of SouthAfrica 2026",
-      "homeTeam": {
-        "name": "South Africa",
-        "logo": "https://flagpedia.net/data/flags/w1160/za.webp"
-      },
-      "awayTeam": {
-        "name": "Bangladesh",
-        "logo": "https://flagpedia.net/data/flags/w1160/bd.webp"
-      },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/Cricket_FC-App-v2123.png",
-      "date": "13 December 2026, 09:00 PM",
-      "colors": {
-        "bg": "#38dcff",
-        "text": "#04222b"
-      },
-      "watchUrl": "/home/live/sa-vs-ban.html"
-    },
-    {
       "tournament": "New Zealand tour of Australia, 2026-27",
       "homeTeam": {
         "name": "Australia",
