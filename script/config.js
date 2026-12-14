@@ -296,15 +296,15 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
     {
       "tournament": "International League T20 2026",
       "homeTeam": {
-        "name": "MI Emirates",
+        "name": "Knight Riders",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
       "awayTeam": {
         "name": "Dubai Capitals",
         "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251076_53162_MIE_DC_FC-APP.jpg",
-      "date": "13 December 2026 - 3:30 PM",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251078_53162_ADKR_DC_FC-APP.jpg",
+      "date": "14 December 2026 - 7:30 PM",
       "colors": {
         "bg": "#fbbf24",
         "text": "#2a1a00"
