@@ -264,22 +264,18 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
-      "tournament": "International League T20 2026",
+      "tournament": "Big Bash League T20 @2026",
       "homeTeam": {
-        "name": "Knight Riders",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+        "name": "Brisbane Heat",
+        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
       },
       "awayTeam": {
-        "name": "Dubai Capitals",
-        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
+        "name": "Sydney Sixers",
+        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
       },
-      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251078_53162_ADKR_DC_FC-APP.jpg",
-      "date": "14 December 2026 - 7:30 PM",
-      "colors": {
-        "bg": "#fbbf24",
-        "text": "#2a1a00"
-      },
-      "watchUrl": "/home/live/ilt20.html"
+      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251268_53175_HEA_SIX_fc-app.jpg",
+      "date": "15 December 2026, 01:45 PM",
+      "watchUrl": "/home/live/bbl.html"
     },
     {
       "tournament": "Sri Lanka Tour Of India 2026",
@@ -297,18 +293,22 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "watchUrl": "/home/live/ind-vs-sl.html"
     },
     {
-      "tournament": "Big Bash League T20 @2026",
+      "tournament": "International League T20 2026",
       "homeTeam": {
-        "name": "Brisbane Heat",
-        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
+        "name": "Knight Riders",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
       "awayTeam": {
-        "name": "Sydney Sixers",
-        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
+        "name": "Dubai Capitals",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLPb2DPj3zNmfruRqU6BXsmrMIYosxxZA0efvdkBZ_4Q&s=10"
       },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251268_53175_HEA_SIX_fc-app.jpg",
-      "date": "15 December 2026, 01:45 PM",
-      "watchUrl": "/home/live/bbl.html"
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251078_53162_ADKR_DC_FC-APP.jpg",
+      "date": "14 December 2026 - 7:30 PM",
+      "colors": {
+        "bg": "#fbbf24",
+        "text": "#2a1a00"
+      },
+      "watchUrl": "/home/live/ilt20.html"
     }
   ];
 }
