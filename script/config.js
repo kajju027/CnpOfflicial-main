@@ -295,21 +295,6 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "date": "13 December 2026 - 2:00 PM",
       "colors": "orange",
       "watchUrl": "/home/live/ind-vs-sl.html"
-    },
-    {
-      "tournament": "New Zealand tour of Australia, 2026-27",
-      "homeTeam": {
-        "name": "Australia",
-        "logo": "https://flagpedia.net/data/flags/w1160/au.webp"
-      },
-      "awayTeam": {
-        "name": "New Zealand",
-        "logo": "https://flagpedia.net/data/flags/w1160/nz.webp"
-      },
-      "poster": "https://imgh.in/host/nfj8gf",
-      "date": "13 December 2026 - 7:30 AM",
-      "colors": "green",
-      "watchUrl": "/home/live/aus-vs-nz.html"
     }
   ];
 }
