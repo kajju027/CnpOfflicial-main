@@ -264,20 +264,6 @@ if (typeof CNPTV_CONF !== "undefined" && CNPTV_CONF) {
 if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
   CNPTV_CONF.heroMatches = [
     {
-      "tournament": "Big Bash League T20 @2026",
-      "homeTeam": {
-        "name": "Brisbane Heat",
-        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
-      },
-      "awayTeam": {
-        "name": "Sydney Sixers",
-        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
-      },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251268_53175_HEA_SIX_fc-app.jpg",
-      "date": "15 December 2026, 01:45 PM",
-      "watchUrl": "/home/live/bbl.html"
-    },
-    {
       "tournament": "Sri Lanka Tour Of India 2026",
       "homeTeam": {
         "name": "India",
@@ -291,6 +277,20 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       "date": "13 December 2026 - 2:00 PM",
       "colors": "orange",
       "watchUrl": "/home/live/ind-vs-sl.html"
+    },
+    {
+      "tournament": "Big Bash League T20 @2026",
+      "homeTeam": {
+        "name": "Brisbane Heat",
+        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
+      },
+      "awayTeam": {
+        "name": "Sydney Sixers",
+        "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
+      },
+      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251268_53175_HEA_SIX_fc-app.jpg",
+      "date": "15 December 2026, 01:45 PM",
+      "watchUrl": "/home/live/bbl.html"
     },
     {
       "tournament": "International League T20 2026",
