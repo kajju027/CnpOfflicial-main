@@ -274,7 +274,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
       },
       "poster": "https://imgh.in/host/t5kjkj",
-      "date": "13 December 2026 - 2:00 PM",
+      "date": "16 December 2026 - 1:00 PM",
       "colors": "orange",
       "watchUrl": "/home/live/ind-vs-sl.html"
     },
