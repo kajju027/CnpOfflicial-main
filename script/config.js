@@ -281,15 +281,15 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
     {
       "tournament": "Big Bash League T20 @2026",
       "homeTeam": {
-        "name": "Brisbane Heat",
+        "name": "Sydney Thunder",
         "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
       },
       "awayTeam": {
-        "name": "Sydney Sixers",
+        "name": "Adelaide Strikers",
         "logo": "https://img.sofascore.com/api/v1/unique-tournament/11162/image/dark"
       },
-      "poster": "https://www.fancode.com/skillup-uploads/cms-media/4251268_53175_HEA_SIX_fc-app.jpg",
-      "date": "15 December 2026, 01:45 PM",
+      "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251269_53175_THU_STR_fc-app_1797403063897.jpg",
+      "date": "16 December 2026, 01:45 PM",
       "watchUrl": "/home/live/bbl.html"
     }
   ];
