@@ -274,9 +274,9 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
         "logo": "https://flagpedia.net/data/flags/w1160/lk.webp"
       },
       "poster": "https://imgh.in/host/t5kjkj",
-      "date": "16 December 2026 - 1:00 PM",
+      "date": "19 December 2026 - 1:00 PM",
       "colors": "orange",
-      "watchUrl": "/home/live/ind-vs-sl.html"
+      "watchUrl": "/live/ind-vs-sl.html"
     },
     {
       "tournament": "Big Bash League T20 @2026",
@@ -290,7 +290,7 @@ if(typeof CNPTV_CONF!=='undefined'&&CNPTV_CONF){
       },
       "poster": "https://images.fancode.com/skillup-uploads/cms-media/4251269_53175_THU_STR_fc-app_1797403063897.jpg",
       "date": "16 December 2026, 01:45 PM",
-      "watchUrl": "/home/live/bbl.html"
+      "watchUrl": "/live/bbl.html"
     }
   ];
 }
