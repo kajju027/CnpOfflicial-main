@@ -26,16 +26,16 @@ var CNPTV_CONF = {
   ],
 
   apis: {
-    football:            "https://sonujson-v5.pages.dev/Data/events/football.json",
-    cricket:             "https://sonujson-v5.pages.dev/Data/events/cricket.json",
-    willow:              "https://sonujson-v7.pages.dev/Data/willow.json",
-    willowLive:          "https://sonujson-v7.pages.dev/Data/willow.json",
-    willowSnapshot:      "https://sonujson-v5.pages.dev/Data/willow.json",
+    football:            "https://json-v10.pages.dev/Data/events/football.json",
+    cricket:             "https://json-v10.pages.dev/Data/events/cricket.json",
+    willow:              "https://json-v10.pages.dev/Data/willow.json",
+    willowLive:          "https://json-v10.pages.dev/Data/willow.json",
+    willowSnapshot:      "https://json-v10.pages.dev/Data/willow.json",
     fancode:             "https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json",
     fanCode:             "https://raw.githubusercontent.com/kajju027/Fancode-Events-Json/refs/heads/main/fancode.json",
     fancodeSnapshot:     "",
     fanCodeSnapshot:     "",
-    otherSports:         "https://sonujson-v6.pages.dev/Data/events/allinone.json",
+    otherSports:         "https://json-v10.pages.dev/Data/events/allinone.json",
     otherSportsSnapshot: "",
     sonyLiv:             "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json",
     sony:                "https://raw.githubusercontent.com/kajju027/SonyLiv-Events-Json/refs/heads/main/sonyliv.json"
